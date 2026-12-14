@@ -8,6 +8,8 @@ A ideia central: **o produto não é o documento; o produto é a contratação q
 
 - [`documento-base-metodo.md`](documento-base-metodo.md) — documento-base do método (v0.2): princípios, papéis, ciclo de vida em 9 fases com critérios de passagem, tipos de requisito, catálogo de artefatos, matriz de rastreabilidade, bateria de testes, MVP, métricas, roadmap e fundamentação nas fontes normativas.
 - [`roteiro-elicitacao-mvp.md`](roteiro-elicitacao-mvp.md) — roteiro de elicitação do MVP (v0.1): entrevista guiada com o demandante para contratações comuns, com 48 perguntas em 11 blocos, triagem, sinais de alerta, modelos de ata e de requisito, mapa para as seções do ETP e do TR e instruções para agente de IA condutor.
+- [`template-drc.md`](template-drc.md) — template do Documento de Requisitos da Contratação (v0.1): problema, resultado esperado, requisitos por tipo, quantitativos com memória de cálculo, alternativas, restrições, riscos, fiscalização, matriz de rastreabilidade, pendências e validação.
+- [`checklist-validacao.md`](checklist-validacao.md) — checklist de validação (v0.1): bateria de testes dos artefatos antes da homologação — completude, consistência, conformidade, restritividade, mercado e preço, simulação de impugnação, teste de fiscalização e aceitação do cliente, com registro de defeitos.
 
 ## Conceitos centrais
 
