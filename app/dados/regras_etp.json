@@ -1,0 +1,174 @@
+{
+  "descricao": "Elementos do Estudo Técnico Preliminar (ETP) conforme a Lei nº 14.133/2021, art. 18, § 1º, e a IN SEGES nº 58/2022, art. 9º. Preparado na Etapa 1 para uso na Etapa 3 (ETP a partir do DRC). O sistema prepara o conteúdo para transcrição no Sistema ETP Digital; não o substitui.",
+  "fontes": [
+    "Lei nº 14.133/2021, art. 18, § 1º e § 2º",
+    "IN SEGES nº 58/2022, art. 9º, caput e § 1º"
+  ],
+  "regra_geral": "O ETP deve conter ao menos os elementos previstos nos incisos I, IV, VI, VIII e XIII do § 1º do art. 18 da Lei; quando não contemplar os demais elementos, deve apresentar as devidas justificativas (art. 18, § 2º; IN 58/2022, art. 9º, § 1º).",
+  "elementos": [
+    {
+      "inciso_lei": "I",
+      "inciso_in58": "I",
+      "elemento": "Descrição da necessidade da contratação, considerado o problema a ser resolvido sob a perspectiva do interesse público",
+      "obrigatorio": true,
+      "secao_etp_digital": 2,
+      "titulo_secao_etp_digital": "Descrição da necessidade",
+      "drc_origem": [
+        "1. Problema e necessidade"
+      ]
+    },
+    {
+      "inciso_lei": "II",
+      "inciso_in58": "IX",
+      "elemento": "Demonstração da previsão da contratação no plano de contratações anual, sempre que elaborado, de modo a indicar o seu alinhamento com o planejamento da Administração",
+      "obrigatorio": false,
+      "secao_etp_digital": 11,
+      "titulo_secao_etp_digital": "Alinhamento entre a Contratação e o Planejamento",
+      "drc_origem": [
+        "Identificação: DFD / item do PCA"
+      ]
+    },
+    {
+      "inciso_lei": "III",
+      "inciso_in58": "II",
+      "elemento": "Requisitos da contratação",
+      "obrigatorio": false,
+      "secao_etp_digital": 4,
+      "titulo_secao_etp_digital": "Descrição dos Requisitos da Contratação",
+      "drc_origem": [
+        "3. Requisitos"
+      ]
+    },
+    {
+      "inciso_lei": "IV",
+      "inciso_in58": "V",
+      "elemento": "Estimativas das quantidades para a contratação, acompanhadas das memórias de cálculo e dos documentos que lhes dão suporte, que considerem interdependências com outras contratações, de modo a possibilitar economia de escala",
+      "obrigatorio": true,
+      "secao_etp_digital": 7,
+      "titulo_secao_etp_digital": "Estimativa das Quantidades a serem Contratadas",
+      "drc_origem": [
+        "4. Quantitativos e memória de cálculo"
+      ]
+    },
+    {
+      "inciso_lei": "V",
+      "inciso_in58": "III",
+      "elemento": "Levantamento de mercado, que consiste na análise das alternativas possíveis, e justificativa técnica e econômica da escolha do tipo de solução a contratar",
+      "obrigatorio": false,
+      "secao_etp_digital": 5,
+      "titulo_secao_etp_digital": "Levantamento de Mercado",
+      "drc_origem": [
+        "5. Alternativas consideradas"
+      ]
+    },
+    {
+      "inciso_lei": "VI",
+      "inciso_in58": "VI",
+      "elemento": "Estimativa do valor da contratação, acompanhada dos preços unitários referenciais, das memórias de cálculo e dos documentos que lhe dão suporte, que poderão constar de anexo classificado, se a Administração optar por preservar o seu sigilo até a conclusão da licitação",
+      "obrigatorio": true,
+      "secao_etp_digital": 8,
+      "titulo_secao_etp_digital": "Estimativa do Valor da Contratação",
+      "drc_origem": [
+        "6. Restrições: orçamento / estimativa preliminar",
+        "Pesquisa de preços (IN SEGES/ME nº 65/2021)"
+      ]
+    },
+    {
+      "inciso_lei": "VII",
+      "inciso_in58": "IV",
+      "elemento": "Descrição da solução como um todo, inclusive das exigências relacionadas à manutenção e à assistência técnica, quando for o caso",
+      "obrigatorio": false,
+      "secao_etp_digital": 6,
+      "titulo_secao_etp_digital": "Descrição da solução como um todo",
+      "drc_origem": [
+        "5. Alternativas consideradas",
+        "7. Condições de entrega e execução"
+      ]
+    },
+    {
+      "inciso_lei": "VIII",
+      "inciso_in58": "VII",
+      "elemento": "Justificativas para o parcelamento ou não da contratação",
+      "obrigatorio": true,
+      "secao_etp_digital": 9,
+      "titulo_secao_etp_digital": "Justificativa para o Parcelamento ou não da Solução",
+      "drc_origem": [
+        "5. Alternativas consideradas: parcelamento"
+      ]
+    },
+    {
+      "inciso_lei": "IX",
+      "inciso_in58": "X",
+      "elemento": "Demonstrativo dos resultados pretendidos em termos de economicidade e de melhor aproveitamento dos recursos humanos, materiais e financeiros disponíveis",
+      "obrigatorio": false,
+      "secao_etp_digital": 12,
+      "titulo_secao_etp_digital": "Benefícios a serem alcançados com a contratação",
+      "drc_origem": [
+        "2. Resultado esperado e critérios de aceitação"
+      ]
+    },
+    {
+      "inciso_lei": "X",
+      "inciso_in58": "XI",
+      "elemento": "Providências a serem adotadas pela Administração previamente à celebração do contrato, inclusive quanto à capacitação de servidores ou de empregados para fiscalização e gestão contratual",
+      "obrigatorio": false,
+      "secao_etp_digital": 13,
+      "titulo_secao_etp_digital": "Providências a serem Adotadas",
+      "drc_origem": [
+        "8. Riscos e providências prévias"
+      ]
+    },
+    {
+      "inciso_lei": "XI",
+      "inciso_in58": "VIII",
+      "elemento": "Contratações correlatas e/ou interdependentes",
+      "obrigatorio": false,
+      "secao_etp_digital": 10,
+      "titulo_secao_etp_digital": "Contratações Correlatas e/ou Interdependentes",
+      "drc_origem": [
+        "4. Quantitativos e memória de cálculo: contratações correlatas/interdependentes"
+      ]
+    },
+    {
+      "inciso_lei": "XII",
+      "inciso_in58": "XII",
+      "elemento": "Descrição de possíveis impactos ambientais e respectivas medidas mitigadoras, incluídos requisitos de baixo consumo de energia e de outros recursos, bem como logística reversa para desfazimento e reciclagem de bens e refugos, quando aplicável",
+      "obrigatorio": false,
+      "secao_etp_digital": 14,
+      "titulo_secao_etp_digital": "Possíveis Impactos Ambientais",
+      "drc_origem": [
+        "8. Riscos e providências prévias: impactos ambientais"
+      ]
+    },
+    {
+      "inciso_lei": "XIII",
+      "inciso_in58": "XIII",
+      "elemento": "Posicionamento conclusivo sobre a adequação da contratação para o atendimento da necessidade a que se destina",
+      "obrigatorio": true,
+      "secao_etp_digital": 15,
+      "titulo_secao_etp_digital": "Declaração de Viabilidade",
+      "drc_origem": []
+    }
+  ],
+  "secoes_estruturais_etp_digital": [
+    {
+      "secao_etp_digital": 1,
+      "titulo": "Informações Básicas",
+      "fonte": "IN SEGES nº 58/2022, art. 9º (registro no Sistema ETP Digital)"
+    },
+    {
+      "secao_etp_digital": 3,
+      "titulo": "Área requisitante",
+      "fonte": "IN SEGES nº 58/2022, art. 8º"
+    },
+    {
+      "secao_etp_digital": 16,
+      "titulo": "Responsáveis",
+      "fonte": "IN SEGES nº 58/2022, art. 8º"
+    }
+  ],
+  "observacoes": [
+    "A numeração dos incisos difere entre a Lei (art. 18, § 1º) e a IN 58/2022 (art. 9º); os obrigatórios são os mesmos em conteúdo: necessidade, quantidades, valor, parcelamento e posicionamento conclusivo.",
+    "A coluna secao_etp_digital segue as 16 seções do ETP Digital usadas pelo gerador de ETP do IFMA."
+  ]
+}

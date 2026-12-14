@@ -1,0 +1,19 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Segredos (nunca versionar)
+.streamlit/secrets.toml
+.env
+
+# Rascunhos e documentos gerados localmente (o app não grava nada no servidor)
+*.rascunho.json
+saida/
+*.pdf
+!docs/**/*.pdf
+
+# Sistema
+.DS_Store
