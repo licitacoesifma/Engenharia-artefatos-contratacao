@@ -4,12 +4,14 @@ Método para produzir artefatos de licitação — DFD, ETP, mapa de riscos, pes
 
 A ideia central: **o produto não é o documento; o produto é a contratação que resolve o problema do cliente**. O documento é a especificação dessa solução.
 
-## Documentos
+Este repositório também guarda o **sistema web (piloto)** que apoia o método. O sistema **prepara o conteúdo** para depois ser transcrito no ETP Digital e no TR Digital; ele não substitui esses sistemas oficiais.
 
-- [`documento-base-metodo.md`](documento-base-metodo.md) — documento-base do método (v0.2): princípios, papéis, ciclo de vida em 9 fases com critérios de passagem, tipos de requisito, catálogo de artefatos, matriz de rastreabilidade, bateria de testes, MVP, métricas, roadmap e fundamentação nas fontes normativas.
-- [`roteiro-elicitacao-mvp.md`](roteiro-elicitacao-mvp.md) — roteiro de elicitação do MVP (v0.1): entrevista guiada com o demandante para contratações comuns, com 48 perguntas em 11 blocos, triagem, sinais de alerta, modelos de ata e de requisito, mapa para as seções do ETP e do TR e instruções para agente de IA condutor.
-- [`template-drc.md`](template-drc.md) — template do Documento de Requisitos da Contratação (v0.1): problema, resultado esperado, requisitos por tipo, quantitativos com memória de cálculo, alternativas, restrições, riscos, fiscalização, matriz de rastreabilidade, pendências e validação.
-- [`checklist-validacao.md`](checklist-validacao.md) — checklist de validação (v0.1): bateria de testes dos artefatos antes da homologação — completude, consistência, conformidade, restritividade, mercado e preço, simulação de impugnação, teste de fiscalização e aceitação do cliente, com registro de defeitos.
+## Documentos do método (pasta [`docs/`](docs/))
+
+- [`docs/documento-base-metodo.md`](docs/documento-base-metodo.md) — documento-base do método (v0.2): princípios, papéis, ciclo de vida em 9 fases com critérios de passagem, tipos de requisito, catálogo de artefatos, matriz de rastreabilidade, bateria de testes, MVP, métricas, roadmap e fundamentação nas fontes normativas.
+- [`docs/roteiro-elicitacao-mvp.md`](docs/roteiro-elicitacao-mvp.md) — roteiro de elicitação do MVP (v0.1): entrevista guiada com o demandante para contratações comuns, com 48 perguntas em 11 blocos, triagem, sinais de alerta, modelos de ata e de requisito, mapa para as seções do ETP e do TR e instruções para agente de IA condutor.
+- [`docs/template-drc.md`](docs/template-drc.md) — template do Documento de Requisitos da Contratação (v0.1): problema, resultado esperado, requisitos por tipo, quantitativos com memória de cálculo, alternativas, restrições, riscos, fiscalização, matriz de rastreabilidade, pendências e validação.
+- [`docs/checklist-validacao.md`](docs/checklist-validacao.md) — checklist de validação (v0.1): bateria de testes dos artefatos antes da aprovação — completude, consistência, conformidade, restritividade, mercado e preço, simulação de impugnação, teste de fiscalização e aceitação do cliente, com registro de defeitos.
 
 ## Conceitos centrais
 
@@ -20,8 +22,68 @@ A ideia central: **o produto não é o documento; o produto é a contratação q
 
 ## Fundamentação
 
-O método se apoia na Lei nº 14.133/2021, no Decreto nº 10.947/2022, nas INs SEGES nº 58/2022 (ETP), 81/2022 (TR) e 65/2021 (pesquisa de preços), no Manual de Licitações & Contratos do TCU (5ª ed., 2025) e no Instrumento de Padronização dos Procedimentos de Contratação da AGU/MGI (fev/2024). O mapeamento detalhado, separando exigência das fontes de proposta do método, está na seção 15 do documento-base. A base normativa completa fica no repositório [licitacoes-leis](https://github.com/licitacoesifma/licitacoes-leis).
+O método se apoia na Lei nº 14.133/2021, no Decreto nº 10.947/2022, nas INs SEGES nº 58/2022 (ETP), 81/2022 (TR) e 65/2021 (pesquisa de preços), no Manual de Licitações & Contratos do TCU (5ª ed., 2025) e no Instrumento de Padronização dos Procedimentos de Contratação da AGU/MGI (fev/2024). O mapeamento detalhado, separando exigência das fontes de proposta do método, está na seção 15 do documento-base. A base normativa completa fica no repositório [licitacoes-leis](https://github.com/licitacoesifma/licitacoes-leis). O gerador de ETP existente está em [gerador-etp](https://github.com/licitacoesifma/gerador-etp).
+
+## Sistema web (piloto) — Etapa 1: DRC
+
+Decisões do piloto:
+
+- **Streamlit** como interface; **sem banco de dados**. Os dados ficam só na sessão do navegador.
+- O rascunho é **salvo baixando um JSON** e **retomado carregando esse JSON**.
+- O resultado é um **PDF para assinatura** dos participantes.
+- O código fica neste repositório; a hospedagem prevista é o Streamlit Community Cloud.
+
+O que a Etapa 1 faz:
+
+- formulário guiado com as 12 seções do [template do DRC](docs/template-drc.md), com tabelas editáveis para resultados, requisitos, itens e quantitativos, alternativas, restrições, riscos, matriz de rastreabilidade, pendências, participantes e histórico;
+- validação com a lista do que falta e o motivo. São **críticos**: requisito essencial sem critério de aceitação, item sem memória de cálculo, pendência crítica aberta, marcador `[PREENCHER]` restante e campos obrigatórios vazios (além de ausência de resultados, de requisitos, de itens ou do demandante entre os participantes);
+- **PDF RASCUNHO** com marca d'água, sempre disponível;
+- **PDF versão para assinatura**, bloqueado enquanto houver problema crítico;
+- os dois PDFs trazem cabeçalho do IFMA (texto), versão do DRC, data, hash curto do conteúdo e quadro de assinaturas.
+
+### Como rodar localmente
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Abra http://localhost:8501. O botão **Exemplo** carrega o exemplo fictício de [`exemplos/`](exemplos/).
+
+### Testes
+
+```bash
+python -m pytest
+```
+
+### Deploy no Streamlit Community Cloud
+
+1. Em https://share.streamlit.io → **Create app** → repositório `licitacoesifma/Engenharia-artefatos-contratacao`, branch desejada.
+2. **Main file path:** `streamlit_app.py`.
+3. Não há segredos nem banco de dados a configurar.
+
+### Estrutura
+
+```text
+streamlit_app.py          # interface Streamlit (arquivo principal para o deploy)
+app/
+  modelo.py               # estrutura do DRC, esquema e hash do conteúdo
+  validacao.py            # regras de validação (críticos e avisos)
+  rascunho.py             # salvar/carregar JSON com versão do esquema
+  pdf_drc.py              # geração do PDF (fpdf2)
+  dados/regras_etp.json   # 13 elementos do art. 18, § 1º, da Lei 14.133 (para a Etapa 3)
+  fonts/                  # fontes DejaVu (licença em LICENSE-DejaVu.txt)
+docs/                     # documentos do método
+exemplos/                 # exemplo fictício de DRC
+tests/                    # testes pytest
+requirements.txt
+.streamlit/config.toml
+```
 
 ## Estado atual
 
 MVP em construção, com escopo em contratações comuns: roteiro de elicitação + DRC + ETP + matriz de rastreabilidade + checklist de validação, a validar num caso real. Obras e engenharia, TIC, serviços contínuos com dedicação exclusiva, diálogo competitivo e contratação direta entram nos ciclos seguintes.
+
+Sistema (piloto): **Etapa 1 concluída** (DRC estruturado, validação, rascunho em JSON e PDF). Próximas etapas previstas: DFD e elicitação; ETP a partir do DRC, preparando o conteúdo para transcrição no ETP Digital.

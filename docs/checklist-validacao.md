@@ -2,9 +2,9 @@
 
 ## Engenharia de Artefatos de Contratação · versão 0.1 · 14/12/2026
 
-Checklist da fase 5 (testes e validação) do documento-base do método, para contratações comuns. Aplica-se sobre o conjunto DRC → ETP → mapa de riscos → pesquisa de preços → TR → minuta de edital/contrato, antes do controle prévio de legalidade (Lei nº 14.133/2021, art. 53) e da homologação.
+Checklist da fase 5 (testes e validação) do documento-base do método, para contratações comuns. Aplica-se sobre o conjunto DRC → ETP → mapa de riscos → pesquisa de preços → TR → minuta de edital/contrato, antes do controle prévio de legalidade (Lei nº 14.133/2021, art. 53) e da aprovação pela autoridade competente.
 
-**Como preencher:** para cada item, marcar **S** (sim), **N** (não) ou **N/A** (não aplicável, com justificativa) e indicar **onde está a comprovação** (artefato e seção, folha ou documento do processo) — nunca só "sim/não", seguindo a orientação do Instrumento AGU/MGI para listas de verificação. Item marcado **N** é defeito: registrar na seção 10, corrigir e retestar. **Defeito crítico** (marcado com ★) impede a homologação; defeito menor exige decisão explícita registrada.
+**Como preencher:** para cada item, marcar **S** (sim), **N** (não) ou **N/A** (não aplicável, com justificativa) e indicar **onde está a comprovação** (artefato e seção, folha ou documento do processo) — nunca só "sim/não", seguindo a orientação do Instrumento AGU/MGI para listas de verificação. Item marcado **N** é defeito: registrar na seção 10, corrigir e retestar. **Defeito crítico** (marcado com ★) impede a aprovação e a publicação; defeito menor exige decisão explícita registrada.
 
 **Contratação:** [nome resumido] · **DRC versão:** [x] · **Validador:** [nome] · **Data:** [dd/mm/aaaa]
 
@@ -99,7 +99,7 @@ Checklist da fase 5 (testes e validação) do documento-base do método, para co
 | 8.2 | Demandante reconhece nos artefatos finais a solução do problema apresentado | | |
 | 8.3 | Pendências críticas do DRC resolvidas; menores com decisão registrada | | |
 
-## 9. Definition of Done — gate de homologação
+## 9. Definition of Done — gate de aprovação
 
 - [ ] Zero defeito crítico (★) aberto.
 - [ ] Defeitos menores registrados com decisão explícita (corrigir, aceitar com justificativa ou virar lição aprendida).
