@@ -13,7 +13,7 @@ from .pdf_drc import (
     AZUL, CINZA, CINZA_CLARO, MODO_ASSINATURA, MODO_RASCUNHO, NAO_INFORMADO, PDFDRC,
 )
 from .processo import (
-    CAMPOS_DFD, COLUNAS_ITENS_DFD, IDENTIFICACAO_DFD, SECOES_ATA, brl, hash_processo,
+    CAMPOS_DFD, COLUNAS_ITENS_DFD, IDENTIFICACAO_DFD, SECOES_ATA, assinantes_equipe, brl, hash_processo,
     normalizar_ata, normalizar_dfd, normalizar_processo, total_itens_dfd, validar_ata, validar_dfd,
 )
 
@@ -132,21 +132,19 @@ def _pendencias_emissao(pdf, crit):
 
 
 def _assinaturas(pdf, participantes, modo):
-    participantes = [p for p in participantes if p.get("nome")]
+    participantes = assinantes_equipe(participantes)
     altura_bloco = 30
     necessario = 14 + altura_bloco * max(1, (len(participantes) + 1) // 2)
     if pdf.get_y() + necessario > pdf.h - 20:
         pdf.add_page()
     pdf.titulo_secao("Assinaturas")
     pdf.set_font("DejaVu", "", 8.5)
-    texto = ("Ao assinar, os participantes confirmam o conteúdo deste documento, identificado pelo hash "
+    texto = ("Ao assinar, os membros da equipe requisitante confirmam o conteúdo deste documento, identificado pelo hash "
              f"{pdf.hash}.")
     if modo == MODO_RASCUNHO:
         texto = "RASCUNHO — quadro apenas ilustrativo; use a versão para assinatura."
     pdf.multi_cell(0, 4.5, texto, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(3)
-    if not participantes:
-        participantes = [{"papel": "", "nome": "", "cargo": "", "data": ""}]
     col_w, gap, x0 = 85, 10, pdf.l_margin
     i = 0
     while i < len(participantes):
@@ -197,8 +195,8 @@ def gerar_pdf_dfd(proc: dict, modo: str = MODO_RASCUNHO) -> bytes:
               + [(r, dfd.get(c, "")) for c, r in IDENTIFICACAO_DFD])
     pdf.set_font("DejaVu", "", 7.8)
     pdf.set_text_color(*CINZA)
-    pdf.multi_cell(0, 4, "Conteúdo organizado conforme o art. 8º do Decreto nº 10.947/2022. Documento de trabalho do "
-                         "piloto; o DFD oficial é registrado no sistema do Plano de Contratações Anual (PGC/Compras.gov.br).",
+    pdf.multi_cell(0, 4, "Documento de Formalização da Demanda do processo de contratação, com o conteúdo do "
+                         "art. 8º do Decreto nº 10.947/2022.",
                    new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(0, 0, 0)
 

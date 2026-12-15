@@ -104,9 +104,26 @@ def novo_dfd() -> dict:
     d["data"] = date.today().strftime("%d/%m/%Y")
     d["itens"] = []
     d["responsaveis"] = []
-    d["participantes"] = [{"papel": p, "nome": "", "cargo": "", "data": ""}
-                          for p in ("Responsável pela demanda", "Chefia da área requisitante")]
+    d["participantes"] = linhas_equipe_requisitante()
     return d
+
+
+PAPEL_EQUIPE_REQUISITANTE = "Equipe requisitante"
+
+
+def linhas_equipe_requisitante(n: int = 2) -> list[dict]:
+    """Linhas em branco do quadro de assinaturas, com o papel 'Equipe requisitante'."""
+    return [{"papel": PAPEL_EQUIPE_REQUISITANTE, "nome": "", "cargo": "", "data": ""} for _ in range(n)]
+
+
+def assinantes_equipe(participantes: list[dict]) -> list[dict]:
+    """Assinantes do DFD e da ata: membros da equipe requisitante (nome, cargo e papel).
+
+    Sem membros cadastrados, devolve linhas em branco com o papel 'Equipe requisitante'.
+    """
+    membros = [dict(p, papel=p.get("papel") or PAPEL_EQUIPE_REQUISITANTE)
+               for p in participantes or [] if p.get("nome")]
+    return membros or linhas_equipe_requisitante()
 
 
 def normalizar_dfd(d: dict | None) -> dict:
@@ -120,7 +137,7 @@ def normalizar_dfd(d: dict | None) -> dict:
     base["itens"] = _linhas(d.get("itens"), COLUNAS_ITENS_DFD)
     base["responsaveis"] = _linhas(d.get("responsaveis"), COLUNAS_RESPONSAVEIS_DFD)
     if "participantes" in d:
-        base["participantes"] = [p for p in _linhas(d.get("participantes"), COLUNAS_PARTICIPANTES) if p.get("nome")]
+        base["participantes"] = _linhas(d.get("participantes"), COLUNAS_PARTICIPANTES)
     return base
 
 
@@ -397,8 +414,7 @@ def nova_ata() -> dict:
     a["pendencias"] = ""
     a["sinais"] = ""
     a["validacao"] = ""
-    a["participantes"] = [{"papel": p, "nome": "", "cargo": "", "data": ""}
-                          for p in ("Demandante", "Entrevistador", "Equipe de planejamento")]
+    a["participantes"] = linhas_equipe_requisitante()
     a["gerada_em"] = ""
     return a
 
@@ -413,7 +429,7 @@ def normalizar_ata(a: dict | None) -> dict:
         if c in a:
             base[c] = _texto(a.get(c))
     if "participantes" in a:
-        base["participantes"] = [p for p in _linhas(a.get("participantes"), COLUNAS_PARTICIPANTES) if p.get("nome")]
+        base["participantes"] = _linhas(a.get("participantes"), COLUNAS_PARTICIPANTES)
     return base
 
 
@@ -464,14 +480,16 @@ def gerar_ata(proc: dict) -> dict:
     ata["sinais"] = "\n".join(
         f"{s['sinal']}" + (f" (pergunta {s['pergunta']})" if s["pergunta"] else "") + (f": {s['observacao']}" if s["observacao"] else "")
         for s in e["sinais"])
-    antigos = normalizar_ata(proc.get("ata"))["participantes"]
+    # A ata é assinada pela equipe requisitante: mantém os membros já cadastrados na ata;
+    # senão, usa os membros cadastrados no DFD; senão, linhas em branco.
+    antigos = [p for p in normalizar_ata(proc.get("ata"))["participantes"] if p.get("nome")]
+    do_dfd = [p for p in dfd["participantes"] if p.get("nome")]
     if antigos:
         ata["participantes"] = antigos
+    elif do_dfd:
+        ata["participantes"] = [dict(p) for p in do_dfd]
     else:
-        ata["participantes"] = [p for p in [
-            {"papel": "Demandante", "nome": e["demandante"], "cargo": "", "data": ""},
-            {"papel": "Entrevistador", "nome": e["entrevistador"], "cargo": "", "data": ""},
-        ] if p["nome"]]
+        ata["participantes"] = linhas_equipe_requisitante()
     ata["gerada_em"] = datetime.now().strftime("%d/%m/%Y %H:%M")
     return ata
 
@@ -576,6 +594,13 @@ def processo_de_json(conteudo: str | bytes) -> tuple[dict, str]:
     p["drc"] = drc
     p["origem"] = "migrado do esquema 1"
     return p, "Rascunho da Etapa 1 (esquema 1) carregado e migrado para o esquema 2. DFD, triagem, entrevista e ata ficaram em branco."
+
+
+def hash_conteudo_processo(proc: dict, tamanho: int = 10) -> str:
+    """Hash do processo sem o horário em que foi salvo (estável entre atualizações da tela)."""
+    env = json.loads(processo_para_json(proc))
+    env.pop("salvo_em", None)
+    return hash_processo(env, tamanho)
 
 
 def hash_processo(obj: dict, tamanho: int = 10) -> str:

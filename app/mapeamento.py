@@ -86,8 +86,16 @@ def gerar_conteudo_drc(proc: dict) -> dict:
         destino = regra["destino"]
         linhas = []
         if regra.get("de_ata_participantes"):
+            # A ata é assinada pela equipe requisitante; no DRC, o membro que é o demandante
+            # entrevistado aparece com o papel "Demandante", que a validação do DRC exige.
+            demandante = (proc["ata"].get("demandante") or proc["entrevista"].get("demandante") or "").strip().lower()
             for p in proc["ata"]["participantes"]:
-                linhas.append(_linha_completa(destino, dict(p)))
+                if not p.get("nome"):
+                    continue
+                linha = dict(p)
+                if demandante and p["nome"].strip().lower() == demandante:
+                    linha["papel"] = "Demandante"
+                linhas.append(_linha_completa(destino, linha))
             tabelas[destino] = linhas
             continue
         for spec in regra.get("linhas", []):

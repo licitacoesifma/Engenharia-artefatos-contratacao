@@ -25,7 +25,7 @@ from app.pdf_drc import (  # noqa: E402
     BLOQUEAR_PDF_COM_CRITICOS, MODO_ASSINATURA, MODO_RASCUNHO, AssinaturaBloqueada, gerar_pdf,
 )
 from app.processo import (  # noqa: E402
-    ETAPAS, hash_processo, nome_arquivo_processo, novo_processo, processo_de_json, processo_para_json,
+    ETAPAS, hash_conteudo_processo, nome_arquivo_processo, novo_processo, processo_de_json, processo_para_json,
     progresso_entrevista,
 )
 from app.rascunho import RascunhoInvalido, de_json  # noqa: E402
@@ -208,7 +208,7 @@ def barra_lateral(problemas):
             st.success("Sem problemas críticos")
         if na:
             st.warning(str(na) + " aviso(s)")
-        st.caption("Hash do DRC: " + hash_conteudo(drc) + " · Hash do processo: " + hash_processo(json.loads(processo_para_json(proc)), 10))
+        st.caption("Hash do DRC: " + hash_conteudo(drc) + " · Hash do processo: " + hash_conteudo_processo(proc, 10))
         st.caption("Campos marcados com * são obrigatórios para a versão para assinatura.")
 
 
@@ -433,7 +433,8 @@ def main():
         "<div style='font-size:1.5em;font-weight:700'>Artefatos da contratação: DFD → Triagem → Entrevista → Ata → DRC</div></div>",
         unsafe_allow_html=True)
     st.caption("Etapa 2 — DFD estruturado, triagem, entrevista guiada, ata de elicitação e DRC, com exportação em PDF para assinatura. "
-               "São documentos de trabalho do método: o ETP e o TR continuam sendo elaborados nos sistemas oficiais.")
+               "O DFD é o documento do processo; a ata e o DRC apoiam a elicitação e a preparação do ETP e do TR, "
+               "que continuam sendo elaborados nos sistemas oficiais.")
     st.markdown("  →  ".join(("**[" + e + "]**" if e == etapa else e) for e in ETAPAS))
 
     if st.session_state.get("mensagem"):

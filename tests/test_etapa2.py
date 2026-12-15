@@ -290,3 +290,60 @@ def test_app_carrega_rascunho_etapa_1():
     at.run()
     assert not at.exception
     assert at.session_state["proc"]["drc"]["identificacao"]["nome"]
+
+
+# ---------------- decisões após a Etapa 2: DFD do processo e equipe requisitante ----------------
+def test_assinaturas_padrao_equipe_requisitante():
+    p = novo_processo()
+    for partes in (p["dfd"]["participantes"], p["ata"]["participantes"]):
+        assert partes and all(x["papel"] == "Equipe requisitante" and not x["nome"] for x in partes)
+
+
+def test_pdf_sem_membros_tem_linhas_em_branco_equipe_requisitante():
+    p = novo_processo()
+    for gerar in (gerar_pdf_dfd, gerar_pdf_ata):
+        t = texto_pdf(gerar(p, MODO_ASSINATURA))
+        assert t.count("Equipe requisitante") >= 2
+        assert "Nome: ______________________" in t
+
+
+def test_pdf_exemplo_assinado_pela_equipe_requisitante(proc):
+    for gerar in (gerar_pdf_dfd, gerar_pdf_ata):
+        t = texto_pdf(gerar(proc, MODO_ASSINATURA))
+        assert "Equipe requisitante" in t
+        assert "Servidora Exemplo A" in t
+    assert "Servidor Exemplo E" in texto_pdf(gerar_pdf_dfd(proc, MODO_ASSINATURA))
+    assert "Servidor Exemplo B" in texto_pdf(gerar_pdf_ata(proc, MODO_ASSINATURA))
+
+
+def test_gerar_ata_usa_equipe_do_dfd():
+    p = novo_processo()
+    p["dfd"]["participantes"] = [{"papel": "Equipe requisitante", "nome": "Pessoa A", "cargo": "Cargo A", "data": ""}]
+    p["entrevista"]["demandante"] = "Outra pessoa"
+    ata = gerar_ata(p)
+    assert [x["nome"] for x in ata["participantes"]] == ["Pessoa A"]
+
+
+def test_pdf_dfd_nao_diz_documento_de_trabalho(proc):
+    t = texto_pdf(gerar_pdf_dfd(proc, MODO_ASSINATURA))
+    assert "Documento de trabalho" not in t
+    assert "PGC/Compras.gov.br" not in t
+    assert "10.947/2022" in t
+
+
+def test_hash_do_processo_estavel(proc):
+    from app.processo import hash_conteudo_processo
+    import time
+    h1 = hash_conteudo_processo(proc)
+    time.sleep(1.1)
+    assert hash_conteudo_processo(proc) == h1
+    proc["dfd"]["numero"] = "outro"
+    assert hash_conteudo_processo(proc) != h1
+
+
+def test_pendencias_da_entrevista_continuam_nao_criticas(proc):
+    p = copy.deepcopy(proc)
+    for pid in ("B1", "C2", "D1"):
+        p["entrevista"]["respostas"][pid]["nao_sei"] = True
+    pend = pendencias_entrevista(p)
+    assert pend and all(x["critica"] == "não" for x in pend)

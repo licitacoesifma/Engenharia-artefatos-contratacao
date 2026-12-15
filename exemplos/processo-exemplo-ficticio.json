@@ -1,7 +1,7 @@
 {
   "schema": "processo-contratacao",
   "schema_version": 2,
-  "salvo_em": "2026-12-15T01:25:53-03:00",
+  "salvo_em": "2026-12-15T01:34:22-03:00",
   "dfd": {
     "numero": "12/2026",
     "ano_pca": "2027",
@@ -45,13 +45,13 @@
     ],
     "participantes": [
       {
-        "papel": "Responsável pela demanda",
+        "papel": "Equipe requisitante",
         "nome": "Servidora Exemplo A",
         "cargo": "Chefe do Departamento de Ensino",
         "data": ""
       },
       {
-        "papel": "Chefia da área requisitante",
+        "papel": "Equipe requisitante",
         "nome": "Servidor Exemplo E",
         "cargo": "Diretor de Ensino",
         "data": ""
@@ -482,19 +482,19 @@
     "validacao": "Ata validada pela demandante em 02/12/2026, após o playback (fictício).",
     "participantes": [
       {
-        "papel": "Demandante",
+        "papel": "Equipe requisitante",
         "nome": "Servidora Exemplo A",
         "cargo": "Chefe do Departamento de Ensino",
         "data": ""
       },
       {
-        "papel": "Entrevistador",
+        "papel": "Equipe requisitante",
         "nome": "Servidor Exemplo C",
         "cargo": "Assistente em administração",
         "data": ""
       },
       {
-        "papel": "Área técnica",
+        "papel": "Equipe requisitante",
         "nome": "Servidor Exemplo B",
         "cargo": "Técnico em manutenção",
         "data": ""
@@ -739,13 +739,13 @@
         "data": ""
       },
       {
-        "papel": "Entrevistador",
+        "papel": "Equipe requisitante",
         "nome": "Servidor Exemplo C",
         "cargo": "Assistente em administração",
         "data": ""
       },
       {
-        "papel": "Área técnica",
+        "papel": "Equipe requisitante",
         "nome": "Servidor Exemplo B",
         "cargo": "Técnico em manutenção",
         "data": ""
@@ -978,13 +978,13 @@
           "data": ""
         },
         {
-          "papel": "Entrevistador",
+          "papel": "Equipe requisitante",
           "nome": "Servidor Exemplo C",
           "cargo": "Assistente em administração",
           "data": ""
         },
         {
-          "papel": "Área técnica",
+          "papel": "Equipe requisitante",
           "nome": "Servidor Exemplo B",
           "cargo": "Técnico em manutenção",
           "data": ""

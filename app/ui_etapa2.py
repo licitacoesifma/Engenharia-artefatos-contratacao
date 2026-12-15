@@ -117,8 +117,8 @@ def pagina_dfd():
     p = proc()
     dfd = p["dfd"]
     st.subheader("1. Documento de Formalização da Demanda (DFD)")
-    st.caption("Campos do art. 8º do Decreto nº 10.947/2022. O DFD oficial é registrado no sistema do PCA (PGC/Compras.gov.br); "
-               "aqui ele é estruturado para preparar a elicitação e o DRC. Campos com * correspondem a informações que a triagem e o DRC usam.")
+    st.caption("DFD do processo de contratação, com os campos do art. 8º do Decreto nº 10.947/2022. "
+               "É assinado pela equipe requisitante. Campos com * são obrigatórios para a versão para assinatura.")
     st.markdown("**Identificação**")
     cols = st.columns(5)
     for col, (c, rotulo) in zip(cols, IDENTIFICACAO_DFD):
@@ -140,7 +140,7 @@ def pagina_dfd():
                     "Opcional. Se houver itens, eles alimentam a tabela de quantitativos do DRC.")
     st.markdown("**Responsáveis**")
     tabela_generica(dfd, "responsaveis", COLUNAS_RESPONSAVEIS_DFD, "dfd_resp")
-    st.markdown("**Participantes / assinaturas do DFD**")
+    st.markdown("**Equipe requisitante / assinaturas do DFD**")
     tabela_generica(dfd, "participantes", COLUNAS_PARTICIPANTES, "dfd_part")
 
     st.divider()
@@ -374,7 +374,7 @@ def pagina_ata():
     campo(ata, "sinais", "Sinais de alerta observados", area=True, nome="ata_sinais")
     campo(ata, "pendencias", "Pendências", area=True, nome="ata_pend")
     campo(ata, "validacao", "Validação do demandante (registro)", area=True, nome="ata_val")
-    st.markdown("**Participantes / assinaturas**")
+    st.markdown("**Equipe requisitante / assinaturas da ata**")
     tabela_generica(ata, "participantes", COLUNAS_PARTICIPANTES, "ata_part")
 
     st.divider()
