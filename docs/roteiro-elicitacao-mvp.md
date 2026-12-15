@@ -24,11 +24,16 @@ Roteiro de entrevista guiada com o demandante para contratações comuns (bens e
 
 Preencher com o DFD em mãos; se algo falhar, resolver antes de elicitar.
 
-- [ ] Demanda prevista no PCA? Se não, há justificativa e caminho de inclusão? (Lei nº 14.133/2021, art. 18, caput; IN 58/2022, art. 7º)
-- [ ] É contratação comum? Se for obra/engenharia, TIC, publicidade ou diálogo competitivo, está fora do MVP — registrar e seguir o fluxo específico.
-- [ ] Incide hipótese de ETP facultado/dispensado (IN 58/2022, art. 14) ou de TR dispensado (IN 81/2022, art. 11)? Se sim, aplicar o roteiro reduzido: blocos B, C, E e K.
-- [ ] Demandante identificado e com conhecimento do problema? Quem mais usa o objeto e deveria ser ouvido?
-- [ ] Existe contratação anterior idêntica ou semelhante? Trazer desempenho, quantitativos executados e problemas ocorridos (IN 58/2022, art. 10, III).
+- [ ] Demanda prevista no PCA? Se não, há justificativa e caminho de inclusão? (Lei nº 14.133/2021, art. 18, caput; IN 58/2022, art. 7º)  
+  **Origem:** Norma — Lei nº 14.133/2021, art. 18, caput (fase preparatória compatível com o PCA) e § 1º, II; IN SEGES nº 58/2022, art. 7º e art. 9º, IX
+- [ ] É contratação comum? Se for obra/engenharia, TIC, publicidade ou diálogo competitivo, está fora do MVP — registrar e seguir o fluxo específico.  
+  **Origem:** Norma — Lei nº 14.133/2021, art. 6º, XIII (definição de bens e serviços comuns). A exclusão de obra, TIC, publicidade e diálogo competitivo do MVP é proposta do método
+- [ ] Incide hipótese de ETP facultado/dispensado (IN 58/2022, art. 14) ou de TR dispensado (IN 81/2022, art. 11)? Se sim, aplicar o roteiro reduzido: blocos B, C, E e K.  
+  **Origem:** Norma — IN SEGES nº 58/2022, art. 14 (ETP facultado ou dispensado); IN SEGES/ME nº 81/2022, art. 11 (TR dispensado). O roteiro reduzido (blocos B, C, E e K) é proposta do método
+- [ ] Demandante identificado e com conhecimento do problema? Quem mais usa o objeto e deveria ser ouvido?  
+  **Origem:** Norma — IN SEGES nº 58/2022, art. 3º, V (requisitante) e VI (área técnica, com conhecimento técnico-operacional do objeto). Identificar quem mais usa o objeto: Técnica de engenharia de requisitos: identificação de partes interessadas
+- [ ] Existe contratação anterior idêntica ou semelhante? Trazer desempenho, quantitativos executados e problemas ocorridos (IN 58/2022, art. 10, III).  
+  **Origem:** Norma — IN SEGES nº 58/2022, art. 10, III (avaliar contratações anteriores voltadas a necessidade idêntica ou semelhante)
 
 ## 3. Blocos de perguntas
 
@@ -36,138 +41,155 @@ Cada pergunta indica onde a resposta é registrada e o que ela alimenta. “ETP 
 
 ### Bloco A — Contexto e enquadramento
 
-| # | Pergunta | Registra em | Alimenta |
+| # | Pergunta | Registra em | Alimenta | Origem |
 |---|---|---|---|
-| A1 | Qual unidade demanda e quem é o responsável pela necessidade? | Ata | ETP §1, §3, §16 |
-| A2 | A demanda está no PCA? Qual item? | Ata | ETP §11 |
-| A3 | Existe data limite para a solução estar funcionando? O que acontece se atrasar? | Restrição no DRC | ETP §2; risco |
-| A4 | Já houve contratação para essa mesma necessidade? Como foi o desempenho? | Ata | ETP §2, §5; lições aprendidas |
+| A1 | Qual unidade demanda e quem é o responsável pela necessidade? | Ata | ETP §1, §3, §16 | Norma — Decreto nº 10.947/2022, art. 8º, VIII (área requisitante e identificação do responsável); IN SEGES nº 58/2022, art. 3º, V |
+| A2 | A demanda está no PCA? Qual item? | Ata | ETP §11 | Norma — Lei nº 14.133/2021, art. 18, § 1º, II; IN SEGES nº 58/2022, art. 9º, IX |
+| A3 | Existe data limite para a solução estar funcionando? O que acontece se atrasar? | Restrição no DRC | ETP §2; risco | Norma — Decreto nº 10.947/2022, art. 8º, V (data pretendida para a conclusão da contratação, para não gerar prejuízo ou descontinuidade) |
+| A4 | Já houve contratação para essa mesma necessidade? Como foi o desempenho? | Ata | ETP §2, §5; lições aprendidas | Norma — IN SEGES nº 58/2022, art. 10, III |
 
 ### Bloco B — Problema e necessidade
 
 Objetivo: descrever o problema sem mencionar a solução. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, I; IN 58/2022, art. 6º e art. 9º, I.
 
-| # | Pergunta | Aprofundar se… | Alimenta |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem |
 |---|---|---|---|
-| B1 | Qual problema você precisa resolver? Descreva a situação atual. | A resposta citar um objeto → “e esse objeto resolveria o quê, exatamente?” | ETP §2 |
-| B2 | Quem é afetado pelo problema? Quantas pessoas/unidades? | Resposta vaga → pedir ordem de grandeza e fonte | ETP §2 |
-| B3 | Com que frequência o problema ocorre? É contínuo, sazonal, pontual? | — | ETP §2, §7 |
-| B4 | O que acontece se nada for contratado? Qual o impacto concreto? | “Vai ficar ruim” → impacto em prazo, custo, atendimento, obrigação legal | ETP §2, §12, §15 |
-| B5 | Como a necessidade é atendida hoje? O que falta nessa forma atual? | — | ETP §2, §5 |
-| B6 | A necessidade é permanente ou temporária? Por quanto tempo? | — | Prazo contratual; ETP §6 |
+| B1 | Qual problema você precisa resolver? Descreva a situação atual. | A resposta citar um objeto → “e esse objeto resolveria o quê, exatamente?” | ETP §2 | Norma — Lei nº 14.133/2021, art. 18, § 1º (o ETP deve evidenciar o problema a ser resolvido) e § 1º, I; IN SEGES nº 58/2022, art. 6º e art. 9º, I |
+| B2 | Quem é afetado pelo problema? Quantas pessoas/unidades? | Resposta vaga → pedir ordem de grandeza e fonte | ETP §2 | Técnica — Técnica de engenharia de requisitos: identificação de partes interessadas (stakeholders). Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea b (atores interessados e suas perspectivas) |
+| B3 | Com que frequência o problema ocorre? É contínuo, sazonal, pontual? | — | ETP §2, §7 | Técnica — Técnica de engenharia de requisitos: caracterização do problema (frequência e padrão de ocorrência) |
+| B4 | O que acontece se nada for contratado? Qual o impacto concreto? | “Vai ficar ruim” → impacto em prazo, custo, atendimento, obrigação legal | ETP §2, §12, §15 | Norma — Lei nº 14.133/2021, art. 18, caput, I, e § 1º, I (necessidade fundamentada em estudo que caracterize o interesse público envolvido) |
+| B5 | Como a necessidade é atendida hoje? O que falta nessa forma atual? | — | ETP §2, §5 | Técnica — Técnica de engenharia de requisitos: análise da situação atual (as-is) antes de definir a solução |
+| B6 | A necessidade é permanente ou temporária? Por quanto tempo? | — | Prazo contratual; ETP §6 | Norma — Lei nº 14.133/2021, art. 6º, XV (serviços e fornecimentos contínuos decorrem de necessidades permanentes ou prolongadas) e XXIII, a (prazo do contrato e prorrogação) |
 
 ### Bloco C — Resultado esperado e aceitação
 
 Objetivo: definir como se saberá que a contratação deu certo. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, IX (resultados pretendidos); critérios de medição e pagamento no TR (art. 6º, XXIII, g).
 
-| # | Pergunta | Aprofundar se… | Alimenta |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem |
 |---|---|---|---|
-| C1 | Se a contratação funcionar perfeitamente, o que muda na prática? | — | ETP §12 |
-| C2 | Como você mediria esse resultado? Existe indicador ou meta? | Sem indicador → propor medição simples e validar | Critério de aceitação no DRC; ETP §12 |
-| C3 | Qual o nível mínimo aceitável de desempenho/qualidade? Abaixo disso, não serve? | — | Requisito essencial; ETP §4 |
-| C4 | Em quanto tempo o resultado precisa aparecer? | — | ETP §6; modelo de execução do TR |
+| C1 | Se a contratação funcionar perfeitamente, o que muda na prática? | — | ETP §12 | Norma — Lei nº 14.133/2021, art. 18, § 1º, IX; IN SEGES nº 58/2022, art. 9º, X (resultados pretendidos) |
+| C2 | Como você mediria esse resultado? Existe indicador ou meta? | Sem indicador → propor medição simples e validar | Critério de aceitação no DRC; ETP §12 | Norma — Lei nº 14.133/2021, art. 6º, XXIII, g; IN SEGES/ME nº 81/2022, art. 9º, VII (critérios de medição e de pagamento). O critério de aceitação do DRC é proposta do método |
+| C3 | Qual o nível mínimo aceitável de desempenho/qualidade? Abaixo disso, não serve? | — | Requisito essencial; ETP §4 | Norma — IN SEGES nº 58/2022, art. 9º, II (padrões mínimos de qualidade e desempenho); Lei nº 14.133/2021, art. 6º, XIII |
+| C4 | Em quanto tempo o resultado precisa aparecer? | — | ETP §6; modelo de execução do TR | Norma — Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto) |
 
 ### Bloco D — Requisitos da solução
 
 Objetivo: requisitos necessários e suficientes, sem fechar a competição. Fundamento: IN 58/2022, art. 9º, II e § 2º.
 
-| # | Pergunta | Aprofundar se… | Alimenta |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem |
 |---|---|---|---|
-| D1 | O que a solução precisa entregar/fazer, no mínimo? | Lista de características sem função → ligar cada uma ao problema | Requisitos funcionais; ETP §4 |
-| D2 | Existem padrões mínimos de qualidade ou desempenho exigidos por norma? Quais? | — | ETP §4 |
-| D3 | Precisa ser compatível com algo que já existe (equipamento, sistema, padrão do órgão)? | Compatibilidade alegada → é técnica ou preferência? | ETP §4; risco de restritividade |
-| D4 | Garantia, manutenção ou assistência técnica são necessárias? Por quanto tempo e com qual prazo de atendimento? | — | ETP §4, §6; TR |
-| D5 | Há critérios de sustentabilidade aplicáveis (consumo de energia, material reciclado, logística reversa)? | — | ETP §4, §14 |
-| D6 | Alguma característica é indispensável a ponto de eliminar fornecedores? Por quê? | Sempre aprofundar: é o teste de restritividade | ETP §4, §5 |
+| D1 | O que a solução precisa entregar/fazer, no mínimo? | Lista de características sem função → ligar cada uma ao problema | Requisitos funcionais; ETP §4 | Norma — Lei nº 14.133/2021, art. 18, § 1º, III; IN SEGES nº 58/2022, art. 9º, II (requisitos necessários e suficientes à escolha da solução) |
+| D2 | Existem padrões mínimos de qualidade ou desempenho exigidos por norma? Quais? | — | ETP §4 | Norma — IN SEGES nº 58/2022, art. 9º, II (padrões mínimos de qualidade e desempenho) |
+| D3 | Precisa ser compatível com algo que já existe (equipamento, sistema, padrão do órgão)? | Compatibilidade alegada → é técnica ou preferência? | ETP §4; risco de restritividade | Norma — Lei nº 14.133/2021, art. 41, I, b (indicação de marca admitida para manter compatibilidade com plataformas e padrões já adotados) e art. 40, § 1º, I (compatibilidade) |
+| D4 | Garantia, manutenção ou assistência técnica são necessárias? Por quanto tempo e com qual prazo de atendimento? | — | ETP §4, §6; TR | Norma — Lei nº 14.133/2021, art. 18, § 1º, VII, e art. 40, § 1º, III; IN SEGES/ME nº 81/2022, art. 9º, I, d (garantia, manutenção e assistência técnica) |
+| D5 | Há critérios de sustentabilidade aplicáveis (consumo de energia, material reciclado, logística reversa)? | — | ETP §4, §14 | Norma — IN SEGES nº 58/2022, art. 9º, II (critérios e práticas de sustentabilidade); Lei nº 14.133/2021, art. 18, § 1º, XII |
+| D6 | Alguma característica é indispensável a ponto de eliminar fornecedores? Por quê? | Sempre aprofundar: é o teste de restritividade | ETP §4, §5 | Norma — IN SEGES nº 58/2022, art. 9º, § 2º (verificar se os requisitos que limitam a participação são realmente indispensáveis) |
 
 **Se for bem comum, acrescentar:** especificação segue catálogo eletrônico de padronização? Unidade de fornecimento e embalagem? Prazo de validade/vida útil mínima? Instalação ou montagem incluída?
 
 **Se for serviço comum, acrescentar:** natureza continuada ou por escopo? Frequência e horário de execução? Equipe, materiais e equipamentos são do contratado ou do órgão? Nível de serviço esperado (tempo de resposta, disponibilidade)?
 
+**Origem das perguntas adicionais do bloco D:**
+
+| # | Pergunta | Tipo | Origem |
+|---|---|---|---|
+| DB1 | Especificação segue catálogo eletrônico de padronização? | Bem comum | Norma — Lei nº 14.133/2021, art. 40, § 1º, I; IN SEGES/ME nº 81/2022, art. 9º, I, b (especificação preferencialmente conforme catálogo eletrônico de padronização) |
+| DB2 | Unidade de fornecimento e embalagem? | Bem comum | Norma — Lei nº 14.133/2021, art. 40, III (determinação de unidades e quantidades a serem adquiridas) |
+| DB3 | Prazo de validade/vida útil mínima? | Bem comum | Norma — Lei nº 14.133/2021, art. 40, § 1º, I (requisitos de durabilidade); IN SEGES/ME nº 81/2022, art. 9º, I, b |
+| DB4 | Instalação ou montagem incluída? | Bem comum | Norma — Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto) |
+| DS1 | Natureza continuada ou por escopo? | Serviço comum | Norma — Lei nº 14.133/2021, art. 6º, XV (serviços contínuos) e XXIII, a (natureza do objeto e prazo do contrato) |
+| DS2 | Frequência e horário de execução? | Serviço comum | Norma — Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto) |
+| DS3 | Equipe, materiais e equipamentos são do contratado ou do órgão? | Serviço comum | Norma — Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto) |
+| DS4 | Nível de serviço esperado (tempo de resposta, disponibilidade)? | Serviço comum | Norma — Lei nº 14.133/2021, art. 6º, XXIII, f e g; IN SEGES/ME nº 81/2022, art. 9º, VI e VII (modelo de gestão; critérios de medição) |
+
 ### Bloco E — Quantitativos
 
 Objetivo: quantidade com memória de cálculo. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, IV; IN 58/2022, art. 9º, V. Seção obrigatória do ETP (§7).
 
-| # | Pergunta | Aprofundar se… | Alimenta |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem |
 |---|---|---|---|
-| E1 | Qual a quantidade necessária e em qual unidade de medida? | — | ETP §7 |
-| E2 | Como você chegou a esse número? Mostre a conta ou a fonte. | Número redondo ou “estimativa” → reconstruir a partir de consumo, usuários, área, histórico | Memória de cálculo; ETP §7 |
-| E3 | Qual foi o consumo/uso nos últimos 12 meses? Houve falta ou sobra? | Sem histórico → registrar como pendência e buscar registros | ETP §7 |
-| E4 | A quantidade varia ao longo do ano ou entre unidades? | — | ETP §7, §9 |
-| E5 | A entrega/execução é de uma vez ou parcelada? Em quais locais e quantidades por local? | — | ETP §7, §9; TR |
-| E6 | Essa quantidade depende de outra contratação (correlata ou interdependente)? | — | ETP §10 |
+| E1 | Qual a quantidade necessária e em qual unidade de medida? | — | ETP §7 | Norma — Lei nº 14.133/2021, art. 18, § 1º, IV, e art. 40, III (unidades e quantidades) |
+| E2 | Como você chegou a esse número? Mostre a conta ou a fonte. | Número redondo ou “estimativa” → reconstruir a partir de consumo, usuários, área, histórico | Memória de cálculo; ETP §7 | Norma — Lei nº 14.133/2021, art. 18, § 1º, IV (memórias de cálculo e documentos de suporte); IN SEGES nº 58/2022, art. 9º, V. O aprofundamento diante de número redondo é técnica de engenharia de requisitos (aprofundamento) |
+| E3 | Qual foi o consumo/uso nos últimos 12 meses? Houve falta ou sobra? | Sem histórico → registrar como pendência e buscar registros | ETP §7 | Norma — Lei nº 14.133/2021, art. 40, caput (expectativa de consumo anual); Decreto nº 10.947/2022, art. 8º, III |
+| E4 | A quantidade varia ao longo do ano ou entre unidades? | — | ETP §7, §9 | Norma — Lei nº 14.133/2021, art. 40, III (consumo e utilização prováveis) |
+| E5 | A entrega/execução é de uma vez ou parcelada? Em quais locais e quantidades por local? | — | ETP §7, §9; TR | Norma — Lei nº 14.133/2021, art. 40, § 1º, II (locais de entrega); IN SEGES/ME nº 81/2022, art. 9º, I, c |
+| E6 | Essa quantidade depende de outra contratação (correlata ou interdependente)? | — | ETP §10 | Norma — Lei nº 14.133/2021, art. 18, § 1º, IV (interdependências com outras contratações) e XI; Decreto nº 10.947/2022, art. 8º, VII |
 
 ### Bloco F — Condições de entrega e execução
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| F1 | Onde e em que prazo deve ser entregue/executado, após a contratação? | Modelo de execução do TR; ETP §6 |
-| F2 | Como será o recebimento: quem confere, com quais critérios, provisório e definitivo? | TR; critério de aceitação |
-| F3 | Precisa de instalação, configuração ou treinamento? Para quantas pessoas? | ETP §6, §13 |
-| F4 | Existem janelas de horário ou restrições do local (acesso, segurança, funcionamento)? | TR; risco |
+| # | Pergunta | Alimenta | Origem |
+|---|---|---|---|
+| F1 | Onde e em que prazo deve ser entregue/executado, após a contratação? | Modelo de execução do TR; ETP §6 | Norma — Lei nº 14.133/2021, art. 40, § 1º, II, e art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, I, c, e V |
+| F2 | Como será o recebimento: quem confere, com quais critérios, provisório e definitivo? | TR; critério de aceitação | Norma — Lei nº 14.133/2021, art. 140 (recebimento provisório e definitivo), art. 40, § 1º, II, e art. 18, caput, III; IN SEGES/ME nº 81/2022, art. 9º, I, c |
+| F3 | Precisa de instalação, configuração ou treinamento? Para quantas pessoas? | ETP §6, §13 | Norma — Lei nº 14.133/2021, art. 18, § 1º, VII (solução como um todo) e X (capacitação de servidores); IN SEGES nº 58/2022, art. 9º, IV e XI |
+| F4 | Existem janelas de horário ou restrições do local (acesso, segurança, funcionamento)? | TR; risco | Técnica — Técnica de engenharia de requisitos: levantamento de restrições. Relaciona-se ao modelo de execução do objeto (Lei nº 14.133/2021, art. 6º, XXIII, e), que não trata expressamente dessas restrições |
 
 ### Bloco G — Mercado e alternativas (visão do demandante)
 
 Objetivo: colher o que o demandante sabe; o levantamento formal é da equipe de planejamento. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, V; IN 58/2022, art. 9º, III.
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| G1 | Que soluções você conhece para esse problema? Já viu outro órgão resolver? Como? | ETP §5 |
-| G2 | Faz sentido comprar, locar, contratar serviço ou executar internamente? Por quê? | ETP §5, §15 |
-| G3 | Conhece fornecedores que atendem? Quantos, aproximadamente? | ETP §5; risco de mercado restrito |
-| G4 | Tem referência de preço (contratação anterior, cotação, tabela)? Qual a fonte e a data? | ETP §8; pesquisa de preços (IN 65/2021) |
-| G5 | O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala? | ETP §9 (obrigatória) |
+| # | Pergunta | Alimenta | Origem |
+|---|---|---|---|
+| G1 | Que soluções você conhece para esse problema? Já viu outro órgão resolver? Como? | ETP §5 | Norma — IN SEGES nº 58/2022, art. 9º, III, a (contratações similares feitas por outros órgãos), e art. 12; Lei nº 14.133/2021, art. 18, § 1º, V |
+| G2 | Faz sentido comprar, locar, contratar serviço ou executar internamente? Por quê? | ETP §5, §15 | Norma — IN SEGES nº 58/2022, art. 9º, III, c (avaliar compra, locação ou acesso a bens); Lei nº 14.133/2021, art. 18, § 1º, V |
+| G3 | Conhece fornecedores que atendem? Quantos, aproximadamente? | ETP §5; risco de mercado restrito | Norma — IN SEGES nº 58/2022, art. 9º, § 2º (quantidade de fornecedores considerada restrita) |
+| G4 | Tem referência de preço (contratação anterior, cotação, tabela)? Qual a fonte e a data? | ETP §8; pesquisa de preços (IN 65/2021) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VI; IN SEGES/ME nº 65/2021 (pesquisa de preços: fontes, série de preços e memória de cálculo) |
+| G5 | O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala? | ETP §9 (obrigatória) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º |
 
 ### Bloco H — Restrições
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| H1 | Existe teto orçamentário ou estimativa preliminar de valor? Qual a fonte? | ETP §8; restrição no DRC |
-| H2 | Há norma interna, padronização ou contrato vigente que limite as opções? | ETP §4, §11 |
-| H3 | Alguma informação precisa ser sigilosa até a licitação? | ETP §8; classificação do ETP/TR |
-| H4 | A contratação pode esperar o próximo ciclo do PCA ou é urgente? Por quê? | ETP §11; risco |
+| # | Pergunta | Alimenta | Origem |
+|---|---|---|---|
+| H1 | Existe teto orçamentário ou estimativa preliminar de valor? Qual a fonte? | ETP §8; restrição no DRC | Norma — Decreto nº 10.947/2022, art. 8º, IV (estimativa preliminar do valor); Lei nº 14.133/2021, art. 18, § 1º, VI |
+| H2 | Há norma interna, padronização ou contrato vigente que limite as opções? | ETP §4, §11 | Norma — Lei nº 14.133/2021, art. 19, II, e art. 40, V, a (padronização); IN SEGES nº 58/2022, art. 7º |
+| H3 | Alguma informação precisa ser sigilosa até a licitação? | ETP §8; classificação do ETP/TR | Norma — Lei nº 14.133/2021, art. 18, § 1º, VI, e art. 24 (orçamento sigiloso); IN SEGES nº 58/2022, art. 13 |
+| H4 | A contratação pode esperar o próximo ciclo do PCA ou é urgente? Por quê? | ETP §11; risco | Norma — Decreto nº 10.947/2022, art. 8º, V (data pretendida) e VI (grau de prioridade) |
 
 ### Bloco I — Riscos e providências
 
 Fundamento: Lei nº 14.133/2021, art. 18, X, e art. 169; mapa de riscos atualizado ao final do ETP e do TR (Instrumento AGU/MGI).
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| I1 | O que pode dar errado nessa contratação ou na execução? | Mapa de riscos |
-| I2 | O ambiente está pronto para receber a solução (espaço, rede, energia, pessoal)? O que falta providenciar? | ETP §13 |
-| I3 | Precisa de licença, autorização ou capacitação prévia de servidores? | ETP §13 |
-| I4 | Há impacto ambiental esperado? Como mitigar? | ETP §14 |
-| I5 | Se o fornecedor atrasar ou falhar, qual o plano B? | Mapa de riscos; modelo de gestão |
+| # | Pergunta | Alimenta | Origem |
+|---|---|---|---|
+| I1 | O que pode dar errado nessa contratação ou na execução? | Mapa de riscos | Norma — Lei nº 14.133/2021, art. 18, caput, X (análise dos riscos), e art. 169 |
+| I2 | O ambiente está pronto para receber a solução (espaço, rede, energia, pessoal)? O que falta providenciar? | ETP §13 | Norma — Lei nº 14.133/2021, art. 18, § 1º, X; IN SEGES nº 58/2022, art. 9º, XI (adaptações no ambiente do órgão) |
+| I3 | Precisa de licença, autorização ou capacitação prévia de servidores? | ETP §13 | Norma — Lei nº 14.133/2021, art. 18, § 1º, X; IN SEGES nº 58/2022, art. 9º, XI (licenças, outorgas ou autorizações; capacitação de servidores) |
+| I4 | Há impacto ambiental esperado? Como mitigar? | ETP §14 | Norma — Lei nº 14.133/2021, art. 18, § 1º, XII; IN SEGES nº 58/2022, art. 9º, XII |
+| I5 | Se o fornecedor atrasar ou falhar, qual o plano B? | Mapa de riscos; modelo de gestão | Prática — Proposta do método: antecipar a resposta a falhas do fornecedor. Relaciona-se à análise de riscos (Lei nº 14.133/2021, art. 18, caput, X), que não exige plano B |
 
 ### Bloco J — Gestão e fiscalização
 
 Fundamento: modelo de gestão do contrato e critérios de medição e pagamento (Lei nº 14.133/2021, art. 6º, XXIII, f e g; IN 81/2022, art. 9º, VI e VII); fiscalização pelo art. 117 da Lei.
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| J1 | Quem vai fiscalizar/gestionar o contrato? Já está designado ou indicado? | ETP §13, §16; TR |
-| J2 | Como o fiscal vai verificar, na prática, se o requisito foi cumprido? Com que frequência? | Critério de aceitação; TR |
-| J3 | O pagamento depende de medição de resultado ou é fixo? O que reduz o pagamento? | Critérios de medição e pagamento do TR |
-| J4 | Que ocorrências devem gerar registro, glosa ou sanção? | Modelo de gestão do TR |
+| # | Pergunta | Alimenta | Origem |
+|---|---|---|---|
+| J1 | Quem vai fiscalizar/gestionar o contrato? Já está designado ou indicado? | ETP §13, §16; TR | Norma — Lei nº 14.133/2021, art. 117, caput (fiscais especialmente designados) |
+| J2 | Como o fiscal vai verificar, na prática, se o requisito foi cumprido? Com que frequência? | Critério de aceitação; TR | Norma — Lei nº 14.133/2021, art. 6º, XXIII, f e g; IN SEGES/ME nº 81/2022, art. 9º, VI e VII |
+| J3 | O pagamento depende de medição de resultado ou é fixo? O que reduz o pagamento? | Critérios de medição e pagamento do TR | Norma — Lei nº 14.133/2021, art. 6º, XXIII, g; IN SEGES/ME nº 81/2022, art. 9º, VII (critérios de medição e de pagamento) |
+| J4 | Que ocorrências devem gerar registro, glosa ou sanção? | Modelo de gestão do TR | Norma — Lei nº 14.133/2021, art. 117, § 1º (registro das ocorrências pelo fiscal); art. 6º, XXIII, f |
 
 ### Bloco K — Fechamento e validação
 
-1. **Playback:** o entrevistador lê problema (B), resultado esperado (C), requisitos essenciais (D), quantitativo e sua memória (E) e restrições (H). O demandante corrige o que estiver errado.
-2. **Priorização:** cada requisito é classificado como essencial, importante ou desejável, com o demandante.
-3. **Pendências:** listar o que ficou sem resposta, com responsável e prazo. Pendência crítica impede o gate da fase 2.
-4. **Validação:** demandante valida a ata (assinatura ou registro equivalente). Sem validação, a elicitação não está concluída.
+1. **Playback:** o entrevistador lê problema (B), resultado esperado (C), requisitos essenciais (D), quantitativo e sua memória (E) e restrições (H). O demandante corrige o que estiver errado.  
+   **Origem:** Técnica — Técnica de engenharia de requisitos: playback (releitura das respostas para confirmação pelo demandante). A ata de elicitação é proposta do método (documento-base, seção 15.7)
+2. **Priorização:** cada requisito é classificado como essencial, importante ou desejável, com o demandante.  
+   **Origem:** Técnica — Técnica de engenharia de requisitos: priorização de requisitos (essencial, importante, desejável)
+3. **Pendências:** listar o que ficou sem resposta, com responsável e prazo. Pendência crítica impede o gate da fase 2.  
+   **Origem:** Prática — Proposta do método: pendências com responsável e prazo e gates de fase (documento-base, seção 15.7)
+4. **Validação:** demandante valida a ata (assinatura ou registro equivalente). Sem validação, a elicitação não está concluída.  
+   **Origem:** Prática — Proposta do método: validação da ata pelo demandante (documento-base, seção 15.7)
 
 ## 4. Sinais de alerta durante a entrevista
 
-| Sinal | Risco | Reação |
-|---|---|---|
-| Objeto descrito com marca/modelo específico | Direcionamento; restrição indevida | Perguntar D6: qual característica é indispensável? |
-| Quantidade redonda sem memória | Sobrepreço, desperdício ou falta | Reconstruir pelo bloco E; se não der, pendência |
-| “Sempre foi assim” / cópia do TR anterior | Requisito herdado sem necessidade atual | Voltar ao bloco B; conferir desempenho anterior (A4) |
-| Prazo de entrega muito curto sem justificativa | Restrição de competição | Perguntar A3/H4: o que define esse prazo? |
-| Especificação detalhada demais para bem comum | Cópia de catálogo de fornecedor | Testar cada característica contra o problema (D1) |
-| Demandante não sabe quem usa nem quanto usa | Necessidade não evidenciada | Ouvir usuários reais antes de especificar |
-| Urgência sem fato gerador | Dispensa indevida; planejamento atropelado | Registrar o fato e a data; avaliar hipótese legal |
+| Sinal | Risco | Reação | Origem |
+|---|---|---|---|
+| Objeto descrito com marca/modelo específico | Direcionamento; restrição indevida | Perguntar D6: qual característica é indispensável? | Norma — Lei nº 14.133/2021, art. 41, I (indicação de marca só excepcionalmente e com justificativa formal). Apoio: Instrumento AGU/MGI, 2024 (direcionamento de marca como restrição indevida); Manual do TCU, 5ª ed., p. 243 |
+| Quantidade redonda sem memória | Sobrepreço, desperdício ou falta | Reconstruir pelo bloco E; se não der, pendência | Norma — Lei nº 14.133/2021, art. 18, § 1º, IV (quantidades acompanhadas das memórias de cálculo) |
+| “Sempre foi assim” / cópia do TR anterior | Requisito herdado sem necessidade atual | Voltar ao bloco B; conferir desempenho anterior (A4) | Prática — Prática de planejamento: requisito herdado sem reavaliação da necessidade atual. Relaciona-se à IN SEGES nº 58/2022, art. 10, III, que não trata da cópia de TR anterior |
+| Prazo de entrega muito curto sem justificativa | Restrição de competição | Perguntar A3/H4: o que define esse prazo? | Prática — Prática de planejamento: prazo curto sem justificativa como possível restrição à competição. Sem dispositivo específico localizado |
+| Especificação detalhada demais para bem comum | Cópia de catálogo de fornecedor | Testar cada característica contra o problema (D1) | Norma — IN SEGES nº 58/2022, art. 9º, II (requisitos necessários e suficientes) e § 3º (evitar exigências meramente formais) |
+| Demandante não sabe quem usa nem quanto usa | Necessidade não evidenciada | Ouvir usuários reais antes de especificar | Técnica — Técnica de engenharia de requisitos: ouvir os usuários reais (partes interessadas) antes de especificar |
+| Urgência sem fato gerador | Dispensa indevida; planejamento atropelado | Registrar o fato e a data; avaliar hipótese legal | Norma — Lei nº 14.133/2021, art. 75, VIII (dispensa por emergência exige urgência caracterizada e situação que possa ocasionar prejuízo ou comprometer a continuidade dos serviços) |
 
 ## 5. Saídas: ata e rascunho do DRC
 
@@ -247,3 +269,13 @@ Quando um agente de IA conduzir a entrevista (com o demandante ou com a equipe d
 5. Nunca complete resposta que o demandante não deu; registre pendência.
 6. Ao final, gere a ata no modelo da seção 5.1 e o rascunho do DRC com os requisitos numerados, e apresente o playback do bloco K para validação.
 7. Não redija o ETP nesta etapa: a saída da elicitação é ata + DRC. O ETP é gerado depois, a partir do DRC validado.
+
+## 9. Origem das perguntas
+
+A coluna **Origem** foi acrescentada em 15/12/2026 para dar rastreabilidade ao próprio roteiro. Cada item traz o tipo de origem e a origem:
+
+- **Norma:** dispositivo legal ou normativo conferido no texto das normas (Lei nº 14.133/2021, Decreto nº 10.947/2022, IN SEGES nº 58/2022, IN SEGES/ME nº 81/2022, IN SEGES/ME nº 65/2021). Indica de qual elemento exigido a pergunta foi derivada; a norma exige o conteúdo do artefato, não a pergunta em si.
+- **Técnica:** técnica de engenharia de requisitos (identificação de partes interessadas, caracterização do problema, análise da situação atual, levantamento de restrições, playback, priorização), sem dispositivo normativo correspondente.
+- **Prática:** proposta do método (documento-base, seção 15.7) ou prática de planejamento, sem dispositivo específico.
+
+Os mesmos dados estão em `app/dados/roteiro_elicitacao.json` (campos `origem` e `tipo_origem`) e aparecem no app, em cada pergunta da entrevista. O cruzamento com as listas de questões do Manual do TCU está em `docs/cruzamento-roteiro-tcu.md`; as propostas de novas perguntas desse cruzamento ainda não foram incorporadas ao roteiro.

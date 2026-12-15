@@ -413,3 +413,53 @@ def test_importacao_pdf_real_local():
     assert r["itens"] and all(i["quantidade"] and i["valor_unitario"] for i in r["itens"])
     assert r["demandante"] and r["responsavel_lancamento"]
     assert r["paginas_ignoradas"] >= 1
+
+
+# ---------------- origem das perguntas ----------------
+TIPOS_ORIGEM = {"norma", "técnica", "prática"}
+
+
+def _itens_roteiro():
+    itens = [(t["id"], t) for t in ROTEIRO["triagem"]]
+    for b in ROTEIRO["blocos"]:
+        itens += [(q["id"], q) for q in b["perguntas"] + b.get("perguntas_adicionais", [])]
+        itens += [(f["id"], f) for f in b["fechamento"] if isinstance(f, dict)]
+    itens += [(s["id"], s) for s in ROTEIRO["sinais_alerta"]]
+    return itens
+
+
+def test_toda_pergunta_tem_origem():
+    itens = _itens_roteiro()
+    assert len(itens) == 5 + 48 + 8 + 4 + 7
+    assert len(next(b for b in ROTEIRO["blocos"] if b["bloco"] == "K")["fechamento"]) == 4
+    for ident, item in itens:
+        assert item.get("origem", "").strip(), ident
+        assert item.get("tipo_origem") in TIPOS_ORIGEM, ident
+        if item["tipo_origem"] == "norma":
+            assert "art." in item["origem"] or "IN SEGES" in item["origem"], ident
+        if item["tipo_origem"] == "técnica":
+            assert item["origem"].startswith("Técnica de engenharia de requisitos:"), ident
+
+
+def test_perguntas_da_entrevista_levam_origem():
+    for tipo in ("", "Bem comum", "Serviço comum"):
+        for q in perguntas_entrevista(tipo=tipo):
+            assert q.get("origem") and q.get("tipo_origem") in TIPOS_ORIGEM, q["id"]
+
+
+def test_roteiro_md_tem_coluna_origem():
+    md = (RAIZ / "docs" / "roteiro-elicitacao-mvp.md").read_text(encoding="utf-8")
+    assert md.count("| Origem |") >= 10
+    for ident, item in _itens_roteiro():
+        assert item["origem"] in md, ident
+
+
+def test_app_mostra_origem_da_pergunta():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(RAIZ / "streamlit_app.py"), default_timeout=60).run()
+    _ir(at, "Entrevista")
+    assert not at.exception
+    rotulos = [e.label for e in at.expander]
+    assert "Origem desta pergunta" in rotulos
+    a1 = next(q for q in perguntas_entrevista() if q["id"] == "A1")
+    assert any(a1["origem"] in c.value for c in at.caption)

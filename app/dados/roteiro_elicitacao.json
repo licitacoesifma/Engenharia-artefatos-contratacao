@@ -11,7 +11,9 @@
         "Não, e não há justificativa",
         "Não sei"
       ],
-      "texto_roteiro": "Demanda prevista no PCA? Se não, há justificativa e caminho de inclusão? (Lei nº 14.133/2021, art. 18, caput; IN 58/2022, art. 7º)"
+      "texto_roteiro": "Demanda prevista no PCA? Se não, há justificativa e caminho de inclusão? (Lei nº 14.133/2021, art. 18, caput; IN 58/2022, art. 7º)",
+      "origem": "Lei nº 14.133/2021, art. 18, caput (fase preparatória compatível com o PCA) e § 1º, II; IN SEGES nº 58/2022, art. 7º e art. 9º, IX",
+      "tipo_origem": "norma"
     },
     {
       "id": "T2",
@@ -22,7 +24,9 @@
         "Sim, serviço comum",
         "Não: obra/engenharia, TIC, publicidade ou diálogo competitivo"
       ],
-      "texto_roteiro": "É contratação comum? Se for obra/engenharia, TIC, publicidade ou diálogo competitivo, está fora do MVP — registrar e seguir o fluxo específico."
+      "texto_roteiro": "É contratação comum? Se for obra/engenharia, TIC, publicidade ou diálogo competitivo, está fora do MVP — registrar e seguir o fluxo específico.",
+      "origem": "Lei nº 14.133/2021, art. 6º, XIII (definição de bens e serviços comuns). A exclusão de obra, TIC, publicidade e diálogo competitivo do MVP é proposta do método",
+      "tipo_origem": "norma"
     },
     {
       "id": "T3",
@@ -33,7 +37,9 @@
         "Sim: aplicar roteiro reduzido (blocos B, C, E e K)",
         "Não sei"
       ],
-      "texto_roteiro": "Incide hipótese de ETP facultado/dispensado (IN 58/2022, art. 14) ou de TR dispensado (IN 81/2022, art. 11)? Se sim, aplicar o roteiro reduzido: blocos B, C, E e K."
+      "texto_roteiro": "Incide hipótese de ETP facultado/dispensado (IN 58/2022, art. 14) ou de TR dispensado (IN 81/2022, art. 11)? Se sim, aplicar o roteiro reduzido: blocos B, C, E e K.",
+      "origem": "IN SEGES nº 58/2022, art. 14 (ETP facultado ou dispensado); IN SEGES/ME nº 81/2022, art. 11 (TR dispensado). O roteiro reduzido (blocos B, C, E e K) é proposta do método",
+      "tipo_origem": "norma"
     },
     {
       "id": "T4",
@@ -43,7 +49,9 @@
         "Sim",
         "Não"
       ],
-      "texto_roteiro": "Demandante identificado e com conhecimento do problema? Quem mais usa o objeto e deveria ser ouvido?"
+      "texto_roteiro": "Demandante identificado e com conhecimento do problema? Quem mais usa o objeto e deveria ser ouvido?",
+      "origem": "IN SEGES nº 58/2022, art. 3º, V (requisitante) e VI (área técnica, com conhecimento técnico-operacional do objeto). Identificar quem mais usa o objeto: Técnica de engenharia de requisitos: identificação de partes interessadas",
+      "tipo_origem": "norma"
     },
     {
       "id": "T5",
@@ -54,7 +62,9 @@
         "Não",
         "Não sei"
       ],
-      "texto_roteiro": "Existe contratação anterior idêntica ou semelhante? Trazer desempenho, quantitativos executados e problemas ocorridos (IN 58/2022, art. 10, III)."
+      "texto_roteiro": "Existe contratação anterior idêntica ou semelhante? Trazer desempenho, quantitativos executados e problemas ocorridos (IN 58/2022, art. 10, III).",
+      "origem": "IN SEGES nº 58/2022, art. 10, III (avaliar contratações anteriores voltadas a necessidade idêntica ou semelhante)",
+      "tipo_origem": "norma"
     }
   ],
   "blocos": [
@@ -67,25 +77,33 @@
           "id": "A1",
           "pergunta": "Qual unidade demanda e quem é o responsável pela necessidade?",
           "registra_em": "Ata",
-          "alimenta": "ETP §1, §3, §16"
+          "alimenta": "ETP §1, §3, §16",
+          "origem": "Decreto nº 10.947/2022, art. 8º, VIII (área requisitante e identificação do responsável); IN SEGES nº 58/2022, art. 3º, V",
+          "tipo_origem": "norma"
         },
         {
           "id": "A2",
           "pergunta": "A demanda está no PCA? Qual item?",
           "registra_em": "Ata",
-          "alimenta": "ETP §11"
+          "alimenta": "ETP §11",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, II; IN SEGES nº 58/2022, art. 9º, IX",
+          "tipo_origem": "norma"
         },
         {
           "id": "A3",
           "pergunta": "Existe data limite para a solução estar funcionando? O que acontece se atrasar?",
           "registra_em": "Restrição no DRC",
-          "alimenta": "ETP §2; risco"
+          "alimenta": "ETP §2; risco",
+          "origem": "Decreto nº 10.947/2022, art. 8º, V (data pretendida para a conclusão da contratação, para não gerar prejuízo ou descontinuidade)",
+          "tipo_origem": "norma"
         },
         {
           "id": "A4",
           "pergunta": "Já houve contratação para essa mesma necessidade? Como foi o desempenho?",
           "registra_em": "Ata",
-          "alimenta": "ETP §2, §5; lições aprendidas"
+          "alimenta": "ETP §2, §5; lições aprendidas",
+          "origem": "IN SEGES nº 58/2022, art. 10, III",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": []
@@ -99,37 +117,49 @@
           "id": "B1",
           "pergunta": "Qual problema você precisa resolver? Descreva a situação atual.",
           "aprofundar_se": "A resposta citar um objeto → “e esse objeto resolveria o quê, exatamente?”",
-          "alimenta": "ETP §2"
+          "alimenta": "ETP §2",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º (o ETP deve evidenciar o problema a ser resolvido) e § 1º, I; IN SEGES nº 58/2022, art. 6º e art. 9º, I",
+          "tipo_origem": "norma"
         },
         {
           "id": "B2",
           "pergunta": "Quem é afetado pelo problema? Quantas pessoas/unidades?",
           "aprofundar_se": "Resposta vaga → pedir ordem de grandeza e fonte",
-          "alimenta": "ETP §2"
+          "alimenta": "ETP §2",
+          "origem": "Técnica de engenharia de requisitos: identificação de partes interessadas (stakeholders). Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea b (atores interessados e suas perspectivas)",
+          "tipo_origem": "técnica"
         },
         {
           "id": "B3",
           "pergunta": "Com que frequência o problema ocorre? É contínuo, sazonal, pontual?",
           "aprofundar_se": "",
-          "alimenta": "ETP §2, §7"
+          "alimenta": "ETP §2, §7",
+          "origem": "Técnica de engenharia de requisitos: caracterização do problema (frequência e padrão de ocorrência)",
+          "tipo_origem": "técnica"
         },
         {
           "id": "B4",
           "pergunta": "O que acontece se nada for contratado? Qual o impacto concreto?",
           "aprofundar_se": "“Vai ficar ruim” → impacto em prazo, custo, atendimento, obrigação legal",
-          "alimenta": "ETP §2, §12, §15"
+          "alimenta": "ETP §2, §12, §15",
+          "origem": "Lei nº 14.133/2021, art. 18, caput, I, e § 1º, I (necessidade fundamentada em estudo que caracterize o interesse público envolvido)",
+          "tipo_origem": "norma"
         },
         {
           "id": "B5",
           "pergunta": "Como a necessidade é atendida hoje? O que falta nessa forma atual?",
           "aprofundar_se": "",
-          "alimenta": "ETP §2, §5"
+          "alimenta": "ETP §2, §5",
+          "origem": "Técnica de engenharia de requisitos: análise da situação atual (as-is) antes de definir a solução",
+          "tipo_origem": "técnica"
         },
         {
           "id": "B6",
           "pergunta": "A necessidade é permanente ou temporária? Por quanto tempo?",
           "aprofundar_se": "",
-          "alimenta": "Prazo contratual; ETP §6"
+          "alimenta": "Prazo contratual; ETP §6",
+          "origem": "Lei nº 14.133/2021, art. 6º, XV (serviços e fornecimentos contínuos decorrem de necessidades permanentes ou prolongadas) e XXIII, a (prazo do contrato e prorrogação)",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": []
@@ -143,25 +173,33 @@
           "id": "C1",
           "pergunta": "Se a contratação funcionar perfeitamente, o que muda na prática?",
           "aprofundar_se": "",
-          "alimenta": "ETP §12"
+          "alimenta": "ETP §12",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, IX; IN SEGES nº 58/2022, art. 9º, X (resultados pretendidos)",
+          "tipo_origem": "norma"
         },
         {
           "id": "C2",
           "pergunta": "Como você mediria esse resultado? Existe indicador ou meta?",
           "aprofundar_se": "Sem indicador → propor medição simples e validar",
-          "alimenta": "Critério de aceitação no DRC; ETP §12"
+          "alimenta": "Critério de aceitação no DRC; ETP §12",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, g; IN SEGES/ME nº 81/2022, art. 9º, VII (critérios de medição e de pagamento). O critério de aceitação do DRC é proposta do método",
+          "tipo_origem": "norma"
         },
         {
           "id": "C3",
           "pergunta": "Qual o nível mínimo aceitável de desempenho/qualidade? Abaixo disso, não serve?",
           "aprofundar_se": "",
-          "alimenta": "Requisito essencial; ETP §4"
+          "alimenta": "Requisito essencial; ETP §4",
+          "origem": "IN SEGES nº 58/2022, art. 9º, II (padrões mínimos de qualidade e desempenho); Lei nº 14.133/2021, art. 6º, XIII",
+          "tipo_origem": "norma"
         },
         {
           "id": "C4",
           "pergunta": "Em quanto tempo o resultado precisa aparecer?",
           "aprofundar_se": "",
-          "alimenta": "ETP §6; modelo de execução do TR"
+          "alimenta": "ETP §6; modelo de execução do TR",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto)",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": []
@@ -175,37 +213,49 @@
           "id": "D1",
           "pergunta": "O que a solução precisa entregar/fazer, no mínimo?",
           "aprofundar_se": "Lista de características sem função → ligar cada uma ao problema",
-          "alimenta": "Requisitos funcionais; ETP §4"
+          "alimenta": "Requisitos funcionais; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, III; IN SEGES nº 58/2022, art. 9º, II (requisitos necessários e suficientes à escolha da solução)",
+          "tipo_origem": "norma"
         },
         {
           "id": "D2",
           "pergunta": "Existem padrões mínimos de qualidade ou desempenho exigidos por norma? Quais?",
           "aprofundar_se": "",
-          "alimenta": "ETP §4"
+          "alimenta": "ETP §4",
+          "origem": "IN SEGES nº 58/2022, art. 9º, II (padrões mínimos de qualidade e desempenho)",
+          "tipo_origem": "norma"
         },
         {
           "id": "D3",
           "pergunta": "Precisa ser compatível com algo que já existe (equipamento, sistema, padrão do órgão)?",
           "aprofundar_se": "Compatibilidade alegada → é técnica ou preferência?",
-          "alimenta": "ETP §4; risco de restritividade"
+          "alimenta": "ETP §4; risco de restritividade",
+          "origem": "Lei nº 14.133/2021, art. 41, I, b (indicação de marca admitida para manter compatibilidade com plataformas e padrões já adotados) e art. 40, § 1º, I (compatibilidade)",
+          "tipo_origem": "norma"
         },
         {
           "id": "D4",
           "pergunta": "Garantia, manutenção ou assistência técnica são necessárias? Por quanto tempo e com qual prazo de atendimento?",
           "aprofundar_se": "",
-          "alimenta": "ETP §4, §6; TR"
+          "alimenta": "ETP §4, §6; TR",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VII, e art. 40, § 1º, III; IN SEGES/ME nº 81/2022, art. 9º, I, d (garantia, manutenção e assistência técnica)",
+          "tipo_origem": "norma"
         },
         {
           "id": "D5",
           "pergunta": "Há critérios de sustentabilidade aplicáveis (consumo de energia, material reciclado, logística reversa)?",
           "aprofundar_se": "",
-          "alimenta": "ETP §4, §14"
+          "alimenta": "ETP §4, §14",
+          "origem": "IN SEGES nº 58/2022, art. 9º, II (critérios e práticas de sustentabilidade); Lei nº 14.133/2021, art. 18, § 1º, XII",
+          "tipo_origem": "norma"
         },
         {
           "id": "D6",
           "pergunta": "Alguma característica é indispensável a ponto de eliminar fornecedores? Por quê?",
           "aprofundar_se": "Sempre aprofundar: é o teste de restritividade",
-          "alimenta": "ETP §4, §5"
+          "alimenta": "ETP §4, §5",
+          "origem": "IN SEGES nº 58/2022, art. 9º, § 2º (verificar se os requisitos que limitam a participação são realmente indispensáveis)",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": [],
@@ -214,49 +264,65 @@
           "id": "DB1",
           "pergunta": "Especificação segue catálogo eletrônico de padronização?",
           "tipo": "Bem comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 40, § 1º, I; IN SEGES/ME nº 81/2022, art. 9º, I, b (especificação preferencialmente conforme catálogo eletrônico de padronização)",
+          "tipo_origem": "norma"
         },
         {
           "id": "DB2",
           "pergunta": "Unidade de fornecimento e embalagem?",
           "tipo": "Bem comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 40, III (determinação de unidades e quantidades a serem adquiridas)",
+          "tipo_origem": "norma"
         },
         {
           "id": "DB3",
           "pergunta": "Prazo de validade/vida útil mínima?",
           "tipo": "Bem comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 40, § 1º, I (requisitos de durabilidade); IN SEGES/ME nº 81/2022, art. 9º, I, b",
+          "tipo_origem": "norma"
         },
         {
           "id": "DB4",
           "pergunta": "Instalação ou montagem incluída?",
           "tipo": "Bem comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto)",
+          "tipo_origem": "norma"
         },
         {
           "id": "DS1",
           "pergunta": "Natureza continuada ou por escopo?",
           "tipo": "Serviço comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 6º, XV (serviços contínuos) e XXIII, a (natureza do objeto e prazo do contrato)",
+          "tipo_origem": "norma"
         },
         {
           "id": "DS2",
           "pergunta": "Frequência e horário de execução?",
           "tipo": "Serviço comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto)",
+          "tipo_origem": "norma"
         },
         {
           "id": "DS3",
           "pergunta": "Equipe, materiais e equipamentos são do contratado ou do órgão?",
           "tipo": "Serviço comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, V (modelo de execução do objeto)",
+          "tipo_origem": "norma"
         },
         {
           "id": "DS4",
           "pergunta": "Nível de serviço esperado (tempo de resposta, disponibilidade)?",
           "tipo": "Serviço comum",
-          "alimenta": "Requisitos; ETP §4"
+          "alimenta": "Requisitos; ETP §4",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, f e g; IN SEGES/ME nº 81/2022, art. 9º, VI e VII (modelo de gestão; critérios de medição)",
+          "tipo_origem": "norma"
         }
       ],
       "texto_acrescimos": [
@@ -279,37 +345,49 @@
           "id": "E1",
           "pergunta": "Qual a quantidade necessária e em qual unidade de medida?",
           "aprofundar_se": "",
-          "alimenta": "ETP §7"
+          "alimenta": "ETP §7",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, IV, e art. 40, III (unidades e quantidades)",
+          "tipo_origem": "norma"
         },
         {
           "id": "E2",
           "pergunta": "Como você chegou a esse número? Mostre a conta ou a fonte.",
           "aprofundar_se": "Número redondo ou “estimativa” → reconstruir a partir de consumo, usuários, área, histórico",
-          "alimenta": "Memória de cálculo; ETP §7"
+          "alimenta": "Memória de cálculo; ETP §7",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, IV (memórias de cálculo e documentos de suporte); IN SEGES nº 58/2022, art. 9º, V. O aprofundamento diante de número redondo é técnica de engenharia de requisitos (aprofundamento)",
+          "tipo_origem": "norma"
         },
         {
           "id": "E3",
           "pergunta": "Qual foi o consumo/uso nos últimos 12 meses? Houve falta ou sobra?",
           "aprofundar_se": "Sem histórico → registrar como pendência e buscar registros",
-          "alimenta": "ETP §7"
+          "alimenta": "ETP §7",
+          "origem": "Lei nº 14.133/2021, art. 40, caput (expectativa de consumo anual); Decreto nº 10.947/2022, art. 8º, III",
+          "tipo_origem": "norma"
         },
         {
           "id": "E4",
           "pergunta": "A quantidade varia ao longo do ano ou entre unidades?",
           "aprofundar_se": "",
-          "alimenta": "ETP §7, §9"
+          "alimenta": "ETP §7, §9",
+          "origem": "Lei nº 14.133/2021, art. 40, III (consumo e utilização prováveis)",
+          "tipo_origem": "norma"
         },
         {
           "id": "E5",
           "pergunta": "A entrega/execução é de uma vez ou parcelada? Em quais locais e quantidades por local?",
           "aprofundar_se": "",
-          "alimenta": "ETP §7, §9; TR"
+          "alimenta": "ETP §7, §9; TR",
+          "origem": "Lei nº 14.133/2021, art. 40, § 1º, II (locais de entrega); IN SEGES/ME nº 81/2022, art. 9º, I, c",
+          "tipo_origem": "norma"
         },
         {
           "id": "E6",
           "pergunta": "Essa quantidade depende de outra contratação (correlata ou interdependente)?",
           "aprofundar_se": "",
-          "alimenta": "ETP §10"
+          "alimenta": "ETP §10",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, IV (interdependências com outras contratações) e XI; Decreto nº 10.947/2022, art. 8º, VII",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": []
@@ -322,22 +400,30 @@
         {
           "id": "F1",
           "pergunta": "Onde e em que prazo deve ser entregue/executado, após a contratação?",
-          "alimenta": "Modelo de execução do TR; ETP §6"
+          "alimenta": "Modelo de execução do TR; ETP §6",
+          "origem": "Lei nº 14.133/2021, art. 40, § 1º, II, e art. 6º, XXIII, e; IN SEGES/ME nº 81/2022, art. 9º, I, c, e V",
+          "tipo_origem": "norma"
         },
         {
           "id": "F2",
           "pergunta": "Como será o recebimento: quem confere, com quais critérios, provisório e definitivo?",
-          "alimenta": "TR; critério de aceitação"
+          "alimenta": "TR; critério de aceitação",
+          "origem": "Lei nº 14.133/2021, art. 140 (recebimento provisório e definitivo), art. 40, § 1º, II, e art. 18, caput, III; IN SEGES/ME nº 81/2022, art. 9º, I, c",
+          "tipo_origem": "norma"
         },
         {
           "id": "F3",
           "pergunta": "Precisa de instalação, configuração ou treinamento? Para quantas pessoas?",
-          "alimenta": "ETP §6, §13"
+          "alimenta": "ETP §6, §13",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VII (solução como um todo) e X (capacitação de servidores); IN SEGES nº 58/2022, art. 9º, IV e XI",
+          "tipo_origem": "norma"
         },
         {
           "id": "F4",
           "pergunta": "Existem janelas de horário ou restrições do local (acesso, segurança, funcionamento)?",
-          "alimenta": "TR; risco"
+          "alimenta": "TR; risco",
+          "origem": "Técnica de engenharia de requisitos: levantamento de restrições. Relaciona-se ao modelo de execução do objeto (Lei nº 14.133/2021, art. 6º, XXIII, e), que não trata expressamente dessas restrições",
+          "tipo_origem": "técnica"
         }
       ],
       "fechamento": []
@@ -350,27 +436,37 @@
         {
           "id": "G1",
           "pergunta": "Que soluções você conhece para esse problema? Já viu outro órgão resolver? Como?",
-          "alimenta": "ETP §5"
+          "alimenta": "ETP §5",
+          "origem": "IN SEGES nº 58/2022, art. 9º, III, a (contratações similares feitas por outros órgãos), e art. 12; Lei nº 14.133/2021, art. 18, § 1º, V",
+          "tipo_origem": "norma"
         },
         {
           "id": "G2",
           "pergunta": "Faz sentido comprar, locar, contratar serviço ou executar internamente? Por quê?",
-          "alimenta": "ETP §5, §15"
+          "alimenta": "ETP §5, §15",
+          "origem": "IN SEGES nº 58/2022, art. 9º, III, c (avaliar compra, locação ou acesso a bens); Lei nº 14.133/2021, art. 18, § 1º, V",
+          "tipo_origem": "norma"
         },
         {
           "id": "G3",
           "pergunta": "Conhece fornecedores que atendem? Quantos, aproximadamente?",
-          "alimenta": "ETP §5; risco de mercado restrito"
+          "alimenta": "ETP §5; risco de mercado restrito",
+          "origem": "IN SEGES nº 58/2022, art. 9º, § 2º (quantidade de fornecedores considerada restrita)",
+          "tipo_origem": "norma"
         },
         {
           "id": "G4",
           "pergunta": "Tem referência de preço (contratação anterior, cotação, tabela)? Qual a fonte e a data?",
-          "alimenta": "ETP §8; pesquisa de preços (IN 65/2021)"
+          "alimenta": "ETP §8; pesquisa de preços (IN 65/2021)",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VI; IN SEGES/ME nº 65/2021 (pesquisa de preços: fontes, série de preços e memória de cálculo)",
+          "tipo_origem": "norma"
         },
         {
           "id": "G5",
           "pergunta": "O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala?",
-          "alimenta": "ETP §9 (obrigatória)"
+          "alimenta": "ETP §9 (obrigatória)",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": []
@@ -383,22 +479,30 @@
         {
           "id": "H1",
           "pergunta": "Existe teto orçamentário ou estimativa preliminar de valor? Qual a fonte?",
-          "alimenta": "ETP §8; restrição no DRC"
+          "alimenta": "ETP §8; restrição no DRC",
+          "origem": "Decreto nº 10.947/2022, art. 8º, IV (estimativa preliminar do valor); Lei nº 14.133/2021, art. 18, § 1º, VI",
+          "tipo_origem": "norma"
         },
         {
           "id": "H2",
           "pergunta": "Há norma interna, padronização ou contrato vigente que limite as opções?",
-          "alimenta": "ETP §4, §11"
+          "alimenta": "ETP §4, §11",
+          "origem": "Lei nº 14.133/2021, art. 19, II, e art. 40, V, a (padronização); IN SEGES nº 58/2022, art. 7º",
+          "tipo_origem": "norma"
         },
         {
           "id": "H3",
           "pergunta": "Alguma informação precisa ser sigilosa até a licitação?",
-          "alimenta": "ETP §8; classificação do ETP/TR"
+          "alimenta": "ETP §8; classificação do ETP/TR",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VI, e art. 24 (orçamento sigiloso); IN SEGES nº 58/2022, art. 13",
+          "tipo_origem": "norma"
         },
         {
           "id": "H4",
           "pergunta": "A contratação pode esperar o próximo ciclo do PCA ou é urgente? Por quê?",
-          "alimenta": "ETP §11; risco"
+          "alimenta": "ETP §11; risco",
+          "origem": "Decreto nº 10.947/2022, art. 8º, V (data pretendida) e VI (grau de prioridade)",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": []
@@ -411,27 +515,37 @@
         {
           "id": "I1",
           "pergunta": "O que pode dar errado nessa contratação ou na execução?",
-          "alimenta": "Mapa de riscos"
+          "alimenta": "Mapa de riscos",
+          "origem": "Lei nº 14.133/2021, art. 18, caput, X (análise dos riscos), e art. 169",
+          "tipo_origem": "norma"
         },
         {
           "id": "I2",
           "pergunta": "O ambiente está pronto para receber a solução (espaço, rede, energia, pessoal)? O que falta providenciar?",
-          "alimenta": "ETP §13"
+          "alimenta": "ETP §13",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, X; IN SEGES nº 58/2022, art. 9º, XI (adaptações no ambiente do órgão)",
+          "tipo_origem": "norma"
         },
         {
           "id": "I3",
           "pergunta": "Precisa de licença, autorização ou capacitação prévia de servidores?",
-          "alimenta": "ETP §13"
+          "alimenta": "ETP §13",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, X; IN SEGES nº 58/2022, art. 9º, XI (licenças, outorgas ou autorizações; capacitação de servidores)",
+          "tipo_origem": "norma"
         },
         {
           "id": "I4",
           "pergunta": "Há impacto ambiental esperado? Como mitigar?",
-          "alimenta": "ETP §14"
+          "alimenta": "ETP §14",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, XII; IN SEGES nº 58/2022, art. 9º, XII",
+          "tipo_origem": "norma"
         },
         {
           "id": "I5",
           "pergunta": "Se o fornecedor atrasar ou falhar, qual o plano B?",
-          "alimenta": "Mapa de riscos; modelo de gestão"
+          "alimenta": "Mapa de riscos; modelo de gestão",
+          "origem": "Proposta do método: antecipar a resposta a falhas do fornecedor. Relaciona-se à análise de riscos (Lei nº 14.133/2021, art. 18, caput, X), que não exige plano B",
+          "tipo_origem": "prática"
         }
       ],
       "fechamento": []
@@ -444,22 +558,30 @@
         {
           "id": "J1",
           "pergunta": "Quem vai fiscalizar/gestionar o contrato? Já está designado ou indicado?",
-          "alimenta": "ETP §13, §16; TR"
+          "alimenta": "ETP §13, §16; TR",
+          "origem": "Lei nº 14.133/2021, art. 117, caput (fiscais especialmente designados)",
+          "tipo_origem": "norma"
         },
         {
           "id": "J2",
           "pergunta": "Como o fiscal vai verificar, na prática, se o requisito foi cumprido? Com que frequência?",
-          "alimenta": "Critério de aceitação; TR"
+          "alimenta": "Critério de aceitação; TR",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, f e g; IN SEGES/ME nº 81/2022, art. 9º, VI e VII",
+          "tipo_origem": "norma"
         },
         {
           "id": "J3",
           "pergunta": "O pagamento depende de medição de resultado ou é fixo? O que reduz o pagamento?",
-          "alimenta": "Critérios de medição e pagamento do TR"
+          "alimenta": "Critérios de medição e pagamento do TR",
+          "origem": "Lei nº 14.133/2021, art. 6º, XXIII, g; IN SEGES/ME nº 81/2022, art. 9º, VII (critérios de medição e de pagamento)",
+          "tipo_origem": "norma"
         },
         {
           "id": "J4",
           "pergunta": "Que ocorrências devem gerar registro, glosa ou sanção?",
-          "alimenta": "Modelo de gestão do TR"
+          "alimenta": "Modelo de gestão do TR",
+          "origem": "Lei nº 14.133/2021, art. 117, § 1º (registro das ocorrências pelo fiscal); art. 6º, XXIII, f",
+          "tipo_origem": "norma"
         }
       ],
       "fechamento": []
@@ -470,10 +592,30 @@
       "objetivo": "",
       "perguntas": [],
       "fechamento": [
-        "**Playback:** o entrevistador lê problema (B), resultado esperado (C), requisitos essenciais (D), quantitativo e sua memória (E) e restrições (H). O demandante corrige o que estiver errado.",
-        "**Priorização:** cada requisito é classificado como essencial, importante ou desejável, com o demandante.",
-        "**Pendências:** listar o que ficou sem resposta, com responsável e prazo. Pendência crítica impede o gate da fase 2.",
-        "**Validação:** demandante valida a ata (assinatura ou registro equivalente). Sem validação, a elicitação não está concluída."
+        {
+          "id": "K1",
+          "texto": "**Playback:** o entrevistador lê problema (B), resultado esperado (C), requisitos essenciais (D), quantitativo e sua memória (E) e restrições (H). O demandante corrige o que estiver errado.",
+          "origem": "Técnica de engenharia de requisitos: playback (releitura das respostas para confirmação pelo demandante). A ata de elicitação é proposta do método (documento-base, seção 15.7)",
+          "tipo_origem": "técnica"
+        },
+        {
+          "id": "K2",
+          "texto": "**Priorização:** cada requisito é classificado como essencial, importante ou desejável, com o demandante.",
+          "origem": "Técnica de engenharia de requisitos: priorização de requisitos (essencial, importante, desejável)",
+          "tipo_origem": "técnica"
+        },
+        {
+          "id": "K3",
+          "texto": "**Pendências:** listar o que ficou sem resposta, com responsável e prazo. Pendência crítica impede o gate da fase 2.",
+          "origem": "Proposta do método: pendências com responsável e prazo e gates de fase (documento-base, seção 15.7)",
+          "tipo_origem": "prática"
+        },
+        {
+          "id": "K4",
+          "texto": "**Validação:** demandante valida a ata (assinatura ou registro equivalente). Sem validação, a elicitação não está concluída.",
+          "origem": "Proposta do método: validação da ata pelo demandante (documento-base, seção 15.7)",
+          "tipo_origem": "prática"
+        }
       ]
     }
   ],
@@ -481,37 +623,58 @@
     {
       "sinal": "Objeto descrito com marca/modelo específico",
       "risco": "Direcionamento; restrição indevida",
-      "reacao": "Perguntar D6: qual característica é indispensável?"
+      "reacao": "Perguntar D6: qual característica é indispensável?",
+      "id": "S1",
+      "origem": "Lei nº 14.133/2021, art. 41, I (indicação de marca só excepcionalmente e com justificativa formal). Apoio: Instrumento AGU/MGI, 2024 (direcionamento de marca como restrição indevida); Manual do TCU, 5ª ed., p. 243",
+      "tipo_origem": "norma"
     },
     {
       "sinal": "Quantidade redonda sem memória",
       "risco": "Sobrepreço, desperdício ou falta",
-      "reacao": "Reconstruir pelo bloco E; se não der, pendência"
+      "reacao": "Reconstruir pelo bloco E; se não der, pendência",
+      "id": "S2",
+      "origem": "Lei nº 14.133/2021, art. 18, § 1º, IV (quantidades acompanhadas das memórias de cálculo)",
+      "tipo_origem": "norma"
     },
     {
       "sinal": "“Sempre foi assim” / cópia do TR anterior",
       "risco": "Requisito herdado sem necessidade atual",
-      "reacao": "Voltar ao bloco B; conferir desempenho anterior (A4)"
+      "reacao": "Voltar ao bloco B; conferir desempenho anterior (A4)",
+      "id": "S3",
+      "origem": "Prática de planejamento: requisito herdado sem reavaliação da necessidade atual. Relaciona-se à IN SEGES nº 58/2022, art. 10, III, que não trata da cópia de TR anterior",
+      "tipo_origem": "prática"
     },
     {
       "sinal": "Prazo de entrega muito curto sem justificativa",
       "risco": "Restrição de competição",
-      "reacao": "Perguntar A3/H4: o que define esse prazo?"
+      "reacao": "Perguntar A3/H4: o que define esse prazo?",
+      "id": "S4",
+      "origem": "Prática de planejamento: prazo curto sem justificativa como possível restrição à competição. Sem dispositivo específico localizado",
+      "tipo_origem": "prática"
     },
     {
       "sinal": "Especificação detalhada demais para bem comum",
       "risco": "Cópia de catálogo de fornecedor",
-      "reacao": "Testar cada característica contra o problema (D1)"
+      "reacao": "Testar cada característica contra o problema (D1)",
+      "id": "S5",
+      "origem": "IN SEGES nº 58/2022, art. 9º, II (requisitos necessários e suficientes) e § 3º (evitar exigências meramente formais)",
+      "tipo_origem": "norma"
     },
     {
       "sinal": "Demandante não sabe quem usa nem quanto usa",
       "risco": "Necessidade não evidenciada",
-      "reacao": "Ouvir usuários reais antes de especificar"
+      "reacao": "Ouvir usuários reais antes de especificar",
+      "id": "S6",
+      "origem": "Técnica de engenharia de requisitos: ouvir os usuários reais (partes interessadas) antes de especificar",
+      "tipo_origem": "técnica"
     },
     {
       "sinal": "Urgência sem fato gerador",
       "risco": "Dispensa indevida; planejamento atropelado",
-      "reacao": "Registrar o fato e a data; avaliar hipótese legal"
+      "reacao": "Registrar o fato e a data; avaliar hipótese legal",
+      "id": "S7",
+      "origem": "Lei nº 14.133/2021, art. 75, VIII (dispensa por emergência exige urgência caracterizada e situação que possa ocasionar prejuízo ou comprometer a continuidade dos serviços)",
+      "tipo_origem": "norma"
     }
   ],
   "resultados_triagem": {
@@ -525,5 +688,6 @@
     "C",
     "E",
     "K"
-  ]
+  ],
+  "origem_nota": "Campos origem e tipo_origem (norma, técnica ou prática) acrescentados em 15/12/2026. Dispositivos conferidos no texto das normas do repositório licitacoes-leis. Prática = proposta do método ou prática de planejamento sem dispositivo específico."
 }

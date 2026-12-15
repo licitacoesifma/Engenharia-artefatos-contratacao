@@ -19,6 +19,9 @@ from .processo import (
 ICONES = {"respondida": "✅", "pendencia": "❓", "pulada": "⏭️", "sem_resposta": "⬜"}
 
 
+ROTULO_ORIGEM = {"norma": "Norma", "técnica": "Técnica", "prática": "Prática"}
+
+
 def proc() -> dict:
     return st.session_state["proc"]
 
@@ -234,6 +237,8 @@ def pagina_triagem():
     for q in ROTEIRO["triagem"]:
         st.markdown("**" + q["id"] + ". " + q["pergunta"] + "**")
         st.caption("Fonte: " + q["fonte"])
+        if q.get("origem"):
+            st.caption("Origem (" + ROTULO_ORIGEM.get(q.get("tipo_origem", ""), q.get("tipo_origem", "")) + "): " + q["origem"])
         c1, c2 = st.columns([1, 1])
         with c1:
             campo(t[q["id"]], "resposta", "Resposta", opcoes=[""] + q["opcoes"], nome="tri_" + q["id"])
@@ -262,8 +267,12 @@ def pagina_triagem():
     st.caption("Resultado final: " + ROTEIRO["resultados_triagem"][resultado_triagem(t)["final"]])
 
     with st.expander("Sinais de alerta durante a entrevista (roteiro, seção 4)"):
-        st.table(pd.DataFrame(ROTEIRO["sinais_alerta"]).rename(
-            columns={"sinal": "Sinal", "risco": "Risco", "reacao": "Reação"}))
+        sinais_df = pd.DataFrame(ROTEIRO["sinais_alerta"])
+        if "tipo_origem" in sinais_df:
+            sinais_df["tipo_origem"] = sinais_df["tipo_origem"].map(lambda t: ROTULO_ORIGEM.get(t, t))
+        st.table(sinais_df.rename(
+            columns={"sinal": "Sinal", "risco": "Risco", "reacao": "Reação",
+                     "origem": "Origem", "tipo_origem": "Tipo de origem"}).drop(columns=["id"], errors="ignore"))
     navegacao_rodape("Triagem")
 
 
@@ -327,6 +336,9 @@ def pagina_entrevista():
     if q.get("aprofundar_se"):
         st.info("Aprofundar se… " + q["aprofundar_se"])
     st.caption("Alimenta: " + q.get("alimenta", "—"))
+    if q.get("origem"):
+        with st.expander("Origem desta pergunta"):
+            st.caption(ROTULO_ORIGEM.get(q.get("tipo_origem", ""), q.get("tipo_origem", "")) + " — " + q["origem"])
 
     # pré-preenchimento a partir do DFD
     dfd = p["dfd"]
@@ -386,7 +398,12 @@ def _fechamento(p, prog):
     bloco_k = next(b for b in ROTEIRO["blocos"] if b["bloco"] == "K")
     st.markdown("#### Bloco K — Fechamento e validação")
     for i, item in enumerate(bloco_k["fechamento"], 1):
-        st.markdown(f"{i}. {item}")
+        if isinstance(item, dict):
+            st.markdown(f"{i}. {item['texto']}")
+            if item.get("origem"):
+                st.caption("Origem (" + ROTULO_ORIGEM.get(item.get("tipo_origem", ""), "") + "): " + item["origem"])
+        else:
+            st.markdown(f"{i}. {item}")
     st.markdown("**Playback — leia de volta ao demandante:**")
     partes = [("Problema (B)", ["B1", "B4", "B5"]), ("Resultado esperado (C)", ["C1", "C2", "C3"]),
               ("Requisitos (D)", ["D1", "D2", "D3", "D4", "D5", "D6"]),
