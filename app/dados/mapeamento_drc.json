@@ -122,16 +122,26 @@
       "rotulo": "1. Problema",
       "fontes": [
         {
-          "origem": "resposta",
-          "pergunta": "B1"
+          "primeiro": [
+            {
+              "origem": "resposta",
+              "pergunta": "B1"
+            },
+            {
+              "origem": "dfd",
+              "campo": "justificativa",
+              "prefixo": "(do DFD) "
+            }
+          ]
         },
         {
-          "origem": "dfd",
-          "campo": "justificativa",
-          "prefixo": "(do DFD) "
+          "origem": "resposta",
+          "pergunta": "B7",
+          "prefixo": "Interesse público: "
         }
       ],
-      "modo": "primeiro"
+      "modo": "juntar",
+      "separador": " "
     },
     {
       "destino": "problema.afetados",
@@ -238,8 +248,37 @@
       "rotulo": "5. Parcelamento",
       "fontes": [
         {
-          "origem": "resposta",
-          "pergunta": "G5"
+          "primeiro": [
+            {
+              "juntar": [
+                {
+                  "origem": "resposta",
+                  "pergunta": "G5a",
+                  "prefixo": "Viabilidade técnica: "
+                },
+                {
+                  "origem": "resposta",
+                  "pergunta": "G5b",
+                  "prefixo": "Viabilidade econômica: "
+                },
+                {
+                  "origem": "resposta",
+                  "pergunta": "G5c",
+                  "prefixo": "Escala: "
+                },
+                {
+                  "origem": "resposta",
+                  "pergunta": "G5d",
+                  "prefixo": "Mercado e competição: "
+                }
+              ],
+              "separador": " "
+            },
+            {
+              "origem": "resposta",
+              "pergunta": "G5"
+            }
+          ]
         }
       ],
       "modo": "primeiro"
@@ -672,6 +711,32 @@
             "alternativa": "(referência de preço informada na elicitação)",
             "referencia_preco": {
               "resposta": "G4"
+            }
+          }
+        },
+        {
+          "quando": [
+            "G6"
+          ],
+          "valores": {
+            "alternativa": {
+              "juntar": [
+                {
+                  "resposta": "G6",
+                  "prefixo": "Modelos de oferta do mercado: "
+                }
+              ]
+            }
+          }
+        },
+        {
+          "quando": [
+            "G7"
+          ],
+          "valores": {
+            "alternativa": "(formação de preço no mercado, visão do demandante)",
+            "referencia_preco": {
+              "resposta": "G7"
             }
           }
         }

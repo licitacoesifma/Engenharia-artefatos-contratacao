@@ -123,7 +123,7 @@
         "motivo_pulo": ""
       },
       "B2": {
-        "resposta": "Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica.",
+        "resposta": "Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica. Estudantes relatam filas no intervalo; a manutenção reclama de equipamentos antigos; a secretaria aponta reclamações recorrentes.",
         "nao_sei": false,
         "observacao": "",
         "pulada": false,
@@ -152,6 +152,13 @@
       },
       "B6": {
         "resposta": "Necessidade permanente.",
+        "nao_sei": false,
+        "observacao": "",
+        "pulada": false,
+        "motivo_pulo": ""
+      },
+      "B7": {
+        "resposta": "Garantir acesso à água potável aos estudantes e servidores durante as atividades acadêmicas, condição para a permanência e o bem-estar no campus.",
         "nao_sei": false,
         "observacao": "",
         "pulada": false,
@@ -353,8 +360,43 @@
         "pulada": false,
         "motivo_pulo": ""
       },
-      "G5": {
-        "resposta": "Pode ser dividido em dois itens (bebedouro e purificador), sem perda relevante de escala.",
+      "G5a": {
+        "resposta": "Sim, tecnicamente: bebedouros e purificadores podem ser fornecidos separadamente.",
+        "nao_sei": false,
+        "observacao": "",
+        "pulada": false,
+        "motivo_pulo": ""
+      },
+      "G5b": {
+        "resposta": "Sim, há fornecedores distintos para cada tipo de equipamento.",
+        "nao_sei": false,
+        "observacao": "",
+        "pulada": false,
+        "motivo_pulo": ""
+      },
+      "G5c": {
+        "resposta": "Não há perda relevante de escala, pois os dois itens têm demanda própria.",
+        "nao_sei": false,
+        "observacao": "",
+        "pulada": false,
+        "motivo_pulo": ""
+      },
+      "G5d": {
+        "resposta": "Sim, a divisão permite que fornecedores de apenas um dos itens participem.",
+        "nao_sei": false,
+        "observacao": "",
+        "pulada": false,
+        "motivo_pulo": ""
+      },
+      "G6": {
+        "resposta": "Predomina a venda do equipamento; há pouca oferta regional de locação com manutenção.",
+        "nao_sei": false,
+        "observacao": "",
+        "pulada": false,
+        "motivo_pulo": ""
+      },
+      "G7": {
+        "resposta": "Por unidade de equipamento, com instalação cobrada à parte por alguns fornecedores.",
         "nao_sei": false,
         "observacao": "",
         "pulada": false,
@@ -468,12 +510,12 @@
     "unidade": "Departamento de Ensino — Servidora Exemplo A",
     "entrevistador": "Servidor Exemplo C",
     "dfd_pca": "DFD 12/2026 / PCA 2027",
-    "problema": "[B1] Estudantes e servidores dos blocos de salas de aula não dispõem de água potável refrigerada em quantidade suficiente durante os três turnos.\n[B2] Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica.\n[B3] Contínuo, durante todo o ano letivo.\n[B4] Filas e deslocamento de estudantes para outros blocos durante o intervalo, com perda de tempo de aula, e uso de copos descartáveis.\n[B5] Há 6 bebedouros, dos quais 4 estão quebrados ou interditados pela manutenção.\n[B6] Necessidade permanente.",
+    "problema": "[B1] Estudantes e servidores dos blocos de salas de aula não dispõem de água potável refrigerada em quantidade suficiente durante os três turnos.\n[B2] Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica. Estudantes relatam filas no intervalo; a manutenção reclama de equipamentos antigos; a secretaria aponta reclamações recorrentes.\n[B3] Contínuo, durante todo o ano letivo.\n[B4] Filas e deslocamento de estudantes para outros blocos durante o intervalo, com perda de tempo de aula, e uso de copos descartáveis.\n[B5] Há 6 bebedouros, dos quais 4 estão quebrados ou interditados pela manutenção.\n[B6] Necessidade permanente.\n[B7] Garantir acesso à água potável aos estudantes e servidores durante as atividades acadêmicas, condição para a permanência e o bem-estar no campus.",
     "resultado": "[C1] Água potável refrigerada disponível em todos os pavimentos dos blocos de salas de aula.\n[C2] Percentual de pavimentos com ao menos um ponto funcionando; meta de 100%, por vistoria mensal.\n[C3] Ao menos um ponto de água potável refrigerada funcionando em cada pavimento.\n[C4] Até 30 dias após a instalação.",
     "requisitos": "D1: Fornecimento de água potável refrigerada, com capacidade mínima de 100 litros/hora.\nD2: Conformidade com normas técnicas de aparelhos para melhoria da qualidade da água (certificação do Inmetro).\nD3: Não há compatibilidade exigida; a rede elétrica é 220 V.\nD4: Garantia mínima de 12 meses, com assistência técnica em até 5 dias úteis após o chamado.\nD5: Baixo consumo de energia (selo Procel) e logística reversa das embalagens.\nD6: Acessibilidade a pessoas em cadeira de rodas; não elimina fornecedores, pois há modelos acessíveis no mercado.\nDB1: Não há item no catálogo eletrônico de padronização para este objeto (verificar).\nDB2: Unidade: unidade; embalagem original do fabricante.\nDB3: Vida útil mínima compatível com a garantia de 12 meses.\nDB4: Sim, instalação incluída.",
     "quantitativo": "[E1] 12 bebedouros de coluna e 3 purificadores de parede.\n[E2] 3 blocos × 2 pavimentos × 2 bebedouros por pavimento = 12; 1 purificador por sala de professores = 3.\n[E3] Não há registro de consumo de água; houve falta de pontos funcionando durante todo o ano.\n[E4] Demanda maior no turno vespertino e nos meses mais quentes (setembro a dezembro).\n[E5] Entrega única, nos blocos A, B e C.\n[E6] Não depende de outra contratação; a instalação elétrica dos pontos já existe.",
     "entrega": "[F1] Almoxarifado do Campus Exemplo, em até 30 dias após a nota de empenho; instalação em até 10 dias úteis.\n[F2] Recebimento provisório pelo almoxarifado; definitivo pelo fiscal após instalação e teste de funcionamento.\n[F3] Instalação incluída, com orientação básica de uso ao setor de manutenção.\n[F4] Instalação em dias úteis, das 8h às 17h, sem interromper aulas.",
-    "alternativas": "[G1] Compra de equipamentos novos; também se avaliou consertar os existentes e locação com manutenção.\n[G2] Comprar: os equipamentos existentes são antigos e sem acessibilidade; a locação tem pouca oferta regional.\n[G3] Pelo menos 3 fornecedores conhecidos na região.\n[G4] Contratação similar de outro campus em 2025 (fictícia).\n[G5] Pode ser dividido em dois itens (bebedouro e purificador), sem perda relevante de escala.",
+    "alternativas": "[G1] Compra de equipamentos novos; também se avaliou consertar os existentes e locação com manutenção.\n[G2] Comprar: os equipamentos existentes são antigos e sem acessibilidade; a locação tem pouca oferta regional.\n[G3] Pelo menos 3 fornecedores conhecidos na região.\n[G4] Contratação similar de outro campus em 2025 (fictícia).\n[G5a] Sim, tecnicamente: bebedouros e purificadores podem ser fornecidos separadamente.\n[G5b] Sim, há fornecedores distintos para cada tipo de equipamento.\n[G5c] Não há perda relevante de escala, pois os dois itens têm demanda própria.\n[G5d] Sim, a divisão permite que fornecedores de apenas um dos itens participem.\n[G6] Predomina a venda do equipamento; há pouca oferta regional de locação com manutenção.\n[G7] Por unidade de equipamento, com instalação cobrada à parte por alguns fornecedores.",
     "restricoes": "[A3] A solução precisa estar funcionando antes do início do semestre 2027.1; se atrasar, os estudantes continuam sem água nos blocos.\n[H1] Estimativa preliminar de R$ 45.000,00, conforme o DFD.\n[H2] Não há norma interna ou padronização que limite as opções.\n[H3] Não há informação sigilosa.\n[H4] Não pode esperar o próximo ciclo: precisa estar pronto antes de 2027.1.",
     "riscos": "[I1] Atraso na entrega dos equipamentos; pontos elétricos ou hidráulicos inadequados.\n[I2] Os pontos elétricos e hidráulicos existem; falta conferir o estado antes da entrega.\n[I3] Designar fiscal e suplente até a assinatura do contrato.\n[I4] Gás refrigerante de baixo impacto; logística reversa de embalagens e equipamentos substituídos.\n[I5] Remanejamento temporário de bebedouros de outros setores.",
     "gestao": "[J1] Servidor Exemplo D, fiscal técnico, designação prevista.\n[J2] Conferência na entrega (modelo, capacidade, selo) e teste após a instalação; registro em termo.\n[J3] Pagamento único após o recebimento definitivo.\n[J4] Atraso na entrega ou defeito na garantia: registro de ocorrência e sanções do TR.",
@@ -516,8 +558,8 @@
     },
     "problema": {
       "situacao_atual": "Há 6 bebedouros, dos quais 4 estão quebrados ou interditados pela manutenção.",
-      "problema": "Estudantes e servidores dos blocos de salas de aula não dispõem de água potável refrigerada em quantidade suficiente durante os três turnos.",
-      "afetados": "Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica.",
+      "problema": "Estudantes e servidores dos blocos de salas de aula não dispõem de água potável refrigerada em quantidade suficiente durante os três turnos. Interesse público: Garantir acesso à água potável aos estudantes e servidores durante as atividades acadêmicas, condição para a permanência e o bem-estar no campus.",
+      "afetados": "Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica. Estudantes relatam filas no intervalo; a manutenção reclama de equipamentos antigos; a secretaria aponta reclamações recorrentes.",
       "frequencia": "Contínuo, durante todo o ano letivo. Permanente/temporária: Necessidade permanente.",
       "impacto_nao_contratar": "Filas e deslocamento de estudantes para outros blocos durante o intervalo, com perda de tempo de aula, e uso de copos descartáveis.",
       "contratacao_anterior": "Sim, em 2019. Dois equipamentos apresentaram defeito no compressor antes de 3 anos de uso."
@@ -531,7 +573,7 @@
       "correlatas": "Não depende de outra contratação; a instalação elétrica dos pontos já existe. (DFD, vinculação) Não há vinculação com outro DFD"
     },
     "alternativas_extra": {
-      "parcelamento": "Pode ser dividido em dois itens (bebedouro e purificador), sem perda relevante de escala."
+      "parcelamento": "Viabilidade técnica: Sim, tecnicamente: bebedouros e purificadores podem ser fornecidos separadamente. Viabilidade econômica: Sim, há fornecedores distintos para cada tipo de equipamento. Escala: Não há perda relevante de escala, pois os dois itens têm demanda própria. Mercado e competição: Sim, a divisão permite que fornecedores de apenas um dos itens participem."
     },
     "entrega": {
       "local_prazo": "Almoxarifado do Campus Exemplo, em até 30 dias após a nota de empenho; instalação em até 10 dias úteis.",
@@ -674,6 +716,20 @@
         "vantagens": "",
         "desvantagens": "",
         "referencia_preco": "Contratação similar de outro campus em 2025 (fictícia)."
+      },
+      {
+        "alternativa": "Modelos de oferta do mercado: Predomina a venda do equipamento; há pouca oferta regional de locação com manutenção.",
+        "atende": "",
+        "vantagens": "",
+        "desvantagens": "",
+        "referencia_preco": ""
+      },
+      {
+        "alternativa": "(formação de preço no mercado, visão do demandante)",
+        "atende": "",
+        "vantagens": "",
+        "desvantagens": "",
+        "referencia_preco": "Por unidade de equipamento, com instalação cobrada à parte por alguns fornecedores."
       }
     ],
     "restricoes": [
@@ -770,8 +826,8 @@
       "identificacao.tipo_contratacao": "Bem comum",
       "identificacao.ata_elicitacao": "Ata de elicitação de 02/12/2026 — Aquisição de bebedouros e purificadores de água para os blocos de salas de aula do Campus Exemplo (fictício)",
       "problema.situacao_atual": "Há 6 bebedouros, dos quais 4 estão quebrados ou interditados pela manutenção.",
-      "problema.problema": "Estudantes e servidores dos blocos de salas de aula não dispõem de água potável refrigerada em quantidade suficiente durante os três turnos.",
-      "problema.afetados": "Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica.",
+      "problema.problema": "Estudantes e servidores dos blocos de salas de aula não dispõem de água potável refrigerada em quantidade suficiente durante os três turnos. Interesse público: Garantir acesso à água potável aos estudantes e servidores durante as atividades acadêmicas, condição para a permanência e o bem-estar no campus.",
+      "problema.afetados": "Cerca de 1.800 estudantes e 120 servidores, segundo a secretaria acadêmica. Estudantes relatam filas no intervalo; a manutenção reclama de equipamentos antigos; a secretaria aponta reclamações recorrentes.",
       "problema.frequencia": "Contínuo, durante todo o ano letivo. Permanente/temporária: Necessidade permanente.",
       "problema.impacto_nao_contratar": "Filas e deslocamento de estudantes para outros blocos durante o intervalo, com perda de tempo de aula, e uso de copos descartáveis.",
       "problema.contratacao_anterior": "Sim, em 2019. Dois equipamentos apresentaram defeito no compressor antes de 3 anos de uso.",
@@ -779,7 +835,7 @@
       "quantitativos_extra.variacao": "Demanda maior no turno vespertino e nos meses mais quentes (setembro a dezembro).",
       "quantitativos_extra.entrega": "Entrega única, nos blocos A, B e C.",
       "quantitativos_extra.correlatas": "Não depende de outra contratação; a instalação elétrica dos pontos já existe. (DFD, vinculação) Não há vinculação com outro DFD",
-      "alternativas_extra.parcelamento": "Pode ser dividido em dois itens (bebedouro e purificador), sem perda relevante de escala.",
+      "alternativas_extra.parcelamento": "Viabilidade técnica: Sim, tecnicamente: bebedouros e purificadores podem ser fornecidos separadamente. Viabilidade econômica: Sim, há fornecedores distintos para cada tipo de equipamento. Escala: Não há perda relevante de escala, pois os dois itens têm demanda própria. Mercado e competição: Sim, a divisão permite que fornecedores de apenas um dos itens participem.",
       "entrega.local_prazo": "Almoxarifado do Campus Exemplo, em até 30 dias após a nota de empenho; instalação em até 10 dias úteis.",
       "entrega.recebimento": "Recebimento provisório pelo almoxarifado; definitivo pelo fiscal após instalação e teste de funcionamento.",
       "entrega.instalacao": "Instalação incluída, com orientação básica de uso ao setor de manutenção. Instalação/montagem: Sim, instalação incluída.",
@@ -915,6 +971,20 @@
           "vantagens": "",
           "desvantagens": "",
           "referencia_preco": "Contratação similar de outro campus em 2025 (fictícia)."
+        },
+        {
+          "alternativa": "Modelos de oferta do mercado: Predomina a venda do equipamento; há pouca oferta regional de locação com manutenção.",
+          "atende": "",
+          "vantagens": "",
+          "desvantagens": "",
+          "referencia_preco": ""
+        },
+        {
+          "alternativa": "(formação de preço no mercado, visão do demandante)",
+          "atende": "",
+          "vantagens": "",
+          "desvantagens": "",
+          "referencia_preco": "Por unidade de equipamento, com instalação cobrada à parte por alguns fornecedores."
         }
       ],
       "restricoes": [

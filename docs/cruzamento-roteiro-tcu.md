@@ -1,6 +1,6 @@
 # Cruzamento do roteiro de elicitação com as questões do Manual do TCU
 
-Data: 15/12/2026. Situação: **proposta para aprovação do Kristiano**. O conteúdo das perguntas do roteiro e do app **não foi alterado**.
+Data: 15/12/2026. Situação: as 6 propostas da seção 5 foram **aprovadas pelo Kristiano e aplicadas em 15/12/2026** no roteiro, no JSON do roteiro, no app e no mapeamento para o DRC. As seções 3 a 5 registram o cruzamento como foi feito antes das mudanças; a cobertura depois da aplicação está na seção 7.
 
 **Fonte:** TCU, *Licitações e Contratos: Orientações e Jurisprudência do TCU*, 5ª ed., 2025 (versão 4.0). PDF: https://portal.tcu.gov.br/uploads/Manual_de_Licitacoes_e_Contratos_5a_edicao_versao_4_0_1d0589214f.pdf (página da publicação: https://portal.tcu.gov.br/publicacoes-institucionais/cartilha-manual-ou-tutorial/licitacoes-e-contratos-orientacoes-e-jurisprudencia-do-tcu).
 
@@ -51,9 +51,9 @@ O cruzamento considera o que o demandante responde. O levantamento formal de mer
 3. **Parcelamento (L2).** G5 junta numa só pergunta os quatro testes do Acórdão 4039/2020. Ficam implícitos a viabilidade técnica, a viabilidade econômica e o efeito sobre a competitividade.
 4. **Modelos de oferta do mercado (L3).** É a maior lacuna: o roteiro não pergunta como os fornecedores oferecem, licenciam ou cobram a solução, e só em parte pergunta quem são eles e como formam preço. No caso julgado pelo Acórdão 1567/2018, foi justamente a falta dessa análise no ETP que o TCU apontou.
 
-## 5. Perguntas propostas (aguardam aprovação)
+## 5. Perguntas propostas (aprovadas e aplicadas em 15/12/2026)
 
-Nenhuma destas propostas foi incluída no roteiro nem no app. Os IDs são sugestões e seguem a numeração atual.
+As propostas abaixo foram aprovadas e aplicadas em 15/12/2026. O desdobramento de G5 recebeu os IDs G5a (viabilidade técnica), G5b (viabilidade econômica), G5c (perda de escala) e G5d (mercado e competição).
 
 | ID sugerido | Bloco | Pergunta proposta | Trata | Origem proposta | Tipo |
 |---|---|---|---|---|---|
@@ -67,7 +67,7 @@ Nenhuma destas propostas foi incluída no roteiro nem no app. Os IDs são sugest
 
 Observação sobre G6 e G7: o demandante pode não conhecer o mercado. Pela regra 4 do roteiro ("não inventar"), a resposta "não sei" viraria pendência para a equipe de planejamento, que faz o levantamento formal.
 
-## 6. Origem das perguntas atuais (resumo)
+## 6. Origem das perguntas (resumo antes das mudanças)
 
 Foram classificados 72 itens: triagem T1–T5, 48 perguntas A1–J4, 8 adicionais do bloco D, 4 passos do bloco K e 7 sinais de alerta.
 
@@ -78,3 +78,41 @@ Foram classificados 72 itens: triagem T1–T5, 48 perguntas A1–J4, 8 adicionai
 | Prática | 5 (I5, K3, K4, S3, S4) |
 
 Os 12 itens sem base normativa direta estão listados acima. O detalhe de cada um está na coluna "Origem" de `docs/roteiro-elicitacao-mvp.md` e nos campos `origem` e `tipo_origem` de `app/dados/roteiro_elicitacao.json`.
+
+## 7. Aplicação das propostas e nova cobertura (15/12/2026)
+
+Mudanças aplicadas:
+
+| ID | Mudança |
+|---|---|
+| B2 | Passa a perguntar também: "Como cada grupo afetado vê o problema? As visões são diferentes?" |
+| B7 | Nova: "Qual interesse público será atendido ao resolver esse problema?" |
+| G3 | Passa a perguntar: "Conhece fornecedores que atendem? Quais são e quantos são, aproximadamente?" |
+| G5a–G5d | G5 desdobrada em quatro perguntas: viabilidade técnica, viabilidade econômica, perda de escala e efeito sobre o mercado e a competição |
+| G6 | Nova: "Como os fornecedores costumam oferecer essa solução: venda, locação, assinatura, licença, serviço por demanda? Há modelos diferentes no mercado?" |
+| G7 | Nova: "Como o preço costuma ser formado nesse mercado: por unidade, por usuário, por licença, por mensalidade, por hora?" |
+
+Rascunhos salvos antes da mudança com resposta na antiga G5 continuam carregando: a resposta vai para G5a, com uma observação indicando a origem.
+
+Nova cobertura, com o mesmo critério da seção 2:
+
+| # | Questão do TCU | Antes | Depois | Perguntas do roteiro |
+|---|---|---|---|---|
+| 1 | Problema a resolver | Coberta | Coberta | B1 |
+| 2 | Atores interessados e suas perspectivas | Parcialmente coberta | Coberta | B2 (agora pergunta também como cada grupo vê o problema); apoio em T4 |
+| 3 | Interesse público a ser atendido | Parcialmente coberta | Coberta | B7; apoio em B4 |
+| 4 | Resultados e benefícios | Coberta | Coberta | C1 |
+| 5 | Viabilidade técnica de dividir | Parcialmente coberta | Coberta | G5a |
+| 6 | Viabilidade econômica de dividir | Parcialmente coberta | Coberta | G5b |
+| 7 | Perda de escala ao dividir | Coberta | Coberta | G5c; apoio em E6 |
+| 8 | Mercado e competitividade ao dividir | Parcialmente coberta | Coberta | G5d |
+| 9 | Quais empresas atuam no mercado | Parcialmente coberta | Coberta | G3 (agora pergunta quais são e quantos são) |
+| 10 | Como as empresas atuam e seus modelos de licenciamento | Não coberta | Coberta | G6 |
+| 11 | Sistemática de formação de preços | Parcialmente coberta | Coberta | G7; apoio em G4 |
+| 12 | Opção mais adequada | Coberta | Coberta | G2 |
+
+**Nova cobertura:** 12 questões — **12 cobertas**, 0 parcialmente cobertas e 0 não cobertas.
+
+Ressalva: a cobertura é do roteiro de entrevista com o demandante. O demandante pode não conhecer o mercado (questões 9 a 11); nesse caso, pela regra 4 do roteiro, a resposta "não sei" vira pendência para a equipe de planejamento, que faz o levantamento formal. A cobertura também não substitui o teste do roteiro com demandantes reais.
+
+Contagem depois das mudanças: 54 perguntas A1–J4 (eram 48), mais as 8 adicionais do bloco D. Itens com origem registrada: 78 (triagem 5, perguntas 54, adicionais 8, fechamento 4, sinais 7): 66 norma, 7 técnica e 5 prática.

@@ -123,10 +123,10 @@
         },
         {
           "id": "B2",
-          "pergunta": "Quem é afetado pelo problema? Quantas pessoas/unidades?",
+          "pergunta": "Quem é afetado pelo problema? Quantas pessoas/unidades? Como cada grupo afetado vê o problema? As visões são diferentes?",
           "aprofundar_se": "Resposta vaga → pedir ordem de grandeza e fonte",
           "alimenta": "ETP §2",
-          "origem": "Técnica de engenharia de requisitos: identificação de partes interessadas (stakeholders). Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea b (atores interessados e suas perspectivas)",
+          "origem": "Técnica de engenharia de requisitos: identificação de partes interessadas (stakeholders) e de seus pontos de vista. Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea b (atores interessados e suas perspectivas)",
           "tipo_origem": "técnica"
         },
         {
@@ -159,6 +159,14 @@
           "aprofundar_se": "",
           "alimenta": "Prazo contratual; ETP §6",
           "origem": "Lei nº 14.133/2021, art. 6º, XV (serviços e fornecimentos contínuos decorrem de necessidades permanentes ou prolongadas) e XXIII, a (prazo do contrato e prorrogação)",
+          "tipo_origem": "norma"
+        },
+        {
+          "id": "B7",
+          "pergunta": "Qual interesse público será atendido ao resolver esse problema?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §2",
+          "origem": "Lei nº 14.133/2021, art. 18, caput, I, e § 1º, I (necessidade sob a perspectiva do interesse público); IN SEGES nº 58/2022, art. 9º, I. Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea c",
           "tipo_origem": "norma"
         }
       ],
@@ -449,9 +457,9 @@
         },
         {
           "id": "G3",
-          "pergunta": "Conhece fornecedores que atendem? Quantos, aproximadamente?",
+          "pergunta": "Conhece fornecedores que atendem? Quais são e quantos são, aproximadamente?",
           "alimenta": "ETP §5; risco de mercado restrito",
-          "origem": "IN SEGES nº 58/2022, art. 9º, § 2º (quantidade de fornecedores considerada restrita)",
+          "origem": "IN SEGES nº 58/2022, art. 9º, III (levantamento de mercado) e § 2º (quantidade de fornecedores considerada restrita). Apoio: Manual do TCU, 5ª ed., Quadro 100, Acórdão 1567/2018-TCU-Plenário, Voto, item 20 (p. 265)",
           "tipo_origem": "norma"
         },
         {
@@ -462,10 +470,45 @@
           "tipo_origem": "norma"
         },
         {
-          "id": "G5",
-          "pergunta": "O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala?",
+          "id": "G5a",
+          "pergunta": "É tecnicamente viável dividir a solução em itens ou lotes?",
           "alimenta": "ETP §9 (obrigatória)",
-          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240)",
+          "tipo_origem": "norma"
+        },
+        {
+          "id": "G5b",
+          "pergunta": "É economicamente viável dividir a solução?",
+          "alimenta": "ETP §9 (obrigatória)",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240)",
+          "tipo_origem": "norma"
+        },
+        {
+          "id": "G5c",
+          "pergunta": "Há perda de escala ao dividir a solução?",
+          "alimenta": "ETP §9 (obrigatória)",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240)",
+          "tipo_origem": "norma"
+        },
+        {
+          "id": "G5d",
+          "pergunta": "A divisão aproveita melhor o mercado e amplia a competição?",
+          "alimenta": "ETP §9 (obrigatória)",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240)",
+          "tipo_origem": "norma"
+        },
+        {
+          "id": "G6",
+          "pergunta": "Como os fornecedores costumam oferecer essa solução: venda, locação, assinatura, licença, serviço por demanda? Há modelos diferentes no mercado?",
+          "alimenta": "ETP §5",
+          "origem": "IN SEGES nº 58/2022, art. 9º, III, c (avaliar compra, locação ou acesso a bens e prospectar arranjos inovadores). Apoio: Manual do TCU, 5ª ed., Quadro 100, Acórdão 1567/2018-TCU-Plenário, Voto, item 20 (p. 265)",
+          "tipo_origem": "norma"
+        },
+        {
+          "id": "G7",
+          "pergunta": "Como o preço costuma ser formado nesse mercado: por unidade, por usuário, por licença, por mensalidade, por hora?",
+          "alimenta": "ETP §8; pesquisa de preços (IN 65/2021)",
+          "origem": "Lei nº 14.133/2021, art. 18, § 1º, VI; IN SEGES/ME nº 65/2021 (pesquisa de preços). Apoio: Manual do TCU, 5ª ed., Quadro 100, Acórdão 1567/2018-TCU-Plenário, Voto, item 20 (p. 265)",
           "tipo_origem": "norma"
         }
       ],

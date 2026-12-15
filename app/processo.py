@@ -349,11 +349,37 @@ def normalizar_entrevista(e: dict | None) -> dict:
             if isinstance(s, dict) and _texto(s.get("sinal")):
                 base["sinais"].append({"sinal": _texto(s.get("sinal")), "pergunta": _texto(s.get("pergunta")),
                                        "observacao": _texto(s.get("observacao"))})
+    _migrar_g5(base["respostas"])
     try:
         base["posicao"] = max(0, int(e.get("posicao", 0)))
     except (TypeError, ValueError):
         base["posicao"] = 0
     return base
+
+
+NOTA_G5_ANTIGA = "Resposta dada à antiga pergunta G5 (antes do desdobramento em G5a–G5d, 15/12/2026)."
+
+
+def _migrar_g5(respostas: dict) -> None:
+    """Rascunhos salvos antes do desdobramento de G5 em G5a–G5d: a resposta antiga de G5 vai para G5a.
+
+    Se G5a já tiver conteúdo próprio, a resposta antiga é acrescentada à observação de G5a.
+    A chave G5 é mantida, para não perder nada do arquivo original.
+    """
+    antiga = respostas.get("G5")
+    if not antiga:
+        return
+    tem_conteudo = bool(antiga["resposta"] or antiga["nao_sei"] or antiga["observacao"] or antiga["pulada"])
+    if not tem_conteudo:
+        return
+    atual = respostas.get("G5a")
+    if atual is None or not (atual["resposta"] or atual["nao_sei"] or atual["observacao"] or atual["pulada"]):
+        novo = dict(antiga)
+        novo["observacao"] = " ".join(x for x in (antiga["observacao"], NOTA_G5_ANTIGA) if x)
+        respostas["G5a"] = novo
+    elif NOTA_G5_ANTIGA not in atual["observacao"]:
+        texto = antiga["resposta"] or ("não sei" if antiga["nao_sei"] else "") or antiga["observacao"]
+        atual["observacao"] = " ".join(x for x in (atual["observacao"], NOTA_G5_ANTIGA, texto) if x)
 
 
 def resposta(entrevista: dict, pid: str) -> dict:
@@ -432,12 +458,12 @@ SECOES_ATA = [
 ]
 
 MAPA_ATA = {
-    "problema": ["B1", "B2", "B3", "B4", "B5", "B6"],
+    "problema": ["B1", "B2", "B3", "B4", "B5", "B6", "B7"],
     "resultado": ["C1", "C2", "C3", "C4"],
     "requisitos": ["D1", "D2", "D3", "D4", "D5", "D6", "DB1", "DB2", "DB3", "DB4", "DS1", "DS2", "DS3", "DS4"],
     "quantitativo": ["E1", "E2", "E3", "E4", "E5", "E6"],
     "entrega": ["F1", "F2", "F3", "F4"],
-    "alternativas": ["G1", "G2", "G3", "G4", "G5"],
+    "alternativas": ["G1", "G2", "G3", "G4", "G5a", "G5b", "G5c", "G5d", "G6", "G7"],
     "restricoes": ["A3", "H1", "H2", "H3", "H4"],
     "riscos": ["I1", "I2", "I3", "I4", "I5"],
     "gestao": ["J1", "J2", "J3", "J4"],

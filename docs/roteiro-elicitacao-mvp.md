@@ -55,11 +55,12 @@ Objetivo: descrever o problema sem mencionar a solução. Fundamento: Lei nº 14
 | # | Pergunta | Aprofundar se… | Alimenta | Origem |
 |---|---|---|---|
 | B1 | Qual problema você precisa resolver? Descreva a situação atual. | A resposta citar um objeto → “e esse objeto resolveria o quê, exatamente?” | ETP §2 | Norma — Lei nº 14.133/2021, art. 18, § 1º (o ETP deve evidenciar o problema a ser resolvido) e § 1º, I; IN SEGES nº 58/2022, art. 6º e art. 9º, I |
-| B2 | Quem é afetado pelo problema? Quantas pessoas/unidades? | Resposta vaga → pedir ordem de grandeza e fonte | ETP §2 | Técnica — Técnica de engenharia de requisitos: identificação de partes interessadas (stakeholders). Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea b (atores interessados e suas perspectivas) |
+| B2 | Quem é afetado pelo problema? Quantas pessoas/unidades? Como cada grupo afetado vê o problema? As visões são diferentes? | Resposta vaga → pedir ordem de grandeza e fonte | ETP §2 | Técnica — Técnica de engenharia de requisitos: identificação de partes interessadas (stakeholders) e de seus pontos de vista. Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea b (atores interessados e suas perspectivas) |
 | B3 | Com que frequência o problema ocorre? É contínuo, sazonal, pontual? | — | ETP §2, §7 | Técnica — Técnica de engenharia de requisitos: caracterização do problema (frequência e padrão de ocorrência) |
 | B4 | O que acontece se nada for contratado? Qual o impacto concreto? | “Vai ficar ruim” → impacto em prazo, custo, atendimento, obrigação legal | ETP §2, §12, §15 | Norma — Lei nº 14.133/2021, art. 18, caput, I, e § 1º, I (necessidade fundamentada em estudo que caracterize o interesse público envolvido) |
 | B5 | Como a necessidade é atendida hoje? O que falta nessa forma atual? | — | ETP §2, §5 | Técnica — Técnica de engenharia de requisitos: análise da situação atual (as-is) antes de definir a solução |
 | B6 | A necessidade é permanente ou temporária? Por quanto tempo? | — | Prazo contratual; ETP §6 | Norma — Lei nº 14.133/2021, art. 6º, XV (serviços e fornecimentos contínuos decorrem de necessidades permanentes ou prolongadas) e XXIII, a (prazo do contrato e prorrogação) |
+| B7 | Qual interesse público será atendido ao resolver esse problema? | — | ETP §2 | Norma — Lei nº 14.133/2021, art. 18, caput, I, e § 1º, I (necessidade sob a perspectiva do interesse público); IN SEGES nº 58/2022, art. 9º, I. Apoio: Manual do TCU, 5ª ed., item 4.1.1, alínea c |
 
 ### Bloco C — Resultado esperado e aceitação
 
@@ -132,9 +133,16 @@ Objetivo: colher o que o demandante sabe; o levantamento formal é da equipe de 
 |---|---|---|---|
 | G1 | Que soluções você conhece para esse problema? Já viu outro órgão resolver? Como? | ETP §5 | Norma — IN SEGES nº 58/2022, art. 9º, III, a (contratações similares feitas por outros órgãos), e art. 12; Lei nº 14.133/2021, art. 18, § 1º, V |
 | G2 | Faz sentido comprar, locar, contratar serviço ou executar internamente? Por quê? | ETP §5, §15 | Norma — IN SEGES nº 58/2022, art. 9º, III, c (avaliar compra, locação ou acesso a bens); Lei nº 14.133/2021, art. 18, § 1º, V |
-| G3 | Conhece fornecedores que atendem? Quantos, aproximadamente? | ETP §5; risco de mercado restrito | Norma — IN SEGES nº 58/2022, art. 9º, § 2º (quantidade de fornecedores considerada restrita) |
+| G3 | Conhece fornecedores que atendem? Quais são e quantos são, aproximadamente? | ETP §5; risco de mercado restrito | Norma — IN SEGES nº 58/2022, art. 9º, III (levantamento de mercado) e § 2º (quantidade de fornecedores considerada restrita). Apoio: Manual do TCU, 5ª ed., Quadro 100, Acórdão 1567/2018-TCU-Plenário, Voto, item 20 (p. 265) |
 | G4 | Tem referência de preço (contratação anterior, cotação, tabela)? Qual a fonte e a data? | ETP §8; pesquisa de preços (IN 65/2021) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VI; IN SEGES/ME nº 65/2021 (pesquisa de preços: fontes, série de preços e memória de cálculo) |
-| G5 | O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala? | ETP §9 (obrigatória) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º |
+| G5a | É tecnicamente viável dividir a solução em itens ou lotes? | ETP §9 (obrigatória) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240) |
+| G5b | É economicamente viável dividir a solução? | ETP §9 (obrigatória) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240) |
+| G5c | Há perda de escala ao dividir a solução? | ETP §9 (obrigatória) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240) |
+| G5d | A divisão aproveita melhor o mercado e amplia a competição? | ETP §9 (obrigatória) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VIII; art. 40, V, b, e §§ 2º e 3º; art. 47, II e § 1º. Apoio: Manual do TCU, 5ª ed., Quadro 84, Acórdão 4039/2020-TCU-Plenário, item 9.5.7.8 (p. 240) |
+| G6 | Como os fornecedores costumam oferecer essa solução: venda, locação, assinatura, licença, serviço por demanda? Há modelos diferentes no mercado? | ETP §5 | Norma — IN SEGES nº 58/2022, art. 9º, III, c (avaliar compra, locação ou acesso a bens e prospectar arranjos inovadores). Apoio: Manual do TCU, 5ª ed., Quadro 100, Acórdão 1567/2018-TCU-Plenário, Voto, item 20 (p. 265) |
+| G7 | Como o preço costuma ser formado nesse mercado: por unidade, por usuário, por licença, por mensalidade, por hora? | ETP §8; pesquisa de preços (IN 65/2021) | Norma — Lei nº 14.133/2021, art. 18, § 1º, VI; IN SEGES/ME nº 65/2021 (pesquisa de preços). Apoio: Manual do TCU, 5ª ed., Quadro 100, Acórdão 1567/2018-TCU-Plenário, Voto, item 20 (p. 265) |
+
+G5 foi desdobrada em G5a–G5d em 15/12/2026, após o cruzamento com o Manual do TCU. Rascunhos salvos antes disso com resposta em G5 continuam carregando: a resposta antiga vai para G5a, com uma observação indicando a origem, e as demais perguntas do desdobramento ficam em branco.
 
 ### Bloco H — Restrições
 
@@ -278,4 +286,4 @@ A coluna **Origem** foi acrescentada em 15/12/2026 para dar rastreabilidade ao p
 - **Técnica:** técnica de engenharia de requisitos (identificação de partes interessadas, caracterização do problema, análise da situação atual, levantamento de restrições, playback, priorização), sem dispositivo normativo correspondente.
 - **Prática:** proposta do método (documento-base, seção 15.7) ou prática de planejamento, sem dispositivo específico.
 
-Os mesmos dados estão em `app/dados/roteiro_elicitacao.json` (campos `origem` e `tipo_origem`) e aparecem no app, em cada pergunta da entrevista. O cruzamento com as listas de questões do Manual do TCU está em `docs/cruzamento-roteiro-tcu.md`; as propostas de novas perguntas desse cruzamento ainda não foram incorporadas ao roteiro.
+Os mesmos dados estão em `app/dados/roteiro_elicitacao.json` (campos `origem` e `tipo_origem`) e aparecem no app, em cada pergunta da entrevista. O cruzamento com as listas de questões do Manual do TCU está em `docs/cruzamento-roteiro-tcu.md`; as propostas desse cruzamento foram aprovadas e aplicadas em 15/12/2026 (B2 e G3 ajustadas, B7, G6 e G7 novas, G5 desdobrada em G5a–G5d).

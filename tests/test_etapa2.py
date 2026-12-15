@@ -34,10 +34,10 @@ def proc():
 
 
 # ---------------- roteiro ----------------
-def test_roteiro_tem_48_perguntas_em_11_blocos():
+def test_roteiro_tem_54_perguntas_em_11_blocos():
     assert len(ROTEIRO["blocos"]) == 11
-    assert len(perguntas_entrevista()) == 48
-    assert len(perguntas_entrevista(tipo="Bem comum")) == 52
+    assert len(perguntas_entrevista()) == 54
+    assert len(perguntas_entrevista(tipo="Bem comum")) == 58
     assert len(ROTEIRO["triagem"]) == 5
     assert len(ROTEIRO["sinais_alerta"]) == 7
 
@@ -92,7 +92,7 @@ def test_triagem_manual_prevalece():
 # ---------------- entrevista ----------------
 def test_progresso_e_pendencias(proc):
     prog = progresso_entrevista(proc)
-    assert prog["total"] == 52 and prog["tipo"] == "Bem comum"
+    assert prog["total"] == 58 and prog["tipo"] == "Bem comum"
     p = copy.deepcopy(proc)
     p["entrevista"]["respostas"]["C2"]["nao_sei"] = True
     pend = pendencias_entrevista(p)
@@ -430,7 +430,7 @@ def _itens_roteiro():
 
 def test_toda_pergunta_tem_origem():
     itens = _itens_roteiro()
-    assert len(itens) == 5 + 48 + 8 + 4 + 7
+    assert len(itens) == 5 + 54 + 8 + 4 + 7
     assert len(next(b for b in ROTEIRO["blocos"] if b["bloco"] == "K")["fechamento"]) == 4
     for ident, item in itens:
         assert item.get("origem", "").strip(), ident
@@ -463,3 +463,61 @@ def test_app_mostra_origem_da_pergunta():
     assert "Origem desta pergunta" in rotulos
     a1 = next(q for q in perguntas_entrevista() if q["id"] == "A1")
     assert any(a1["origem"] in c.value for c in at.caption)
+
+
+# ---------------- mudanças aprovadas após o cruzamento com o TCU (15/12/2026) ----------------
+def _antigo_com_g5(**campos):
+    dados = json.loads(EXEMPLO.read_text(encoding="utf-8"))
+    resp = dados["entrevista"]["respostas"]
+    for k in ("G5a", "G5b", "G5c", "G5d", "G6", "G7", "B7"):
+        resp.pop(k, None)
+    base = {"resposta": "", "nao_sei": False, "observacao": "", "pulada": False, "motivo_pulo": ""}
+    base.update(campos)
+    resp["G5"] = base
+    return json.dumps(dados, ensure_ascii=False).encode("utf-8")
+
+
+def test_roteiro_desdobra_g5_e_inclui_novas_perguntas():
+    ids = [q["id"] for q in perguntas_entrevista(tipo="Bem comum")]
+    assert "G5" not in ids
+    assert ids[ids.index("G4") + 1: ids.index("H1")] == ["G5a", "G5b", "G5c", "G5d", "G6", "G7"]
+    assert "B7" in ids
+    b2 = next(q for q in perguntas_entrevista() if q["id"] == "B2")
+    assert "Como cada grupo afetado vê o problema?" in b2["pergunta"]
+    g3 = next(q for q in perguntas_entrevista() if q["id"] == "G3")
+    assert "Quais são e quantos são" in g3["pergunta"]
+
+
+def test_json_antigo_com_resposta_em_g5_carrega():
+    p, msg = processo_de_json(_antigo_com_g5(resposta="Pode ser dividido em dois itens.", observacao="dito pelo demandante"))
+    r = p["entrevista"]["respostas"]
+    assert r["G5a"]["resposta"] == "Pode ser dividido em dois itens."
+    assert "dito pelo demandante" in r["G5a"]["observacao"]
+    assert "antiga pergunta G5" in r["G5a"]["observacao"]
+    assert r["G5"]["resposta"] == "Pode ser dividido em dois itens."
+    assert "G5b" not in r
+    # salvar e carregar de novo não duplica a nota
+    p2, _ = processo_de_json(processo_para_json(p))
+    assert p2["entrevista"]["respostas"]["G5a"]["observacao"].count("antiga pergunta G5") == 1
+    # a resposta antiga chega ao DRC pelo campo de parcelamento
+    g = gerar_conteudo_drc(p2)
+    assert g["campos"]["alternativas_extra.parcelamento"] == "Viabilidade técnica: Pode ser dividido em dois itens."
+    # e vai para a ata
+    assert "[G5a] Pode ser dividido em dois itens." in gerar_ata(p2)["alternativas"]
+
+
+def test_json_antigo_com_g5_nao_sei_vira_pendencia_em_g5a():
+    p, _ = processo_de_json(_antigo_com_g5(nao_sei=True))
+    assert p["entrevista"]["respostas"]["G5a"]["nao_sei"] is True
+    assert any(x["id"] == "PEN-G5a" for x in pendencias_entrevista(p))
+
+
+def test_respostas_novas_alimentam_o_drc(proc):
+    g = gerar_conteudo_drc(proc)
+    assert "Interesse público: " + proc["entrevista"]["respostas"]["B7"]["resposta"] in g["campos"]["problema.problema"]
+    parc = g["campos"]["alternativas_extra.parcelamento"]
+    for rotulo in ("Viabilidade técnica:", "Viabilidade econômica:", "Escala:", "Mercado e competição:"):
+        assert rotulo in parc
+    alts = [l.get("alternativa", "") for l in g["tabelas"]["alternativas"]]
+    assert any(a.startswith("Modelos de oferta do mercado:") for a in alts)
+    assert any(l.get("referencia_preco") == proc["entrevista"]["respostas"]["G7"]["resposta"] for l in g["tabelas"]["alternativas"])
