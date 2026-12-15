@@ -1,0 +1,841 @@
+{
+  "descricao": "Mapeamento explícito de DFD, triagem, entrevista e ata para as seções do DRC (Etapa 2). As respostas da entrevista são registradas como ditas (regra 3 do roteiro); a interpretação em requisitos estruturados é feita pela equipe no próprio DRC.",
+  "regras_gerais": [
+    "Só respostas efetivamente dadas são usadas. Pergunta marcada 'não sei / pendência', pulada ou sem resposta não preenche campo; vira pendência na seção 11 do DRC.",
+    "Campo escalar do DRC: é preenchido se estiver vazio ou se ainda tiver exatamente o valor aplicado na geração anterior. Se o usuário editou o campo depois, a alteração só é feita com confirmação.",
+    "Tabela do DRC: linhas geradas automaticamente são identificadas. Linhas digitadas pelo usuário são mantidas. Se uma linha gerada foi editada ou removida pelo usuário, a atualização só é feita com confirmação.",
+    "Pendências com id 'PEN-<pergunta>' (ex.: PEN-C2) são gerenciadas pela geração: entram quando a pergunta fica sem resposta e saem quando ela é respondida, salvo se o usuário as editou."
+  ],
+  "campos": [
+    {
+      "destino": "identificacao.nome",
+      "rotulo": "Identificação — nome resumido da necessidade",
+      "fontes": [
+        {
+          "origem": "dfd",
+          "campo": "descricao_objeto"
+        },
+        {
+          "origem": "ata",
+          "campo": "objeto"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "identificacao.unidade_demandante",
+      "rotulo": "Identificação — unidade demandante",
+      "fontes": [
+        {
+          "origem": "dfd",
+          "campo": "area_responsavel"
+        },
+        {
+          "origem": "dfd",
+          "campo": "unidade"
+        },
+        {
+          "origem": "ata",
+          "campo": "unidade"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "identificacao.responsavel_demandante",
+      "rotulo": "Identificação — responsável demandante",
+      "fontes": [
+        {
+          "origem": "entrevista",
+          "campo": "demandante"
+        },
+        {
+          "origem": "ata",
+          "campo": "demandante"
+        },
+        {
+          "origem": "dfd_responsavel"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "identificacao.dfd_pca",
+      "rotulo": "Identificação — DFD / item do PCA",
+      "fontes": [
+        {
+          "origem": "dfd",
+          "campo": "numero",
+          "prefixo": "DFD "
+        },
+        {
+          "origem": "dfd",
+          "campo": "ano_pca",
+          "prefixo": "PCA "
+        },
+        {
+          "origem": "resposta",
+          "pergunta": "A2",
+          "prefixo": "PCA (entrevista A2): "
+        }
+      ],
+      "modo": "juntar",
+      "separador": " — "
+    },
+    {
+      "destino": "identificacao.tipo_contratacao",
+      "rotulo": "Identificação — tipo de contratação",
+      "fontes": [
+        {
+          "origem": "triagem_tipo"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "identificacao.ata_elicitacao",
+      "rotulo": "Identificação — ata de elicitação",
+      "fontes": [
+        {
+          "origem": "ata_referencia"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "problema.situacao_atual",
+      "rotulo": "1. Situação atual",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "B5"
+        },
+        {
+          "origem": "resposta",
+          "pergunta": "B1"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "problema.problema",
+      "rotulo": "1. Problema",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "B1"
+        },
+        {
+          "origem": "dfd",
+          "campo": "justificativa",
+          "prefixo": "(do DFD) "
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "problema.afetados",
+      "rotulo": "1. Quem é afetado",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "B2"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "problema.frequencia",
+      "rotulo": "1. Frequência/duração",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "B3"
+        },
+        {
+          "origem": "resposta",
+          "pergunta": "B6",
+          "prefixo": "Permanente/temporária: "
+        }
+      ],
+      "modo": "juntar",
+      "separador": " "
+    },
+    {
+      "destino": "problema.impacto_nao_contratar",
+      "rotulo": "1. Impacto de não contratar",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "B4"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "problema.contratacao_anterior",
+      "rotulo": "1. Contratação anterior semelhante",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "A4"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "resultados_extra.nivel_minimo",
+      "rotulo": "2. Nível mínimo aceitável",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "C3"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "quantitativos_extra.variacao",
+      "rotulo": "4. Variação",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "E4"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "quantitativos_extra.entrega",
+      "rotulo": "4. Entrega/execução",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "E5"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "quantitativos_extra.correlatas",
+      "rotulo": "4. Contratações correlatas/interdependentes",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "E6"
+        },
+        {
+          "origem": "dfd",
+          "campo": "vinculacao",
+          "prefixo": "(DFD, vinculação) "
+        }
+      ],
+      "modo": "juntar",
+      "separador": " "
+    },
+    {
+      "destino": "alternativas_extra.parcelamento",
+      "rotulo": "5. Parcelamento",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "G5"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "entrega.local_prazo",
+      "rotulo": "7. Local e prazo",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "F1"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "entrega.recebimento",
+      "rotulo": "7. Recebimento",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "F2"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "entrega.instalacao",
+      "rotulo": "7. Instalação/configuração/treinamento",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "F3"
+        },
+        {
+          "origem": "resposta",
+          "pergunta": "DB4",
+          "prefixo": "Instalação/montagem: "
+        }
+      ],
+      "modo": "juntar",
+      "separador": " "
+    },
+    {
+      "destino": "entrega.restricoes_local",
+      "rotulo": "7. Restrições do local",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "F4"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "riscos_extra.providencias",
+      "rotulo": "8. Providências antes do contrato",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "I2",
+          "prefixo": "Ambiente: "
+        },
+        {
+          "origem": "resposta",
+          "pergunta": "I3",
+          "prefixo": "Licenças/capacitação: "
+        }
+      ],
+      "modo": "juntar",
+      "separador": " "
+    },
+    {
+      "destino": "riscos_extra.impactos_ambientais",
+      "rotulo": "8. Impactos ambientais",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "I4"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "gestao.fiscal_gestor",
+      "rotulo": "9. Fiscal/gestor indicado",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "J1"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "gestao.como_fiscalizar",
+      "rotulo": "9. Como fiscalizar",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "J2"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "gestao.medicao_pagamento",
+      "rotulo": "9. Medição e pagamento",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "J3"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "gestao.ocorrencias",
+      "rotulo": "9. Ocorrências",
+      "fontes": [
+        {
+          "origem": "resposta",
+          "pergunta": "J4"
+        }
+      ],
+      "modo": "primeiro"
+    },
+    {
+      "destino": "validacao.declaracao_demandante",
+      "rotulo": "12. Registro da validação",
+      "fontes": [
+        {
+          "origem": "ata",
+          "campo": "validacao"
+        }
+      ],
+      "modo": "primeiro"
+    }
+  ],
+  "tabelas": [
+    {
+      "destino": "resultados",
+      "rotulo": "2. Resultados esperados",
+      "linhas": [
+        {
+          "quando": [
+            "C1"
+          ],
+          "valores": {
+            "id": "RES-01",
+            "resultado": {
+              "resposta": "C1"
+            },
+            "como_medir": {
+              "resposta": "C2"
+            },
+            "prazo": {
+              "resposta": "C4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "destino": "requisitos_funcionais",
+      "rotulo": "3.1 Requisitos funcionais",
+      "linhas": [
+        {
+          "quando": [
+            "D1"
+          ],
+          "valores": {
+            "id": "REQ-001",
+            "descricao": {
+              "resposta": "D1"
+            },
+            "origem": "elicitação D1",
+            "status": "proposto"
+          }
+        }
+      ]
+    },
+    {
+      "destino": "requisitos_nao_funcionais",
+      "rotulo": "3.2 Requisitos não funcionais",
+      "linhas": [
+        {
+          "quando": [
+            "D3"
+          ],
+          "valores": {
+            "id": "REQ-101",
+            "descricao": {
+              "juntar": [
+                {
+                  "resposta": "D3",
+                  "prefixo": "Compatibilidade: "
+                }
+              ]
+            },
+            "origem": "elicitação D3",
+            "status": "proposto"
+          }
+        },
+        {
+          "quando": [
+            "D4"
+          ],
+          "valores": {
+            "id": "REQ-102",
+            "descricao": {
+              "juntar": [
+                {
+                  "resposta": "D4",
+                  "prefixo": "Garantia/assistência técnica: "
+                }
+              ]
+            },
+            "origem": "elicitação D4",
+            "status": "proposto"
+          }
+        },
+        {
+          "quando": [
+            "D5"
+          ],
+          "valores": {
+            "id": "REQ-103",
+            "descricao": {
+              "juntar": [
+                {
+                  "resposta": "D5",
+                  "prefixo": "Sustentabilidade: "
+                }
+              ]
+            },
+            "origem": "elicitação D5",
+            "status": "proposto"
+          }
+        },
+        {
+          "quando": [
+            "DB3"
+          ],
+          "valores": {
+            "id": "REQ-104",
+            "descricao": {
+              "juntar": [
+                {
+                  "resposta": "DB3",
+                  "prefixo": "Validade/vida útil mínima: "
+                }
+              ]
+            },
+            "origem": "elicitação DB3",
+            "status": "proposto"
+          }
+        },
+        {
+          "quando": [
+            "DS4"
+          ],
+          "valores": {
+            "id": "REQ-105",
+            "descricao": {
+              "juntar": [
+                {
+                  "resposta": "DS4",
+                  "prefixo": "Nível de serviço: "
+                }
+              ]
+            },
+            "origem": "elicitação DS4",
+            "status": "proposto"
+          }
+        }
+      ]
+    },
+    {
+      "destino": "requisitos_conformidade",
+      "rotulo": "3.3 Requisitos de conformidade",
+      "linhas": [
+        {
+          "quando": [
+            "D2"
+          ],
+          "valores": {
+            "id": "REQ-201",
+            "descricao": {
+              "resposta": "D2"
+            },
+            "fonte": "(informado na elicitação D2)"
+          }
+        },
+        {
+          "quando": [
+            "DB1"
+          ],
+          "valores": {
+            "id": "REQ-202",
+            "descricao": {
+              "juntar": [
+                {
+                  "resposta": "DB1",
+                  "prefixo": "Catálogo eletrônico de padronização: "
+                }
+              ]
+            },
+            "fonte": "Lei 14.133/2021, art. 19; IN 81/2022, art. 9º, I, b"
+          }
+        }
+      ]
+    },
+    {
+      "destino": "restritivas",
+      "rotulo": "3.4 Exigências potencialmente restritivas",
+      "linhas": [
+        {
+          "quando": [
+            "D6"
+          ],
+          "valores": {
+            "exigencia": {
+              "resposta": "D6"
+            }
+          }
+        },
+        {
+          "quando": [
+            "D3"
+          ],
+          "valores": {
+            "exigencia": {
+              "juntar": [
+                {
+                  "resposta": "D3",
+                  "prefixo": "Compatibilidade exigida: "
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "destino": "itens",
+      "rotulo": "4. Itens e quantitativos",
+      "linhas": [
+        {
+          "quando_dfd_itens": true,
+          "de_dfd_itens": true,
+          "memoria_fonte": {
+            "juntar": [
+              {
+                "resposta": "E2"
+              },
+              {
+                "resposta": "E3",
+                "prefixo": "Consumo nos últimos 12 meses: "
+              }
+            ],
+            "separador": " "
+          }
+        },
+        {
+          "quando": [
+            "E1"
+          ],
+          "somente_sem_dfd_itens": true,
+          "valores": {
+            "item": {
+              "dfd": "descricao_objeto"
+            },
+            "quantidade": {
+              "resposta": "E1"
+            },
+            "memoria": {
+              "juntar": [
+                {
+                  "resposta": "E2"
+                },
+                {
+                  "resposta": "E3",
+                  "prefixo": "Consumo nos últimos 12 meses: "
+                }
+              ],
+              "separador": " "
+            },
+            "local": {
+              "resposta": "E5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "destino": "alternativas",
+      "rotulo": "5. Alternativas consideradas",
+      "linhas": [
+        {
+          "quando": [
+            "G1"
+          ],
+          "valores": {
+            "alternativa": {
+              "resposta": "G1"
+            }
+          }
+        },
+        {
+          "quando": [
+            "G2"
+          ],
+          "valores": {
+            "alternativa": {
+              "juntar": [
+                {
+                  "resposta": "G2",
+                  "prefixo": "Comprar, locar, serviço ou execução interna: "
+                }
+              ]
+            }
+          }
+        },
+        {
+          "quando": [
+            "G4"
+          ],
+          "valores": {
+            "alternativa": "(referência de preço informada na elicitação)",
+            "referencia_preco": {
+              "resposta": "G4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "destino": "restricoes",
+      "rotulo": "6. Restrições",
+      "linhas": [
+        {
+          "sempre": true,
+          "valores": {
+            "restricao": "Orçamento / estimativa preliminar",
+            "valor": {
+              "primeiro": [
+                {
+                  "resposta": "H1"
+                },
+                {
+                  "dfd": "estimativa_valor"
+                }
+              ]
+            },
+            "fonte": {
+              "primeiro": [
+                {
+                  "resposta": "H1",
+                  "texto": "elicitação H1"
+                },
+                {
+                  "dfd": "estimativa_valor",
+                  "texto": "DFD (estimativa preliminar)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "sempre": true,
+          "valores": {
+            "restricao": "Prazo limite para a solução funcionar",
+            "valor": {
+              "primeiro": [
+                {
+                  "resposta": "A3"
+                },
+                {
+                  "dfd": "data_conclusao",
+                  "prefixo": "Conclusão da contratação pretendida: "
+                }
+              ]
+            },
+            "fonte": {
+              "primeiro": [
+                {
+                  "resposta": "A3",
+                  "texto": "elicitação A3"
+                },
+                {
+                  "dfd": "data_conclusao",
+                  "texto": "DFD"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "sempre": true,
+          "valores": {
+            "restricao": "Padronização / norma interna / contrato vigente",
+            "valor": {
+              "resposta": "H2"
+            },
+            "fonte": {
+              "resposta": "H2",
+              "texto": "elicitação H2"
+            }
+          }
+        },
+        {
+          "sempre": true,
+          "valores": {
+            "restricao": "Sigilo",
+            "valor": {
+              "resposta": "H3"
+            },
+            "fonte": {
+              "resposta": "H3",
+              "texto": "elicitação H3"
+            }
+          }
+        },
+        {
+          "quando": [
+            "H4"
+          ],
+          "valores": {
+            "restricao": "Urgência / possibilidade de esperar o próximo ciclo do PCA",
+            "valor": {
+              "resposta": "H4"
+            },
+            "fonte": "elicitação H4"
+          }
+        }
+      ]
+    },
+    {
+      "destino": "riscos",
+      "rotulo": "8. Riscos",
+      "linhas": [
+        {
+          "quando": [
+            "I1"
+          ],
+          "valores": {
+            "id": "RIS-01",
+            "risco": {
+              "resposta": "I1"
+            }
+          }
+        },
+        {
+          "quando": [
+            "I5"
+          ],
+          "valores": {
+            "id": "RIS-02",
+            "risco": "Falha ou atraso do fornecedor",
+            "tratamento": {
+              "juntar": [
+                {
+                  "resposta": "I5",
+                  "prefixo": "Plano B: "
+                }
+              ]
+            }
+          }
+        },
+        {
+          "quando": [
+            "G3"
+          ],
+          "valores": {
+            "id": "RIS-03",
+            "risco": {
+              "juntar": [
+                {
+                  "resposta": "G3",
+                  "prefixo": "Mercado fornecedor (visão do demandante): "
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "destino": "participantes",
+      "rotulo": "12. Participantes",
+      "de_ata_participantes": true
+    }
+  ],
+  "pendencias": {
+    "destino": "pendencias",
+    "origem": "perguntas marcadas 'não sei / pendência' ou sem resposta; ids PEN-<pergunta>"
+  }
+}

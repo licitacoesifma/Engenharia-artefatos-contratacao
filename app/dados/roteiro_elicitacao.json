@@ -1,0 +1,529 @@
+{
+  "fonte": "docs/roteiro-elicitacao-mvp.md (v0.1)",
+  "triagem": [
+    {
+      "id": "T1",
+      "pergunta": "Demanda prevista no PCA? Se não, há justificativa e caminho de inclusão?",
+      "fonte": "Lei nº 14.133/2021, art. 18, caput; IN 58/2022, art. 7º",
+      "opcoes": [
+        "Sim, prevista no PCA",
+        "Não, mas há justificativa e caminho de inclusão",
+        "Não, e não há justificativa",
+        "Não sei"
+      ],
+      "texto_roteiro": "Demanda prevista no PCA? Se não, há justificativa e caminho de inclusão? (Lei nº 14.133/2021, art. 18, caput; IN 58/2022, art. 7º)"
+    },
+    {
+      "id": "T2",
+      "pergunta": "É contratação comum (bem ou serviço comum)?",
+      "fonte": "Escopo do MVP do método",
+      "opcoes": [
+        "Sim, bem comum",
+        "Sim, serviço comum",
+        "Não: obra/engenharia, TIC, publicidade ou diálogo competitivo"
+      ],
+      "texto_roteiro": "É contratação comum? Se for obra/engenharia, TIC, publicidade ou diálogo competitivo, está fora do MVP — registrar e seguir o fluxo específico."
+    },
+    {
+      "id": "T3",
+      "pergunta": "Incide hipótese de ETP facultado/dispensado (IN 58/2022, art. 14) ou de TR dispensado (IN 81/2022, art. 11)?",
+      "fonte": "IN 58/2022, art. 14; IN 81/2022, art. 11",
+      "opcoes": [
+        "Não",
+        "Sim: aplicar roteiro reduzido (blocos B, C, E e K)",
+        "Não sei"
+      ],
+      "texto_roteiro": "Incide hipótese de ETP facultado/dispensado (IN 58/2022, art. 14) ou de TR dispensado (IN 81/2022, art. 11)? Se sim, aplicar o roteiro reduzido: blocos B, C, E e K."
+    },
+    {
+      "id": "T4",
+      "pergunta": "Demandante identificado e com conhecimento do problema? Quem mais usa o objeto e deveria ser ouvido?",
+      "fonte": "IN 58/2022, art. 3º, V",
+      "opcoes": [
+        "Sim",
+        "Não"
+      ],
+      "texto_roteiro": "Demandante identificado e com conhecimento do problema? Quem mais usa o objeto e deveria ser ouvido?"
+    },
+    {
+      "id": "T5",
+      "pergunta": "Existe contratação anterior idêntica ou semelhante? Trazer desempenho, quantitativos executados e problemas ocorridos.",
+      "fonte": "IN 58/2022, art. 10, III",
+      "opcoes": [
+        "Sim",
+        "Não",
+        "Não sei"
+      ],
+      "texto_roteiro": "Existe contratação anterior idêntica ou semelhante? Trazer desempenho, quantitativos executados e problemas ocorridos (IN 58/2022, art. 10, III)."
+    }
+  ],
+  "blocos": [
+    {
+      "bloco": "A",
+      "titulo": "Contexto e enquadramento",
+      "objetivo": "",
+      "perguntas": [
+        {
+          "id": "A1",
+          "pergunta": "Qual unidade demanda e quem é o responsável pela necessidade?",
+          "registra_em": "Ata",
+          "alimenta": "ETP §1, §3, §16"
+        },
+        {
+          "id": "A2",
+          "pergunta": "A demanda está no PCA? Qual item?",
+          "registra_em": "Ata",
+          "alimenta": "ETP §11"
+        },
+        {
+          "id": "A3",
+          "pergunta": "Existe data limite para a solução estar funcionando? O que acontece se atrasar?",
+          "registra_em": "Restrição no DRC",
+          "alimenta": "ETP §2; risco"
+        },
+        {
+          "id": "A4",
+          "pergunta": "Já houve contratação para essa mesma necessidade? Como foi o desempenho?",
+          "registra_em": "Ata",
+          "alimenta": "ETP §2, §5; lições aprendidas"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "B",
+      "titulo": "Problema e necessidade",
+      "objetivo": "Objetivo: descrever o problema sem mencionar a solução. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, I; IN 58/2022, art. 6º e art. 9º, I.",
+      "perguntas": [
+        {
+          "id": "B1",
+          "pergunta": "Qual problema você precisa resolver? Descreva a situação atual.",
+          "aprofundar_se": "A resposta citar um objeto → “e esse objeto resolveria o quê, exatamente?”",
+          "alimenta": "ETP §2"
+        },
+        {
+          "id": "B2",
+          "pergunta": "Quem é afetado pelo problema? Quantas pessoas/unidades?",
+          "aprofundar_se": "Resposta vaga → pedir ordem de grandeza e fonte",
+          "alimenta": "ETP §2"
+        },
+        {
+          "id": "B3",
+          "pergunta": "Com que frequência o problema ocorre? É contínuo, sazonal, pontual?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §2, §7"
+        },
+        {
+          "id": "B4",
+          "pergunta": "O que acontece se nada for contratado? Qual o impacto concreto?",
+          "aprofundar_se": "“Vai ficar ruim” → impacto em prazo, custo, atendimento, obrigação legal",
+          "alimenta": "ETP §2, §12, §15"
+        },
+        {
+          "id": "B5",
+          "pergunta": "Como a necessidade é atendida hoje? O que falta nessa forma atual?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §2, §5"
+        },
+        {
+          "id": "B6",
+          "pergunta": "A necessidade é permanente ou temporária? Por quanto tempo?",
+          "aprofundar_se": "",
+          "alimenta": "Prazo contratual; ETP §6"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "C",
+      "titulo": "Resultado esperado e aceitação",
+      "objetivo": "Objetivo: definir como se saberá que a contratação deu certo. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, IX (resultados pretendidos); critérios de medição e pagamento no TR (art. 6º, XXIII, g).",
+      "perguntas": [
+        {
+          "id": "C1",
+          "pergunta": "Se a contratação funcionar perfeitamente, o que muda na prática?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §12"
+        },
+        {
+          "id": "C2",
+          "pergunta": "Como você mediria esse resultado? Existe indicador ou meta?",
+          "aprofundar_se": "Sem indicador → propor medição simples e validar",
+          "alimenta": "Critério de aceitação no DRC; ETP §12"
+        },
+        {
+          "id": "C3",
+          "pergunta": "Qual o nível mínimo aceitável de desempenho/qualidade? Abaixo disso, não serve?",
+          "aprofundar_se": "",
+          "alimenta": "Requisito essencial; ETP §4"
+        },
+        {
+          "id": "C4",
+          "pergunta": "Em quanto tempo o resultado precisa aparecer?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §6; modelo de execução do TR"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "D",
+      "titulo": "Requisitos da solução",
+      "objetivo": "Objetivo: requisitos necessários e suficientes, sem fechar a competição. Fundamento: IN 58/2022, art. 9º, II e § 2º.",
+      "perguntas": [
+        {
+          "id": "D1",
+          "pergunta": "O que a solução precisa entregar/fazer, no mínimo?",
+          "aprofundar_se": "Lista de características sem função → ligar cada uma ao problema",
+          "alimenta": "Requisitos funcionais; ETP §4"
+        },
+        {
+          "id": "D2",
+          "pergunta": "Existem padrões mínimos de qualidade ou desempenho exigidos por norma? Quais?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §4"
+        },
+        {
+          "id": "D3",
+          "pergunta": "Precisa ser compatível com algo que já existe (equipamento, sistema, padrão do órgão)?",
+          "aprofundar_se": "Compatibilidade alegada → é técnica ou preferência?",
+          "alimenta": "ETP §4; risco de restritividade"
+        },
+        {
+          "id": "D4",
+          "pergunta": "Garantia, manutenção ou assistência técnica são necessárias? Por quanto tempo e com qual prazo de atendimento?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §4, §6; TR"
+        },
+        {
+          "id": "D5",
+          "pergunta": "Há critérios de sustentabilidade aplicáveis (consumo de energia, material reciclado, logística reversa)?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §4, §14"
+        },
+        {
+          "id": "D6",
+          "pergunta": "Alguma característica é indispensável a ponto de eliminar fornecedores? Por quê?",
+          "aprofundar_se": "Sempre aprofundar: é o teste de restritividade",
+          "alimenta": "ETP §4, §5"
+        }
+      ],
+      "fechamento": [],
+      "perguntas_adicionais": [
+        {
+          "id": "DB1",
+          "pergunta": "Especificação segue catálogo eletrônico de padronização?",
+          "tipo": "Bem comum",
+          "alimenta": "Requisitos; ETP §4"
+        },
+        {
+          "id": "DB2",
+          "pergunta": "Unidade de fornecimento e embalagem?",
+          "tipo": "Bem comum",
+          "alimenta": "Requisitos; ETP §4"
+        },
+        {
+          "id": "DB3",
+          "pergunta": "Prazo de validade/vida útil mínima?",
+          "tipo": "Bem comum",
+          "alimenta": "Requisitos; ETP §4"
+        },
+        {
+          "id": "DB4",
+          "pergunta": "Instalação ou montagem incluída?",
+          "tipo": "Bem comum",
+          "alimenta": "Requisitos; ETP §4"
+        },
+        {
+          "id": "DS1",
+          "pergunta": "Natureza continuada ou por escopo?",
+          "tipo": "Serviço comum",
+          "alimenta": "Requisitos; ETP §4"
+        },
+        {
+          "id": "DS2",
+          "pergunta": "Frequência e horário de execução?",
+          "tipo": "Serviço comum",
+          "alimenta": "Requisitos; ETP §4"
+        },
+        {
+          "id": "DS3",
+          "pergunta": "Equipe, materiais e equipamentos são do contratado ou do órgão?",
+          "tipo": "Serviço comum",
+          "alimenta": "Requisitos; ETP §4"
+        },
+        {
+          "id": "DS4",
+          "pergunta": "Nível de serviço esperado (tempo de resposta, disponibilidade)?",
+          "tipo": "Serviço comum",
+          "alimenta": "Requisitos; ETP §4"
+        }
+      ],
+      "texto_acrescimos": [
+        {
+          "condicao": "Se for bem comum, acrescentar",
+          "perguntas": "especificação segue catálogo eletrônico de padronização? Unidade de fornecimento e embalagem? Prazo de validade/vida útil mínima? Instalação ou montagem incluída?"
+        },
+        {
+          "condicao": "Se for serviço comum, acrescentar",
+          "perguntas": "natureza continuada ou por escopo? Frequência e horário de execução? Equipe, materiais e equipamentos são do contratado ou do órgão? Nível de serviço esperado (tempo de resposta, disponibilidade)?"
+        }
+      ]
+    },
+    {
+      "bloco": "E",
+      "titulo": "Quantitativos",
+      "objetivo": "Objetivo: quantidade com memória de cálculo. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, IV; IN 58/2022, art. 9º, V. Seção obrigatória do ETP (§7).",
+      "perguntas": [
+        {
+          "id": "E1",
+          "pergunta": "Qual a quantidade necessária e em qual unidade de medida?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §7"
+        },
+        {
+          "id": "E2",
+          "pergunta": "Como você chegou a esse número? Mostre a conta ou a fonte.",
+          "aprofundar_se": "Número redondo ou “estimativa” → reconstruir a partir de consumo, usuários, área, histórico",
+          "alimenta": "Memória de cálculo; ETP §7"
+        },
+        {
+          "id": "E3",
+          "pergunta": "Qual foi o consumo/uso nos últimos 12 meses? Houve falta ou sobra?",
+          "aprofundar_se": "Sem histórico → registrar como pendência e buscar registros",
+          "alimenta": "ETP §7"
+        },
+        {
+          "id": "E4",
+          "pergunta": "A quantidade varia ao longo do ano ou entre unidades?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §7, §9"
+        },
+        {
+          "id": "E5",
+          "pergunta": "A entrega/execução é de uma vez ou parcelada? Em quais locais e quantidades por local?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §7, §9; TR"
+        },
+        {
+          "id": "E6",
+          "pergunta": "Essa quantidade depende de outra contratação (correlata ou interdependente)?",
+          "aprofundar_se": "",
+          "alimenta": "ETP §10"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "F",
+      "titulo": "Condições de entrega e execução",
+      "objetivo": "",
+      "perguntas": [
+        {
+          "id": "F1",
+          "pergunta": "Onde e em que prazo deve ser entregue/executado, após a contratação?",
+          "alimenta": "Modelo de execução do TR; ETP §6"
+        },
+        {
+          "id": "F2",
+          "pergunta": "Como será o recebimento: quem confere, com quais critérios, provisório e definitivo?",
+          "alimenta": "TR; critério de aceitação"
+        },
+        {
+          "id": "F3",
+          "pergunta": "Precisa de instalação, configuração ou treinamento? Para quantas pessoas?",
+          "alimenta": "ETP §6, §13"
+        },
+        {
+          "id": "F4",
+          "pergunta": "Existem janelas de horário ou restrições do local (acesso, segurança, funcionamento)?",
+          "alimenta": "TR; risco"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "G",
+      "titulo": "Mercado e alternativas (visão do demandante)",
+      "objetivo": "Objetivo: colher o que o demandante sabe; o levantamento formal é da equipe de planejamento. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, V; IN 58/2022, art. 9º, III.",
+      "perguntas": [
+        {
+          "id": "G1",
+          "pergunta": "Que soluções você conhece para esse problema? Já viu outro órgão resolver? Como?",
+          "alimenta": "ETP §5"
+        },
+        {
+          "id": "G2",
+          "pergunta": "Faz sentido comprar, locar, contratar serviço ou executar internamente? Por quê?",
+          "alimenta": "ETP §5, §15"
+        },
+        {
+          "id": "G3",
+          "pergunta": "Conhece fornecedores que atendem? Quantos, aproximadamente?",
+          "alimenta": "ETP §5; risco de mercado restrito"
+        },
+        {
+          "id": "G4",
+          "pergunta": "Tem referência de preço (contratação anterior, cotação, tabela)? Qual a fonte e a data?",
+          "alimenta": "ETP §8; pesquisa de preços (IN 65/2021)"
+        },
+        {
+          "id": "G5",
+          "pergunta": "O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala?",
+          "alimenta": "ETP §9 (obrigatória)"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "H",
+      "titulo": "Restrições",
+      "objetivo": "",
+      "perguntas": [
+        {
+          "id": "H1",
+          "pergunta": "Existe teto orçamentário ou estimativa preliminar de valor? Qual a fonte?",
+          "alimenta": "ETP §8; restrição no DRC"
+        },
+        {
+          "id": "H2",
+          "pergunta": "Há norma interna, padronização ou contrato vigente que limite as opções?",
+          "alimenta": "ETP §4, §11"
+        },
+        {
+          "id": "H3",
+          "pergunta": "Alguma informação precisa ser sigilosa até a licitação?",
+          "alimenta": "ETP §8; classificação do ETP/TR"
+        },
+        {
+          "id": "H4",
+          "pergunta": "A contratação pode esperar o próximo ciclo do PCA ou é urgente? Por quê?",
+          "alimenta": "ETP §11; risco"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "I",
+      "titulo": "Riscos e providências",
+      "objetivo": "Fundamento: Lei nº 14.133/2021, art. 18, X, e art. 169; mapa de riscos atualizado ao final do ETP e do TR (Instrumento AGU/MGI).",
+      "perguntas": [
+        {
+          "id": "I1",
+          "pergunta": "O que pode dar errado nessa contratação ou na execução?",
+          "alimenta": "Mapa de riscos"
+        },
+        {
+          "id": "I2",
+          "pergunta": "O ambiente está pronto para receber a solução (espaço, rede, energia, pessoal)? O que falta providenciar?",
+          "alimenta": "ETP §13"
+        },
+        {
+          "id": "I3",
+          "pergunta": "Precisa de licença, autorização ou capacitação prévia de servidores?",
+          "alimenta": "ETP §13"
+        },
+        {
+          "id": "I4",
+          "pergunta": "Há impacto ambiental esperado? Como mitigar?",
+          "alimenta": "ETP §14"
+        },
+        {
+          "id": "I5",
+          "pergunta": "Se o fornecedor atrasar ou falhar, qual o plano B?",
+          "alimenta": "Mapa de riscos; modelo de gestão"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "J",
+      "titulo": "Gestão e fiscalização",
+      "objetivo": "Fundamento: modelo de gestão do contrato e critérios de medição e pagamento (Lei nº 14.133/2021, art. 6º, XXIII, f e g; IN 81/2022, art. 9º, VI e VII); fiscalização pelo art. 117 da Lei.",
+      "perguntas": [
+        {
+          "id": "J1",
+          "pergunta": "Quem vai fiscalizar/gestionar o contrato? Já está designado ou indicado?",
+          "alimenta": "ETP §13, §16; TR"
+        },
+        {
+          "id": "J2",
+          "pergunta": "Como o fiscal vai verificar, na prática, se o requisito foi cumprido? Com que frequência?",
+          "alimenta": "Critério de aceitação; TR"
+        },
+        {
+          "id": "J3",
+          "pergunta": "O pagamento depende de medição de resultado ou é fixo? O que reduz o pagamento?",
+          "alimenta": "Critérios de medição e pagamento do TR"
+        },
+        {
+          "id": "J4",
+          "pergunta": "Que ocorrências devem gerar registro, glosa ou sanção?",
+          "alimenta": "Modelo de gestão do TR"
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "bloco": "K",
+      "titulo": "Fechamento e validação",
+      "objetivo": "",
+      "perguntas": [],
+      "fechamento": [
+        "**Playback:** o entrevistador lê problema (B), resultado esperado (C), requisitos essenciais (D), quantitativo e sua memória (E) e restrições (H). O demandante corrige o que estiver errado.",
+        "**Priorização:** cada requisito é classificado como essencial, importante ou desejável, com o demandante.",
+        "**Pendências:** listar o que ficou sem resposta, com responsável e prazo. Pendência crítica impede o gate da fase 2.",
+        "**Validação:** demandante valida a ata (assinatura ou registro equivalente). Sem validação, a elicitação não está concluída."
+      ]
+    }
+  ],
+  "sinais_alerta": [
+    {
+      "sinal": "Objeto descrito com marca/modelo específico",
+      "risco": "Direcionamento; restrição indevida",
+      "reacao": "Perguntar D6: qual característica é indispensável?"
+    },
+    {
+      "sinal": "Quantidade redonda sem memória",
+      "risco": "Sobrepreço, desperdício ou falta",
+      "reacao": "Reconstruir pelo bloco E; se não der, pendência"
+    },
+    {
+      "sinal": "“Sempre foi assim” / cópia do TR anterior",
+      "risco": "Requisito herdado sem necessidade atual",
+      "reacao": "Voltar ao bloco B; conferir desempenho anterior (A4)"
+    },
+    {
+      "sinal": "Prazo de entrega muito curto sem justificativa",
+      "risco": "Restrição de competição",
+      "reacao": "Perguntar A3/H4: o que define esse prazo?"
+    },
+    {
+      "sinal": "Especificação detalhada demais para bem comum",
+      "risco": "Cópia de catálogo de fornecedor",
+      "reacao": "Testar cada característica contra o problema (D1)"
+    },
+    {
+      "sinal": "Demandante não sabe quem usa nem quanto usa",
+      "risco": "Necessidade não evidenciada",
+      "reacao": "Ouvir usuários reais antes de especificar"
+    },
+    {
+      "sinal": "Urgência sem fato gerador",
+      "risco": "Dispensa indevida; planejamento atropelado",
+      "reacao": "Registrar o fato e a data; avaliar hipótese legal"
+    }
+  ],
+  "resultados_triagem": {
+    "seguir": "Seguir: iniciar a entrevista guiada.",
+    "seguir_reduzido": "Seguir com roteiro reduzido: blocos B, C, E e K.",
+    "ajustar": "Ajustar a demanda antes de elicitar (resolver o que falhou na triagem).",
+    "outro": "Outro encaminhamento: fora do escopo do MVP; registrar e seguir o fluxo específico."
+  },
+  "blocos_reduzidos": [
+    "B",
+    "C",
+    "E",
+    "K"
+  ]
+}
