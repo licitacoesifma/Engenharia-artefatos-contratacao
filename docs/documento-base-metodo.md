@@ -2,7 +2,7 @@
 
 ## Documento-base do método — versão 0.2
 
-**Data:** 13/12/2026  
+**Data:** 14/12/2026  
 **Status:** proposta inicial para validação, fundamentada nas fontes do repositório `licitacoes-leis` (seção 15)  
 **Escopo inicial:** contratações comuns, com foco no ETP e, na sequência, no TR
 
@@ -35,7 +35,7 @@ Este método existe para evitar três falhas recorrentes:
 
 | Papel | Equivalente em software | Responsabilidade no método |
 |---|---|---|
-| Demandante (cliente) | Cliente / product owner | Apresenta o problema, valida requisitos e critérios de aceitação, homologa a solução |
+| Demandante (cliente) | Cliente / product owner | Apresenta o problema, valida requisitos e critérios de aceitação, aceita a solução (aceitação do cliente) |
 | Analista de requisitos da contratação | Analista de requisitos | Conduz a elicitação, especifica requisitos, mantém a rastreabilidade |
 | Equipe de planejamento | Time de desenvolvimento | Produz ETP, mapa de riscos, pesquisa de preços e TR |
 | Agente de contratação / pregoeiro | Release manager | Conduz a seleção do fornecedor conforme a especificação |
@@ -92,7 +92,9 @@ Cada fase tem entradas, atividades, artefato de saída e um critério de passage
 - **Saída:** relatório de validação com defeitos encontrados e correções aplicadas.
 - **Gate:** zero defeito crítico; defeitos menores registrados com decisão explícita.
 
-### Fase 6 — Homologação
+### Fase 6 — Aceitação e aprovação
+
+> No método, esta fase é a **aceitação** pelo demandante e a **aprovação** pela autoridade. O termo *homologação* fica reservado à homologação do resultado da licitação (fase 7), para evitar ambiguidade.
 
 - **Entradas:** artefatos validados.
 - **Atividades:** demandante confirma que a solução especificada resolve o problema; jurídico confirma conformidade; autoridade aprova.
@@ -101,7 +103,7 @@ Cada fase tem entradas, atividades, artefato de saída e um critério de passage
 
 ### Fase 7 — Implantação (seleção e contratação)
 
-- **Entradas:** artefatos homologados.
+- **Entradas:** artefatos aprovados (versão de publicação).
 - **Atividades:** publicação do edital, condução da disputa, julgamento, homologação do resultado e formalização do contrato.
 - **Saída:** contrato assinado.
 - **Gate:** o contrato reproduz fielmente os requisitos e critérios de aceitação do TR — divergência é defeito, não detalhe.
@@ -191,7 +193,7 @@ Analogia direta com testes de software, aplicados antes da publicação:
 | Aceitação do cliente | O demandante reconhece, nos artefatos, a solução do problema que ele apresentou |
 
 **Definition of Ready** (para começar a redigir): DRC validado pelo demandante, quantitativos com origem, restrições conhecidas.  
-**Definition of Done** (para publicar): bateria de testes aprovada, matriz de rastreabilidade completa, homologação registrada.
+**Definition of Done** (para publicar): bateria de testes aprovada, matriz de rastreabilidade completa, aceitação do demandante e aprovação da autoridade registradas.
 
 ## 9. Gestão de mudanças e versões
 
@@ -204,7 +206,7 @@ Analogia direta com testes de software, aplicados antes da publicação:
 O método se apoia em ativos já existentes:
 
 - **Repositório `licitacoes-leis`** — normas vigentes da Lei nº 14.133/2021, acórdãos e boletins do TCU e manuais oficiais (TCU 5ª ed. 2025; Instrumento AGU/MGI fev/2024). É a fonte dos requisitos de conformidade.
-- **Gerador de ETP** — produz as 16 seções do ETP (formato ETP Digital) a partir do DFD, marcando `[PREENCHER: ...]` no que falta. No método, ele passa a receber o DRC validado como entrada, o que deve reduzir drasticamente os campos pendentes.
+- **Gerador de ETP** ([licitacoesifma/gerador-etp](https://github.com/licitacoesifma/gerador-etp)) — produz as 16 seções do ETP (formato ETP Digital) a partir do DFD, marcando `[PREENCHER: ...]` no que falta. No método, ele passa a receber o DRC validado como entrada, o que deve reduzir drasticamente os campos pendentes.
 - **Sistema de glosa de limpeza** — exemplo da fase 8: critério de aceitação medido na execução, com memória de cálculo e fundamento no TR.
 
 Evolução natural: roteiro de elicitação conduzido por agente de IA, geração dos artefatos a partir do DRC, conferência automática de consistência e de conformidade contra a base de conhecimento, e matriz de rastreabilidade gerada junto com os artefatos.
@@ -226,7 +228,7 @@ Critério de sucesso do MVP: uma contratação real conduzida do DFD ao ETP vali
 - Campos `[PREENCHER: ...]` por ETP gerado.
 - Impugnações e pedidos de esclarecimento por certame, e quantos procedem.
 - Apontamentos de auditoria/TCU sobre os artefatos.
-- Satisfação do demandante na homologação e após a execução.
+- Satisfação do demandante na aceitação dos artefatos e após a execução.
 - Glosas e sanções aplicadas por descumprimento de requisito previsto (sinal de requisito bem especificado e fiscalizado) versus problemas sem previsão contratual (sinal de falha de elicitação).
 
 ## 13. Roadmap
@@ -245,7 +247,7 @@ Critério de sucesso do MVP: uma contratação real conduzida do DFD ao ETP vali
 
 ## 15. Fundamentação nas fontes do repositório
 
-Esta seção registra de onde cada parte do método sai nas fontes já reunidas no repositório `licitacoes-leis`, e separa o que é **exigência ou orientação das fontes** do que é **proposta do método** (analogia com engenharia de software). Caminhos abaixo são relativos à raiz do repositório.
+Esta seção registra de onde cada parte do método sai nas fontes já reunidas no repositório [`licitacoes-leis`](https://github.com/licitacoesifma/licitacoes-leis), e separa o que é **exigência ou orientação das fontes** do que é **proposta do método** (analogia com engenharia de software). Caminhos abaixo são relativos à raiz do repositório.
 
 ### 15.1 Fontes utilizadas
 
@@ -309,5 +311,5 @@ Estes elementos vêm da analogia com engenharia de software e não são artefato
 - **Documento de Requisitos da Contratação (DRC)** — as fontes tratam requisitos como elemento do ETP e do TR; o DRC como documento prévio, validado pelo cliente e fonte única da verdade, é criação do método.
 - **Matriz de rastreabilidade** necessidade → requisito → ETP → TR → edital/contrato → fiscalização — as fontes exigem referências pontuais (TR a partir do ETP, lista de verificação com localização da comprovação), mas não a matriz completa.
 - **Gates de fase, Definition of Ready/Done e bateria de testes** (incluindo simulação de impugnação e teste de fiscalização) — formalização do método sobre controles que as fontes preveem de forma dispersa (controle prévio de legalidade, lista de verificação, análise de riscos).
-- **Validação/homologação pelo demandante** como ato expresso sobre requisitos e critérios de aceitação — as fontes preveem participação do requisitante na elaboração e aprovação pela autoridade, não essa homologação específica.
+- **Validação/aceitação pelo demandante** como ato expresso sobre requisitos e critérios de aceitação — as fontes preveem participação do requisitante na elaboração e aprovação pela autoridade, não essa aceitação específica.
 - **Métricas do método e gestão de mudanças/versionamento** dos artefatos de planejamento — proposta de gestão, sem correspondente normativo direto.
