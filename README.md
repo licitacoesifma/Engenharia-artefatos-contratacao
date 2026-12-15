@@ -24,7 +24,7 @@ Este repositório também guarda o **sistema web (piloto)** que apoia o método.
 
 O método se apoia na Lei nº 14.133/2021, no Decreto nº 10.947/2022, nas INs SEGES nº 58/2022 (ETP), 81/2022 (TR) e 65/2021 (pesquisa de preços), no Manual de Licitações & Contratos do TCU (5ª ed., 2025) e no Instrumento de Padronização dos Procedimentos de Contratação da AGU/MGI (fev/2024). O mapeamento detalhado, separando exigência das fontes de proposta do método, está na seção 15 do documento-base. A base normativa completa fica no repositório [licitacoes-leis](https://github.com/licitacoesifma/licitacoes-leis). O gerador de ETP existente está em [gerador-etp](https://github.com/licitacoesifma/gerador-etp).
 
-## Sistema web (piloto) — Etapa 1: DRC
+## Sistema web (piloto)
 
 Decisões do piloto:
 
@@ -32,6 +32,20 @@ Decisões do piloto:
 - O rascunho é **salvo baixando um JSON** e **retomado carregando esse JSON**.
 - O resultado é um **PDF para assinatura** dos participantes.
 - O código fica neste repositório; a hospedagem prevista é o Streamlit Community Cloud.
+
+### Etapa 2: DFD, triagem, entrevista guiada, ata e DRC
+
+O app segue o fluxo **DFD → Triagem → Entrevista → Ata → DRC**, com as etapas na barra lateral e botões de avançar/voltar.
+
+- **DFD estruturado** — campos de identificação e os incisos I a VIII do art. 8º do Decreto nº 10.947/2022 (justificativa da necessidade, descrição sucinta do objeto, quantidade e expectativa de consumo anual, estimativa preliminar do valor, data pretendida para a conclusão, grau de prioridade, vinculação com outro DFD, área requisitante ou técnica e responsável), itens CATMAT/CATSER, responsáveis e participantes. Validação e PDF do DFD para assinatura.
+- **Triagem** — as 5 perguntas da seção 2 do [roteiro de elicitação](docs/roteiro-elicitacao-mvp.md), com o resultado sugerido (seguir, seguir com roteiro reduzido, ajustar a demanda ou outro encaminhamento) e a possibilidade de a equipe registrar outro encaminhamento. Os sinais de alerta da seção 4 ficam à vista.
+- **Entrevista guiada** — assistente passo a passo com os 11 blocos e as 48 perguntas do roteiro (mais as 4 perguntas adicionais do bloco D quando a triagem indica bem comum ou serviço comum), barra de progresso, visão geral, resposta "não sei / pendência" (que vira pendência), opção de pular com motivo, observações do entrevistador e registro de sinais de alerta. No fim, o bloco K (fechamento) mostra o playback, as pendências e os sinais, e gera a ata.
+- **Ata de elicitação** — montada com as respostas literais da entrevista, no modelo da seção 5.1 do roteiro; editável, com participantes, validação e PDF para assinatura com quadro de assinaturas.
+- **DRC pré-preenchido** — o botão **Gerar/atualizar DRC a partir da entrevista** aplica o mapeamento explícito de [`app/dados/mapeamento_drc.json`](app/dados/mapeamento_drc.json), que diz de quais campos do DFD, respostas da entrevista e seções da ata sai cada campo ou tabela do DRC. O que o usuário editou no DRC não é sobrescrito sem confirmação ("Manter minhas edições" ou "Substituir pelo conteúdo gerado"). As pendências da entrevista entram na seção 11 do DRC com o id `PEN-<pergunta>` e saem quando a pergunta é respondida.
+- **Um único JSON do processo** (esquema 2) com DFD, triagem, entrevista, ata e DRC. Rascunhos da Etapa 1 (esquema 1, só o DRC) são aceitos e migrados ao carregar.
+- Os PDFs do DFD e da ata seguem a mesma regra do DRC: versão para assinatura sempre disponível, com a seção "Pendências na data da emissão" quando houver problema crítico.
+
+### Etapa 1: DRC
 
 O que a Etapa 1 faz:
 
@@ -70,13 +84,19 @@ python -m pytest
 streamlit_app.py          # interface Streamlit (arquivo principal para o deploy)
 app/
   modelo.py               # estrutura do DRC, esquema e hash do conteúdo
-  validacao.py            # regras de validação (críticos e avisos)
-  rascunho.py             # salvar/carregar JSON com versão do esquema
-  pdf_drc.py              # geração do PDF (fpdf2)
+  validacao.py            # regras de validação do DRC (críticos e avisos)
+  rascunho.py             # salvar/carregar JSON do DRC (esquema 1)
+  pdf_drc.py              # geração do PDF do DRC (fpdf2)
+  processo.py             # processo (esquema 2): DFD, triagem, entrevista, ata, migração do esquema 1
+  mapeamento.py           # pré-preenchimento do DRC e proteção das edições do usuário
+  pdf_documentos.py       # PDFs do DFD e da ata de elicitação
+  ui_etapa2.py            # telas do DFD, da triagem, da entrevista e da ata
   dados/regras_etp.json   # 13 elementos do art. 18, § 1º, da Lei 14.133 (para a Etapa 3)
+  dados/roteiro_elicitacao.json  # triagem, blocos, perguntas e sinais de alerta do roteiro
+  dados/mapeamento_drc.json      # mapeamento de DFD, entrevista e ata para o DRC
   fonts/                  # fontes DejaVu (licença em LICENSE-DejaVu.txt)
 docs/                     # documentos do método
-exemplos/                 # exemplo fictício de DRC
+exemplos/                 # exemplos fictícios (DRC da Etapa 1 e processo completo da Etapa 2)
 tests/                    # testes pytest
 requirements.txt
 .streamlit/config.toml
@@ -86,7 +106,7 @@ requirements.txt
 
 MVP em construção, com escopo em contratações comuns: roteiro de elicitação + DRC + ETP + matriz de rastreabilidade + checklist de validação, a validar num caso real. Obras e engenharia, TIC, serviços contínuos com dedicação exclusiva, diálogo competitivo e contratação direta entram nos ciclos seguintes.
 
-Sistema (piloto): **Etapa 1 concluída** (DRC estruturado, validação, rascunho em JSON e PDF). Próximas etapas previstas: DFD e elicitação; ETP a partir do DRC, preparando o conteúdo para transcrição no ETP Digital.
+Sistema (piloto): **Etapa 1 concluída** (DRC estruturado, validação, rascunho em JSON e PDF) e **Etapa 2 em revisão** (DFD, triagem, entrevista guiada, ata de elicitação e pré-preenchimento do DRC). Próxima etapa prevista: ETP a partir do DRC, preparando o conteúdo para transcrição no ETP Digital.
 
 ## Licença
 

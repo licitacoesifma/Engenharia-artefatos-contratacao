@@ -1,10 +1,12 @@
-"""DRC — Documento de Requisitos da Contratação (Etapa 1 do piloto).
+"""Artefatos da contratação — Etapa 2 do piloto (DFD, triagem, entrevista, ata e DRC).
 
 App Streamlit, sem banco de dados: tudo fica na sessão do navegador.
-O rascunho é salvo baixando um JSON e retomado carregando esse JSON.
+O processo inteiro é salvo em um único JSON (esquema 2), baixado e carregado depois.
+Rascunhos da Etapa 1 (esquema 1, só o DRC) são migrados ao carregar.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -22,13 +24,19 @@ from app.modelo import (  # noqa: E402
 from app.pdf_drc import (  # noqa: E402
     BLOQUEAR_PDF_COM_CRITICOS, MODO_ASSINATURA, MODO_RASCUNHO, AssinaturaBloqueada, gerar_pdf,
 )
-from app.rascunho import RascunhoInvalido, de_json, para_json  # noqa: E402
+from app.processo import (  # noqa: E402
+    ETAPAS, hash_processo, nome_arquivo_processo, novo_processo, processo_de_json, processo_para_json,
+    progresso_entrevista,
+)
+from app.rascunho import RascunhoInvalido, de_json  # noqa: E402
+from app.ui_etapa2 import navegacao_rodape, pagina_ata, pagina_dfd, pagina_entrevista, pagina_triagem, painel_gerar_drc  # noqa: E402
 from app.validacao import avisos, criticos, validar  # noqa: E402
 
-EXEMPLO = RAIZ / "exemplos" / "drc-exemplo-ficticio.json"
+EXEMPLO_ETAPA1 = RAIZ / "exemplos" / "drc-exemplo-ficticio.json"
+EXEMPLO = RAIZ / "exemplos" / "processo-exemplo-ficticio.json"
 VERDE = "#2F9E41"
 
-st.set_page_config(page_title="DRC — Artefatos de Contratação (IFMA)", page_icon="📝", layout="wide")
+st.set_page_config(page_title="Artefatos de Contratação — IFMA", page_icon="📝", layout="wide")
 
 
 # ---------------------------------------------------------------------------
@@ -36,15 +44,26 @@ st.set_page_config(page_title="DRC — Artefatos de Contratação (IFMA)", page_
 # ---------------------------------------------------------------------------
 def _iniciar():
     ss = st.session_state
-    ss.setdefault("drc", novo_drc())
-    ss.setdefault("rev", 0)  # muda quando o DRC é substituído (novo, exemplo, carga)
+    if "proc" not in ss:
+        ss["proc"] = novo_processo()
+    ss["drc"] = ss["proc"]["drc"]
+    ss.setdefault("rev", 0)  # muda quando o processo é substituído (novo, exemplo, carga)
     ss.setdefault("mensagem", None)
+    ss.setdefault("etapa", "DFD")
+
+
+def substituir_processo(proc: dict, mensagem: str | None = None):
+    st.session_state["proc"] = proc
+    st.session_state["drc"] = proc["drc"]
+    st.session_state["rev"] += 1
+    st.session_state["mensagem"] = mensagem
+    st.session_state.pop("drc_conflitos", None)
 
 
 def substituir_drc(drc: dict, mensagem: str | None = None):
-    st.session_state["drc"] = drc
-    st.session_state["rev"] += 1
-    st.session_state["mensagem"] = mensagem
+    p = novo_processo()
+    p["drc"] = drc
+    substituir_processo(p, mensagem)
 
 
 def k(*partes) -> str:
@@ -117,41 +136,71 @@ def tabela_editavel(tabela: str, ajuda: str | None = None):
 
 
 # ---------------------------------------------------------------------------
-# Barra lateral: rascunho
+# Barra lateral: etapas e rascunho
 # ---------------------------------------------------------------------------
+def _situacao_etapas(proc):
+    from app.processo import resultado_triagem, validar_ata, validar_dfd
+    dfd_ok = not [x for x in validar_dfd(proc["dfd"]) if x["gravidade"] == "critico"]
+    res = resultado_triagem(proc["triagem"])
+    tri = "⬜" if res["pendentes"] else {"seguir": "✅", "seguir_reduzido": "✅", "ajustar": "⚠️", "outro": "⚠️"}[res["final"]]
+    prog = progresso_entrevista(proc)
+    ent = "✅" if prog["total"] and prog["feitas"] == prog["total"] else ("🟡" if prog["feitas"] else "⬜")
+    ata = "✅" if any(proc["ata"].get(c) for c in ("problema", "resultado", "requisitos")) and \
+        not [x for x in validar_ata(proc) if x["gravidade"] == "critico"] else "⬜"
+    drc_ok = not criticos(validar(proc["drc"]))
+    return {"DFD": "✅" if dfd_ok else "⬜", "Triagem": tri, "Entrevista": ent, "Ata": ata,
+            "DRC": "✅" if drc_ok else "⬜"}
+
+
 def barra_lateral(problemas):
-    drc = st.session_state["drc"]
+    proc = st.session_state["proc"]
+    drc = proc["drc"]
     with st.sidebar:
-        st.markdown("### Rascunho")
-        st.caption("O app **não guarda nada no servidor**. Baixe o JSON para salvar e carregue-o depois para continuar.")
-        st.download_button("⬇️ Baixar rascunho (.json)", data=para_json(drc).encode("utf-8"),
-                           file_name=nome_arquivo(drc, ".json"), mime="application/json",
+        st.markdown("### Etapas")
+        sit = _situacao_etapas(proc)
+        for i, etapa in enumerate(ETAPAS, 1):
+            tipo = "primary" if etapa == st.session_state["etapa"] else "secondary"
+            if st.button(f"{sit[etapa]} {i}. {etapa}", key="nav_" + etapa, width="stretch", type=tipo):
+                st.session_state["etapa"] = etapa
+                st.rerun()
+        st.caption("✅ concluída/sem críticos · 🟡 em andamento · ⚠️ ajustar/outro · ⬜ pendente")
+
+        st.divider()
+        st.markdown("### Rascunho do processo")
+        st.caption("O app **não guarda nada no servidor**. Baixe o JSON para salvar e carregue-o depois para continuar. "
+                   "O arquivo reúne DFD, triagem, entrevista, ata e DRC. Rascunhos da Etapa 1 (só o DRC) também são aceitos.")
+        st.download_button("⬇️ Baixar rascunho (.json)", data=processo_para_json(proc).encode("utf-8"),
+                           file_name=nome_arquivo_processo(proc), mime="application/json",
                            width="stretch")
         arq = st.file_uploader("Carregar rascunho (.json)", type=["json"], key=k("upload"))
         if arq is not None and st.button("Carregar este rascunho", width="stretch"):
             try:
-                novo = de_json(arq.getvalue())
+                novo, msg = processo_de_json(arq.getvalue())
             except RascunhoInvalido as exc:
                 st.error(f"Não foi possível carregar: {exc}")
             else:
-                substituir_drc(novo, "Rascunho carregado: " + arq.name)
+                substituir_processo(novo, msg + " Arquivo: " + arq.name)
+                if novo.get("origem") == "migrado do esquema 1":
+                    st.session_state["etapa"] = "DRC"
                 st.rerun()
 
         st.divider()
         st.markdown("### Começar")
         c1, c2 = st.columns(2)
-        if c1.button("Novo DRC", width="stretch"):
-            substituir_drc(novo_drc(), "Novo DRC em branco. O conteúdo anterior foi descartado (baixe o JSON antes, se precisar).")
+        if c1.button("Novo processo", width="stretch"):
+            substituir_processo(novo_processo(), "Novo processo em branco. O conteúdo anterior foi descartado (baixe o JSON antes, se precisar).")
+            st.session_state["etapa"] = "DFD"
             st.rerun()
-        if c2.button("Exemplo", width="stretch", help="Carrega um exemplo fictício completo"):
+        if c2.button("Exemplo", width="stretch", help="Carrega o exemplo fictício dos bebedouros, com DFD, entrevista, ata e DRC"):
             if EXEMPLO.exists():
-                substituir_drc(de_json(EXEMPLO.read_bytes()), "Exemplo fictício carregado.")
+                novo, _ = processo_de_json(EXEMPLO.read_bytes())
+                substituir_processo(novo, "Exemplo fictício carregado.")
                 st.rerun()
             else:
                 st.warning("Arquivo de exemplo não encontrado.")
 
         st.divider()
-        st.markdown("### Situação da validação")
+        st.markdown("### Situação do DRC")
         nc, na = len(criticos(problemas)), len(avisos(problemas))
         if nc:
             st.error(str(nc) + " problema(s) crítico(s)")
@@ -159,12 +208,12 @@ def barra_lateral(problemas):
             st.success("Sem problemas críticos")
         if na:
             st.warning(str(na) + " aviso(s)")
-        st.caption("Hash do conteúdo: " + hash_conteudo(drc))
+        st.caption("Hash do DRC: " + hash_conteudo(drc) + " · Hash do processo: " + hash_processo(json.loads(processo_para_json(proc)), 10))
         st.caption("Campos marcados com * são obrigatórios para a versão para assinatura.")
 
 
 # ---------------------------------------------------------------------------
-# Abas
+# Abas do DRC
 # ---------------------------------------------------------------------------
 def aba_identificacao():
     st.subheader("Identificação")
@@ -341,31 +390,16 @@ def aba_exportar(problemas):
         except AssinaturaBloqueada:
             col2.button("✍️ PDF versão para assinatura", disabled=True, width="stretch")
 
-    col3.download_button("⬇️ Rascunho (.json)", data=para_json(drc).encode("utf-8"),
+    col3.download_button("⬇️ Só o DRC (.json, formato da Etapa 1)", data=__import__("app.rascunho", fromlist=["para_json"]).para_json(drc).encode("utf-8"),
                          file_name=nome_arquivo(drc, ".json"), mime="application/json",
                          width="stretch")
     st.caption("O PDF traz o cabeçalho do IFMA, a versão do DRC, a data, o hash do conteúdo e o quadro de assinaturas. "
-               "Depois de assinado, guarde o JSON junto, para poder retomar ou revisar o DRC.")
+               "Depois de assinado, guarde o JSON do processo junto, para poder retomar ou revisar.")
 
 
-# ---------------------------------------------------------------------------
-def main():
-    _iniciar()
-    problemas = validar(st.session_state["drc"])
-    barra_lateral(problemas)
-
-    st.markdown(
-        "<div style='background:" + VERDE + ";color:white;padding:12px 18px;border-radius:6px;"
-        "border-bottom:4px solid #CD191E'>"
-        "<div style='font-size:0.85em'>Instituto Federal do Maranhão — IFMA · Engenharia de Artefatos de Contratação (piloto)</div>"
-        "<div style='font-size:1.5em;font-weight:700'>Documento de Requisitos da Contratação (DRC)</div></div>",
-        unsafe_allow_html=True)
-    st.caption("Etapa 1 — formulário guiado do DRC, validação e exportação em PDF para assinatura. "
-               "O DRC é documento de trabalho do método: o ETP e o TR continuam sendo elaborados nos sistemas oficiais.")
-
-    if st.session_state.get("mensagem"):
-        st.info(st.session_state.pop("mensagem"))
-
+def pagina_drc():
+    st.subheader("5. Documento de Requisitos da Contratação (DRC)")
+    painel_gerar_drc()
     nomes = ["Identificação", "1. Problema", "2. Resultados", "3. Requisitos", "4. Quantitativos",
              "5. Alternativas", "6. Restrições", "7. Entrega", "8. Riscos", "9. Gestão",
              "10. Matriz", "11. Pendências", "12. Validação", "✅ Validação e PDF"]
@@ -376,10 +410,45 @@ def main():
     for aba, func in zip(abas, funcoes):
         with aba:
             func()
-    # revalida depois das edições desta execução
     problemas = validar(st.session_state["drc"])
     with abas[-1]:
         aba_exportar(problemas)
+    navegacao_rodape("DRC")
+
+
+# ---------------------------------------------------------------------------
+def main():
+    _iniciar()
+    destino = st.session_state.pop("etapa_destino", None)
+    if destino:
+        st.session_state["etapa"] = destino
+    etapa = st.session_state["etapa"]
+    problemas = validar(st.session_state["drc"])
+    barra_lateral(problemas)
+
+    st.markdown(
+        "<div style='background:" + VERDE + ";color:white;padding:12px 18px;border-radius:6px;"
+        "border-bottom:4px solid #CD191E'>"
+        "<div style='font-size:0.85em'>Instituto Federal do Maranhão — IFMA · Engenharia de Artefatos de Contratação (piloto)</div>"
+        "<div style='font-size:1.5em;font-weight:700'>Artefatos da contratação: DFD → Triagem → Entrevista → Ata → DRC</div></div>",
+        unsafe_allow_html=True)
+    st.caption("Etapa 2 — DFD estruturado, triagem, entrevista guiada, ata de elicitação e DRC, com exportação em PDF para assinatura. "
+               "São documentos de trabalho do método: o ETP e o TR continuam sendo elaborados nos sistemas oficiais.")
+    st.markdown("  →  ".join(("**[" + e + "]**" if e == etapa else e) for e in ETAPAS))
+
+    if st.session_state.get("mensagem"):
+        st.info(st.session_state.pop("mensagem"))
+
+    if etapa == "DFD":
+        pagina_dfd()
+    elif etapa == "Triagem":
+        pagina_triagem()
+    elif etapa == "Entrevista":
+        pagina_entrevista()
+    elif etapa == "Ata":
+        pagina_ata()
+    else:
+        pagina_drc()
 
 
 main()
