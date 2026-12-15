@@ -1,0 +1,319 @@
+{
+  "schema": "drc",
+  "schema_version": 1,
+  "drc": {
+    "identificacao": {
+      "nome": "Bebedouros para os blocos de salas de aula (fictício)",
+      "unidade_demandante": "Campus Exemplo — Departamento de Ensino (fictício)",
+      "responsavel_demandante": "Servidora Exemplo A — Chefe do Departamento de Ensino",
+      "equipe_planejamento": "Servidora Exemplo A (requisitante); Servidor Exemplo B (área técnica); Servidor Exemplo C (administrativo)",
+      "dfd_pca": "DFD 12/2026 — item 45 do PCA 2027 (fictício)",
+      "tipo_contratacao": "Bem comum",
+      "ata_elicitacao": "Ata de elicitação de 02/12/2026 (fictícia)",
+      "versao_drc": "1.0 — validado",
+      "data": "14/12/2026"
+    },
+    "problema": {
+      "situacao_atual": "Os blocos de salas de aula têm 6 bebedouros, dos quais 4 estão quebrados ou interditados pela manutenção.",
+      "problema": "Estudantes e servidores dos blocos de salas de aula não dispõem de água potável refrigerada em quantidade suficiente durante os três turnos.",
+      "afetados": "Cerca de 1.800 estudantes e 120 servidores (estimativa da secretaria acadêmica).",
+      "frequencia": "Contínuo, durante todo o ano letivo.",
+      "impacto_nao_contratar": "Filas e deslocamento de estudantes para outros blocos durante o intervalo, com perda de tempo de aula, e uso de copos descartáveis e garrafas compradas.",
+      "contratacao_anterior": "Última aquisição em 2019 (processo fictício 0000/2019); dois equipamentos apresentaram defeito no compressor antes de 3 anos de uso."
+    },
+    "resultados_extra": {
+      "nivel_minimo": "Ao menos um ponto de água potável refrigerada funcionando em cada pavimento dos blocos de salas de aula."
+    },
+    "quantitativos_extra": {
+      "variacao": "Demanda maior no turno vespertino e nos meses mais quentes (setembro a dezembro); sem variação entre unidades.",
+      "entrega": "Entrega única, com instalação incluída, em até 30 dias após o recebimento da nota de empenho.",
+      "correlatas": "Nenhuma contratação correlata ou interdependente identificada; a instalação elétrica dos pontos já existe."
+    },
+    "alternativas_extra": {
+      "parcelamento": "Parcelamento por item não traz ganho: são apenas dois itens de mesma natureza, e a divisão reduziria a escala sem ampliar a competição de forma relevante. Opta-se por itens separados (bebedouro de coluna e purificador de parede), permitindo propostas por item."
+    },
+    "entrega": {
+      "local_prazo": "Almoxarifado do Campus Exemplo, em até 30 dias após o recebimento da nota de empenho; instalação em até 10 dias úteis após a entrega.",
+      "recebimento": "Recebimento provisório pelo almoxarifado na entrega; definitivo pelo fiscal, após instalação e teste de funcionamento de cada equipamento.",
+      "instalacao": "Instalação incluída, com teste de funcionamento e orientação básica de uso e limpeza ao setor de manutenção.",
+      "restricoes_local": "Instalação em dias úteis, das 8h às 17h, sem interromper aulas nos corredores."
+    },
+    "riscos_extra": {
+      "providencias": "Conferir pontos elétricos e hidráulicos antes da entrega; designar fiscal e suplente até a assinatura do contrato.",
+      "impactos_ambientais": "Equipamentos com gás refrigerante de baixo impacto; logística reversa das embalagens e dos equipamentos substituídos conforme a Política Nacional de Resíduos Sólidos."
+    },
+    "gestao": {
+      "fiscal_gestor": "Servidor Exemplo D (fiscal técnico) — designação prevista até a assinatura do contrato.",
+      "como_fiscalizar": "Conferência na entrega (modelo, capacidade, selo de conformidade) e teste de funcionamento após a instalação; registro em termo de recebimento.",
+      "medicao_pagamento": "Pagamento único após o recebimento definitivo; equipamento que não funcionar é rejeitado e substituído sem custo.",
+      "ocorrencias": "Atraso na entrega ou equipamento com defeito no prazo de garantia: registro de ocorrência e aplicação das sanções previstas no TR."
+    },
+    "validacao": {
+      "declaracao_demandante": "Validado pela demandante em reunião da equipe de planejamento em 10/12/2026 (fictício)."
+    },
+    "resultados": [
+      {
+        "id": "RES-01",
+        "resultado": "Água potável refrigerada disponível em todos os pavimentos dos blocos de salas de aula",
+        "indicador": "Percentual de pavimentos com ao menos um ponto funcionando",
+        "meta": "100%",
+        "como_medir": "Vistoria mensal do fiscal durante os 3 primeiros meses",
+        "prazo": "Até 30 dias após a instalação"
+      },
+      {
+        "id": "RES-02",
+        "resultado": "Redução de equipamentos parados",
+        "indicador": "Número de bebedouros interditados",
+        "meta": "No máximo 1",
+        "como_medir": "Registros de manutenção",
+        "prazo": "6 meses após a instalação"
+      }
+    ],
+    "requisitos_funcionais": [
+      {
+        "id": "REQ-001",
+        "descricao": "Fornecimento de água potável refrigerada, com capacidade mínima de 100 litros/hora",
+        "origem": "elicitação D1",
+        "justificativa": "Atender ao fluxo de estudantes nos intervalos",
+        "criterio_aceitacao": "Ficha técnica do fabricante indicando capacidade igual ou superior a 100 L/h",
+        "prioridade": "essencial",
+        "status": "validado"
+      },
+      {
+        "id": "REQ-002",
+        "descricao": "Equipamento com ao menos duas saídas de água (jato para boca e torneira para copo/garrafa)",
+        "origem": "elicitação D1",
+        "justificativa": "Uso por pessoas com e sem garrafa",
+        "criterio_aceitacao": "Verificação visual na entrega",
+        "prioridade": "importante",
+        "status": "validado"
+      },
+      {
+        "id": "REQ-003",
+        "descricao": "Purificador de parede para instalação em área administrativa do bloco",
+        "origem": "elicitação D1",
+        "justificativa": "Atender a sala dos professores",
+        "criterio_aceitacao": "Ficha técnica e teste de funcionamento",
+        "prioridade": "desejável",
+        "status": "validado"
+      }
+    ],
+    "requisitos_nao_funcionais": [
+      {
+        "id": "REQ-101",
+        "descricao": "Garantia mínima de 12 meses contra defeitos de fabricação, com assistência técnica",
+        "origem": "elicitação D4",
+        "justificativa": "Contratação anterior teve defeitos antes de 3 anos; a garantia permite exigir reparo",
+        "criterio_aceitacao": "Termo de garantia do fabricante; atendimento em até 5 dias úteis após o chamado",
+        "prioridade": "essencial",
+        "status": "validado"
+      },
+      {
+        "id": "REQ-102",
+        "descricao": "Acessibilidade a pessoas em cadeira de rodas e crianças",
+        "origem": "elicitação D2",
+        "justificativa": "Atendimento à norma de acessibilidade",
+        "criterio_aceitacao": "Declaração de conformidade com a ABNT NBR 9050",
+        "prioridade": "essencial",
+        "status": "validado"
+      },
+      {
+        "id": "REQ-103",
+        "descricao": "Baixo consumo de energia",
+        "origem": "elicitação D5",
+        "justificativa": "Critério de sustentabilidade",
+        "criterio_aceitacao": "Selo Procel ou etiqueta de eficiência energética",
+        "prioridade": "importante",
+        "status": "validado"
+      }
+    ],
+    "requisitos_conformidade": [
+      {
+        "id": "REQ-201",
+        "descricao": "Conformidade com normas técnicas aplicáveis a aparelhos para melhoria da qualidade da água",
+        "fonte": "Portaria de certificação compulsória do Inmetro aplicável ao produto",
+        "como_comprovar": "Selo ou certificado de conformidade"
+      },
+      {
+        "id": "REQ-202",
+        "descricao": "Critérios de sustentabilidade na aquisição",
+        "fonte": "IN SLTI/MP nº 01/2010",
+        "como_comprovar": "Especificação no TR"
+      }
+    ],
+    "restritivas": [
+      {
+        "exigencia": "Tensão 220 V",
+        "requisito": "REQ-001",
+        "alternativa": "Bivolt avaliado; a rede do campus é 220 V, e a exigência não reduz fornecedores de forma relevante"
+      }
+    ],
+    "itens": [
+      {
+        "item": "Bebedouro de coluna, capacidade mínima de 100 L/h, duas saídas, acessível",
+        "unidade": "unidade",
+        "quantidade": "12",
+        "memoria": "3 blocos × 2 pavimentos × 2 bebedouros por pavimento = 12 (levantamento da manutenção, 11/2026)",
+        "local": "Blocos de salas de aula A, B e C"
+      },
+      {
+        "item": "Purificador de água de parede",
+        "unidade": "unidade",
+        "quantidade": "3",
+        "memoria": "1 por sala de professores dos blocos A, B e C = 3",
+        "local": "Salas dos professores dos blocos A, B e C"
+      }
+    ],
+    "alternativas": [
+      {
+        "alternativa": "Comprar equipamentos novos",
+        "atende": "sim",
+        "vantagens": "Garantia, equipamentos acessíveis e eficientes",
+        "desvantagens": "Investimento inicial",
+        "referencia_preco": "Contratações similares no Painel de Preços (a pesquisar na etapa de pesquisa de preços)"
+      },
+      {
+        "alternativa": "Consertar os equipamentos existentes",
+        "atende": "parcial",
+        "vantagens": "Menor custo imediato",
+        "desvantagens": "Equipamentos antigos, sem acessibilidade; manutenção já tentou reparo sem sucesso",
+        "referencia_preco": "Orçamento interno da manutenção (fictício)"
+      },
+      {
+        "alternativa": "Locação com manutenção",
+        "atende": "sim",
+        "vantagens": "Manutenção incluída",
+        "desvantagens": "Custo recorrente; pouca oferta regional",
+        "referencia_preco": "Sem referência obtida"
+      }
+    ],
+    "restricoes": [
+      {
+        "restricao": "Orçamento / estimativa preliminar",
+        "valor": "A definir na pesquisa de preços",
+        "fonte": "PCA 2027, item 45 (fictício)"
+      },
+      {
+        "restricao": "Prazo limite para a solução funcionar",
+        "valor": "Antes do início do semestre 2027.1",
+        "fonte": "Calendário acadêmico"
+      },
+      {
+        "restricao": "Padronização / norma interna / contrato vigente",
+        "valor": "Não há",
+        "fonte": "—"
+      },
+      {
+        "restricao": "Sigilo",
+        "valor": "Não há informação sigilosa",
+        "fonte": "—"
+      }
+    ],
+    "riscos": [
+      {
+        "id": "RIS-01",
+        "risco": "Atraso na entrega dos equipamentos",
+        "probabilidade": "média",
+        "impacto": "médio",
+        "tratamento": "Prazo claro no TR e acompanhamento do fornecedor; plano B: remanejamento temporário de bebedouros de outros setores",
+        "responsavel": "Fiscal do contrato"
+      },
+      {
+        "id": "RIS-02",
+        "risco": "Pontos elétricos ou hidráulicos inadequados no local de instalação",
+        "probabilidade": "baixa",
+        "impacto": "alto",
+        "tratamento": "Vistoria prévia pela manutenção antes da entrega",
+        "responsavel": "Setor de manutenção"
+      },
+      {
+        "id": "RIS-03",
+        "risco": "Especificação restritiva que reduza a competição",
+        "probabilidade": "baixa",
+        "impacto": "médio",
+        "tratamento": "Revisar requisitos no levantamento de mercado (IN 58/2022, art. 9º, § 2º)",
+        "responsavel": "Equipe de planejamento"
+      }
+    ],
+    "rastreabilidade": [
+      {
+        "necessidade": "Água potável em todos os pavimentos",
+        "requisito": "REQ-001",
+        "etp": "§4",
+        "tr": "IV requisitos",
+        "edital": "Especificação do item",
+        "fiscalizacao": "Ficha técnica e teste de funcionamento"
+      },
+      {
+        "necessidade": "Equipamentos funcionando ao longo do tempo",
+        "requisito": "REQ-101",
+        "etp": "§4 e §6",
+        "tr": "I, d garantia",
+        "edital": "Obrigação da contratada",
+        "fiscalizacao": "Termo de garantia; registro de chamados"
+      },
+      {
+        "necessidade": "Acesso por todos os usuários",
+        "requisito": "REQ-102",
+        "etp": "§4",
+        "tr": "IV requisitos",
+        "edital": "Especificação do item",
+        "fiscalizacao": "Declaração de conformidade"
+      }
+    ],
+    "pendencias": [
+      {
+        "id": "PEN-01",
+        "pendencia": "Confirmar a estimativa preliminar de valor com a pesquisa de preços",
+        "critica": "não",
+        "responsavel": "Equipe de planejamento",
+        "prazo": "30/01/2027",
+        "situacao": "aberta"
+      },
+      {
+        "id": "PEN-02",
+        "pendencia": "Levantar o consumo de energia dos equipamentos atuais",
+        "critica": "não",
+        "responsavel": "Setor de manutenção",
+        "prazo": "20/12/2026",
+        "situacao": "resolvida em 08/12/2026"
+      }
+    ],
+    "participantes": [
+      {
+        "papel": "Demandante",
+        "nome": "Servidora Exemplo A",
+        "cargo": "Chefe do Departamento de Ensino",
+        "data": ""
+      },
+      {
+        "papel": "Área técnica",
+        "nome": "Servidor Exemplo B",
+        "cargo": "Técnico em manutenção",
+        "data": ""
+      },
+      {
+        "papel": "Equipe de planejamento",
+        "nome": "Servidor Exemplo C",
+        "cargo": "Assistente em administração",
+        "data": ""
+      }
+    ],
+    "historico": [
+      {
+        "versao": "0.1",
+        "data": "03/12/2026",
+        "alteracao": "Rascunho a partir da ata de elicitação",
+        "quem_pediu": "—",
+        "artefatos": "—"
+      },
+      {
+        "versao": "1.0",
+        "data": "10/12/2026",
+        "alteracao": "Validado pela demandante",
+        "quem_pediu": "—",
+        "artefatos": "ETP, TR"
+      }
+    ]
+  }
+}

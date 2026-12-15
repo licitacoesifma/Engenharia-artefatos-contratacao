@@ -1,6 +1,6 @@
 # Roteiro de Elicitação — MVP
 
-## Engenharia de Artefatos de Contratação · versão 0.1 · 13/12/2026
+## Engenharia de Artefatos de Contratação · versão 0.1 · 14/12/2026
 
 Roteiro de entrevista guiada com o demandante para contratações comuns (bens e serviços comuns). É a ferramenta das fases 1 (elicitação) e 2 (análise e especificação de requisitos) do documento-base do método.
 
