@@ -216,6 +216,39 @@ def test_regras_de_validacao_continuam_apontando_criticos(exemplo):
     assert {"item_sem_memoria", "essencial_sem_criterio"} <= c
 
 
+def _rodapes(dados: bytes) -> list[str]:
+    linhas = []
+    for pg in PdfReader(io.BytesIO(dados)).pages:
+        for linha in (pg.extract_text() or "").splitlines():
+            if linha.strip().startswith("DRC versão") and "hash" in linha:
+                linhas.append(linha.strip())
+    return linhas
+
+
+def test_rodape_mostra_so_numero_da_versao(exemplo):
+    rodapes = _rodapes(gerar_pdf(exemplo, MODO_ASSINATURA))
+    assert rodapes
+    for linha in rodapes:
+        assert linha.startswith("DRC versão 1.0 · hash ")
+        assert "validado" not in linha
+        assert "Versão para assinatura" in linha
+        assert "Página" in linha
+    d = copy.deepcopy(exemplo)
+    d["identificacao"]["versao_drc"] = "0.1 — rascunho"
+    for linha in _rodapes(gerar_pdf(d, MODO_RASCUNHO)):
+        assert linha.startswith("DRC versão 0.1 · hash ")
+        assert "rascunho ·" not in linha
+        assert "RASCUNHO — não vale como versão assinada" in linha
+
+
+def test_numero_versao():
+    from app.pdf_drc import numero_versao
+    assert numero_versao("0.1 — rascunho") == "0.1"
+    assert numero_versao("1.0 — validado") == "1.0"
+    assert numero_versao("2.3") == "2.3"
+    assert numero_versao("") == "—"
+
+
 # ---------------- regras do ETP (Etapa 3) ----------------
 def test_regras_etp():
     regras = json.loads(REGRAS.read_text(encoding="utf-8"))

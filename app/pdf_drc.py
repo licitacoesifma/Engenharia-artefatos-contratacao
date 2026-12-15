@@ -87,7 +87,7 @@ class PDFDRC(FPDF):
         self.set_text_color(*CINZA)
         ident = self.drc["identificacao"]
         rotulo = "RASCUNHO — não vale como versão assinada" if self.modo == MODO_RASCUNHO else "Versão para assinatura"
-        self.cell(90, 6, f"DRC versão {ident.get('versao_drc') or '—'} · hash {self.hash} · {rotulo}")
+        self.cell(90, 6, f"DRC versão {numero_versao(ident.get('versao_drc'))} · hash {self.hash} · {rotulo}")
         self.cell(0, 6, f"Página {self.page_no()} de {{nb}}", align="R")
         self.set_text_color(0, 0, 0)
 
@@ -156,6 +156,17 @@ class PDFDRC(FPDF):
     def _estilo_cabecalho(self):
         from fpdf.fonts import FontFace
         return FontFace(emphasis="BOLD", fill_color=CINZA_CLARO, color=AZUL)
+
+
+def numero_versao(valor: str | None) -> str:
+    """Só o número da versão do DRC: '0.1 — rascunho' -> '0.1'."""
+    v = (valor or "").strip()
+    if not v:
+        return "—"
+    for sep in ("—", "–", "-", " "):
+        if sep in v:
+            v = v.split(sep, 1)[0].strip()
+    return v or "—"
 
 
 def _data_br(ident: dict) -> str:
