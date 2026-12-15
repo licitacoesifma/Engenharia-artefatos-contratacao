@@ -25,7 +25,7 @@ from app.pdf_drc import (  # noqa: E402
     BLOQUEAR_PDF_COM_CRITICOS, MODO_ASSINATURA, MODO_RASCUNHO, AssinaturaBloqueada, gerar_pdf,
 )
 from app.processo import (  # noqa: E402
-    ETAPAS, hash_conteudo_processo, nome_arquivo_processo, novo_processo, processo_de_json, processo_para_json,
+    ETAPAS, rotulo_etapa, hash_conteudo_processo, nome_arquivo_processo, novo_processo, processo_de_json, processo_para_json,
     progresso_entrevista,
 )
 from app.rascunho import RascunhoInvalido, de_json  # noqa: E402
@@ -160,7 +160,7 @@ def barra_lateral(problemas):
         sit = _situacao_etapas(proc)
         for i, etapa in enumerate(ETAPAS, 1):
             tipo = "primary" if etapa == st.session_state["etapa"] else "secondary"
-            if st.button(f"{sit[etapa]} {i}. {etapa}", key="nav_" + etapa, width="stretch", type=tipo):
+            if st.button(f"{sit[etapa]} {i}. {rotulo_etapa(etapa)}", key="nav_" + etapa, width="stretch", type=tipo):
                 st.session_state["etapa"] = etapa
                 st.rerun()
         st.caption("✅ concluída/sem críticos · 🟡 em andamento · ⚠️ ajustar/outro · ⬜ pendente")
@@ -430,12 +430,12 @@ def main():
         "<div style='background:" + VERDE + ";color:white;padding:12px 18px;border-radius:6px;"
         "border-bottom:4px solid #CD191E'>"
         "<div style='font-size:0.85em'>Instituto Federal do Maranhão — IFMA · Engenharia de Artefatos de Contratação (piloto)</div>"
-        "<div style='font-size:1.5em;font-weight:700'>Artefatos da contratação: DFD → Triagem → Entrevista → Ata → DRC</div></div>",
+        "<div style='font-size:1.5em;font-weight:700'>Artefatos da contratação: Importar DFD → Triagem → Entrevista → Ata → DRC</div></div>",
         unsafe_allow_html=True)
-    st.caption("Etapa 2 — DFD estruturado, triagem, entrevista guiada, ata de elicitação e DRC, com exportação em PDF para assinatura. "
-               "O DFD é o documento do processo; a ata e o DRC apoiam a elicitação e a preparação do ETP e do TR, "
+    st.caption("Etapa 2 — importação do DFD do Compras.gov.br, triagem, entrevista guiada, ata de elicitação e DRC, com exportação em PDF para assinatura da ata e do DRC. "
+               "O DFD é elaborado pelo requisitante no Compras.gov.br e importado aqui; a ata e o DRC apoiam a elicitação e a preparação do ETP e do TR, "
                "que continuam sendo elaborados nos sistemas oficiais.")
-    st.markdown("  →  ".join(("**[" + e + "]**" if e == etapa else e) for e in ETAPAS))
+    st.markdown("  →  ".join(("**[" + rotulo_etapa(e) + "]**" if e == etapa else rotulo_etapa(e)) for e in ETAPAS))
 
     if st.session_state.get("mensagem"):
         st.info(st.session_state.pop("mensagem"))

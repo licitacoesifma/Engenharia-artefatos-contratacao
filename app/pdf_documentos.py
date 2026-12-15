@@ -1,4 +1,4 @@
-"""PDFs do DFD e da ata de elicitação (Etapa 2), com o mesmo cabeçalho IFMA do DRC.
+"""PDF da ata de elicitação (Etapa 2), com o mesmo cabeçalho IFMA do DRC.
 
 Como no DRC, o PDF para assinatura não é bloqueado: se houver problemas críticos de
 validação, o documento sai com a seção "Pendências na data da emissão".
@@ -13,8 +13,8 @@ from .pdf_drc import (
     AZUL, CINZA, CINZA_CLARO, MODO_ASSINATURA, MODO_RASCUNHO, NAO_INFORMADO, PDFDRC,
 )
 from .processo import (
-    CAMPOS_DFD, COLUNAS_ITENS_DFD, IDENTIFICACAO_DFD, SECOES_ATA, assinantes_equipe, brl, hash_processo,
-    normalizar_ata, normalizar_dfd, normalizar_processo, total_itens_dfd, validar_ata, validar_dfd,
+    SECOES_ATA, assinantes_equipe, hash_processo,
+    normalizar_ata, normalizar_processo, validar_ata,
 )
 
 
@@ -175,48 +175,6 @@ def _assinaturas(pdf, participantes, modo):
 def _checar_modo(modo):
     if modo not in (MODO_RASCUNHO, MODO_ASSINATURA):
         raise ValueError(f"Modo desconhecido: {modo}")
-
-
-def gerar_pdf_dfd(proc: dict, modo: str = MODO_RASCUNHO) -> bytes:
-    _checar_modo(modo)
-    proc = normalizar_processo(proc)
-    dfd = proc["dfd"]
-    problemas = validar_dfd(dfd)
-    crit = [p for p in problemas if p["gravidade"] == "critico"]
-    h = hash_processo({k: v for k, v in dfd.items()})
-    numero = dfd.get("numero") or "s/n"
-    pdf = PDFDocumento(modo, "Engenharia de Artefatos de Contratação · Documento de Formalização da Demanda (DFD)",
-                       f"DFD {numero}", h)
-    pdf.set_title("DFD — " + (dfd.get("descricao_objeto") or "sem descrição"))
-    pdf.set_creator("Engenharia de Artefatos de Contratação — IFMA (piloto)")
-    pdf.add_page()
-    _titulo(pdf, "Documento de Formalização da Demanda (DFD)", dfd.get("descricao_objeto"), modo, problemas)
-    pdf.pares([("Hash do conteúdo", h), ("Gerado em", datetime.now().strftime("%d/%m/%Y %H:%M"))]
-              + [(r, dfd.get(c, "")) for c, r in IDENTIFICACAO_DFD])
-    pdf.set_font("DejaVu", "", 7.8)
-    pdf.set_text_color(*CINZA)
-    pdf.multi_cell(0, 4, "Documento de Formalização da Demanda do processo de contratação, com o conteúdo do "
-                         "art. 8º do Decreto nº 10.947/2022.",
-                   new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-    pdf.set_text_color(0, 0, 0)
-
-    pdf.titulo_secao("Informações do DFD (Decreto nº 10.947/2022, art. 8º)")
-    for c, inciso, rotulo, obrig in CAMPOS_DFD:
-        pdf.campo(f"{inciso} — {rotulo}" + (" *" if obrig else ""), dfd.get(c, ""))
-
-    pdf.titulo_secao("Materiais e serviços (CATMAT/CATSER)")
-    pdf.tabela_livre(COLUNAS_ITENS_DFD, dfd["itens"], [1.1, 1.2, 1.4, 3.0, 1.2, 1.0, 1.2])
-    total = total_itens_dfd(dfd)
-    if total is not None:
-        pdf.campo("Total dos itens", brl(total))
-
-    pdf.titulo_secao("Responsáveis")
-    pdf.tabela_livre([("nome", "Nome"), ("cargo", "Cargo/função"), ("area", "Área")], dfd["responsaveis"], [3, 3, 3])
-
-    if modo == MODO_ASSINATURA and crit:
-        _pendencias_emissao(pdf, crit)
-    _assinaturas(pdf, dfd["participantes"], modo)
-    return bytes(pdf.output())
 
 
 def gerar_pdf_ata(proc: dict, modo: str = MODO_RASCUNHO) -> bytes:

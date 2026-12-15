@@ -17,3 +17,6 @@ saida/
 
 # Sistema
 .DS_Store
+
+# PDF sintético de DFD usado nos testes (fictício)
+!tests/dados/*.pdf

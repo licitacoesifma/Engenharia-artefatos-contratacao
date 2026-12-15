@@ -20,6 +20,11 @@ SCHEMA_VERSION_PROCESSO = 2
 PASTA_DADOS = Path(__file__).resolve().parent / "dados"
 
 ETAPAS = ["DFD", "Triagem", "Entrevista", "Ata", "DRC"]
+ROTULOS_ETAPAS = {"DFD": "Importar DFD (Compras.gov.br)"}
+
+
+def rotulo_etapa(etapa: str) -> str:
+    return ROTULOS_ETAPAS.get(etapa, etapa)
 
 
 def carregar_roteiro() -> dict:
@@ -76,12 +81,21 @@ IDENTIFICACAO_DFD = [
 ]
 
 COLUNAS_ITENS_DFD = [
-    ("tipo", "Material/Serviço"), ("codigo", "Código CATMAT/CATSER"), ("classe_pdm", "Classe / PDM"),
+    ("tipo", "Material/Serviço"), ("codigo", "Código CATMAT/CATSER"), ("classe_pdm", "Grupo / Classe / PDM"),
     ("descricao", "Descrição"), ("unidade", "Unidade de fornecimento"), ("quantidade", "Quantidade"),
-    ("valor_unitario", "Valor unitário (R$)"),
+    ("valor_unitario", "Valor unitário (R$)"), ("valor_total", "Valor total (R$)"),
 ]
 
-COLUNAS_RESPONSAVEIS_DFD = [("nome", "Nome"), ("cargo", "Cargo/função"), ("area", "Área")]
+COLUNAS_RESPONSAVEIS_DFD = [("papel", "Despacho / papel"), ("nome", "Nome"), ("cargo", "Cargo/função"), ("area", "Área")]
+
+# Campos trazidos do PDF do Compras.gov.br além dos anteriores, e registro da importação
+CAMPOS_DFD_IMPORTADO = ["area_requisitante", "editado_por", "justificativa_prioridade", "acompanhamento",
+                        "demandante", "responsavel_lancamento"]
+
+
+def nova_importacao() -> dict:
+    return {"arquivo_nome": "", "sha256": "", "tamanho_bytes": 0, "importado_em": "", "numero_dfd": "",
+            "nao_encontrados": [], "paginas_ignoradas": 0, "pdf_base64": ""}
 COLUNAS_PARTICIPANTES = [("papel", "Papel"), ("nome", "Nome"), ("cargo", "Cargo"), ("data", "Data")]
 
 
@@ -102,9 +116,11 @@ def novo_dfd() -> dict:
     d = {c: "" for c, _ in IDENTIFICACAO_DFD}
     d.update({c: "" for c, _, _, _ in CAMPOS_DFD})
     d["data"] = date.today().strftime("%d/%m/%Y")
+    d.update({c: "" for c in CAMPOS_DFD_IMPORTADO})
     d["itens"] = []
     d["responsaveis"] = []
     d["participantes"] = linhas_equipe_requisitante()
+    d["importacao"] = nova_importacao()
     return d
 
 
@@ -134,10 +150,28 @@ def normalizar_dfd(d: dict | None) -> dict:
             base[c] = _texto(d.get(c))
     for c, _, _, _ in CAMPOS_DFD:
         base[c] = _texto(d.get(c, ""))
+    for c in CAMPOS_DFD_IMPORTADO:
+        base[c] = _texto(d.get(c, ""))
     base["itens"] = _linhas(d.get("itens"), COLUNAS_ITENS_DFD)
     base["responsaveis"] = _linhas(d.get("responsaveis"), COLUNAS_RESPONSAVEIS_DFD)
     if "participantes" in d:
         base["participantes"] = _linhas(d.get("participantes"), COLUNAS_PARTICIPANTES)
+    imp = d.get("importacao")
+    if isinstance(imp, dict):
+        novo = nova_importacao()
+        for c in novo:
+            if c in imp:
+                novo[c] = imp[c]
+        novo["nao_encontrados"] = [str(x) for x in (novo["nao_encontrados"] or [])] \
+            if isinstance(novo["nao_encontrados"], list) else []
+        try:
+            novo["tamanho_bytes"] = int(novo["tamanho_bytes"] or 0)
+            novo["paginas_ignoradas"] = int(novo["paginas_ignoradas"] or 0)
+        except (TypeError, ValueError):
+            novo["tamanho_bytes"], novo["paginas_ignoradas"] = 0, 0
+        for c in ("arquivo_nome", "sha256", "importado_em", "numero_dfd", "pdf_base64"):
+            novo[c] = _texto(novo[c])
+        base["importacao"] = novo
     return base
 
 
@@ -175,7 +209,14 @@ def _prob(codigo, gravidade, secao, mensagem, motivo):
 def validar_dfd(dfd_bruto: dict) -> list[dict]:
     dfd = normalizar_dfd(dfd_bruto)
     probs = []
+    importado = bool(dfd.get("importacao", {}).get("arquivo_nome"))
     for c, inciso, rotulo, obrig in CAMPOS_DFD:
+        if obrig and not dfd[c] and c == "prioridade" and importado:
+            probs.append(_prob("dfd_prioridade_ausente_pdf", "aviso", "Art. 8º, VI",
+                               "Grau de prioridade não encontrado no PDF importado.",
+                               "O PDF exportado do Compras.gov.br traz a justificativa da prioridade, mas pode não trazer o grau "
+                               "(baixa, média ou alta). Informe o grau manualmente, se souber."))
+            continue
         if obrig and not dfd[c]:
             probs.append(_prob("dfd_campo_obrigatorio", "critico", f"Art. 8º, {inciso}",
                                f"Campo vazio: {rotulo}.",
@@ -208,10 +249,6 @@ def validar_dfd(dfd_bruto: dict) -> list[dict]:
     if any("[PREENCHER" in t.upper() for t in textos):
         probs.append(_prob("dfd_preencher", "critico", "DFD", "Marcador [PREENCHER] ainda presente no DFD.",
                            "Informação que faltava precisa ser obtida ou registrada como pendência."))
-    if not any(p.get("nome") for p in dfd["participantes"]):
-        probs.append(_prob("dfd_sem_assinantes", "aviso", "Assinaturas",
-                           "Nenhum participante com nome para o quadro de assinaturas.",
-                           "O PDF para assinatura precisa identificar quem assina."))
     return probs
 
 

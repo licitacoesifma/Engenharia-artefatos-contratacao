@@ -6,9 +6,11 @@ import streamlit as st
 
 from .mapeamento import MAPEAMENTO, aplicar_drc, planejar_drc
 from .pdf_drc import MODO_ASSINATURA, MODO_RASCUNHO
-from .pdf_documentos import gerar_pdf_ata, gerar_pdf_dfd
+from .importar_dfd import DFDImportacaoErro, aplicar_importacao, extrair_dfd_comprasgov, pdf_original
+from .pdf_documentos import gerar_pdf_ata
+from .processo import normalizar_dfd
 from .processo import (
-    CAMPOS_DFD, COLUNAS_ITENS_DFD, COLUNAS_PARTICIPANTES, COLUNAS_RESPONSAVEIS_DFD, ETAPAS,
+    CAMPOS_DFD, COLUNAS_ITENS_DFD, COLUNAS_PARTICIPANTES, COLUNAS_RESPONSAVEIS_DFD, ETAPAS, rotulo_etapa,
     IDENTIFICACAO_DFD, PRIORIDADES_DFD, ROTEIRO, SECOES_ATA, TIPOS_ITEM_DFD,
     gerar_ata, nome_arquivo_doc, pendencias_entrevista, progresso_entrevista, resposta,
     resultado_triagem, status_pergunta, validar_ata, validar_dfd,
@@ -80,10 +82,10 @@ def navegacao_rodape(atual: str):
     i = ETAPAS.index(atual)
     st.divider()
     c1, _, c3 = st.columns([1, 2, 1])
-    if i > 0 and c1.button("← " + ETAPAS[i - 1], key=k("ant", atual), width="stretch"):
+    if i > 0 and c1.button("← " + rotulo_etapa(ETAPAS[i - 1]), key=k("ant", atual), width="stretch"):
         ir_para(ETAPAS[i - 1])
         st.rerun()
-    if i < len(ETAPAS) - 1 and c3.button(ETAPAS[i + 1] + " →", key=k("prox", atual), width="stretch", type="primary"):
+    if i < len(ETAPAS) - 1 and c3.button(rotulo_etapa(ETAPAS[i + 1]) + " →", key=k("prox", atual), width="stretch", type="primary"):
         ir_para(ETAPAS[i + 1])
         st.rerun()
 
@@ -111,48 +113,113 @@ def lista_problemas(problemas):
 
 
 # ---------------------------------------------------------------------------
-# DFD
+# Importar DFD (Compras.gov.br)
 # ---------------------------------------------------------------------------
+def _aplicar_pdf(p, dados: bytes, nome: str):
+    try:
+        extraido = extrair_dfd_comprasgov(dados)
+    except DFDImportacaoErro as exc:
+        st.session_state["dfd_erro_importacao"] = str(exc)
+        return
+    except Exception as exc:  # arquivo corrompido ou inesperado
+        st.session_state["dfd_erro_importacao"] = "Não foi possível ler o PDF: " + str(exc)
+        return
+    p["dfd"] = normalizar_dfd(aplicar_importacao(p["dfd"], extraido, dados, nome))
+    st.session_state.pop("dfd_erro_importacao", None)
+    st.session_state["rev"] += 1
+    n = len(extraido["nao_encontrados"])
+    st.session_state["mensagem"] = ("DFD importado de " + nome + ". Confira os campos abaixo e corrija o que for preciso."
+                                    + (f" Não encontrados: {n}." if n else ""))
+
+
 def pagina_dfd():
     p = proc()
     dfd = p["dfd"]
-    st.subheader("1. Documento de Formalização da Demanda (DFD)")
-    st.caption("DFD do processo de contratação, com os campos do art. 8º do Decreto nº 10.947/2022. "
-               "É assinado pela equipe requisitante. Campos com * são obrigatórios para a versão para assinatura.")
+    st.subheader("1. Importar DFD (Compras.gov.br)")
+    st.caption("O requisitante elabora o DFD no Compras.gov.br. Envie aqui o PDF do DFD exportado do Compras.gov.br "
+               "(opção de visualizar o DFD completo e baixar em PDF) para preencher os dados do processo. "
+               "O app não gera outro DFD. Confira os campos extraídos e corrija o que for preciso; "
+               "se a extração falhar, preencha manualmente. Conteúdo previsto no art. 8º do Decreto nº 10.947/2022.")
+
+    imp = dfd.get("importacao") or {}
+    with st.container(border=True):
+        arq = st.file_uploader("PDF do DFD exportado do Compras.gov.br", type=["pdf"], key=k("dfd_upload"))
+        c1, c2 = st.columns([1, 2])
+        if c1.button("Importar DFD", type="primary", width="stretch", disabled=arq is None, key=k("dfd_importar")):
+            _aplicar_pdf(p, arq.getvalue(), arq.name)
+            st.rerun()
+        if st.session_state.get("dfd_erro_importacao"):
+            st.error(st.session_state["dfd_erro_importacao"] + " Você pode preencher os campos manualmente abaixo.")
+        if imp.get("arquivo_nome"):
+            c2.success(f"Arquivo importado: **{imp['arquivo_nome']}** em {imp.get('importado_em', '')}"
+                       + (f" · DFD nº {imp.get('numero_dfd')}" if imp.get("numero_dfd") else "")
+                       + (f" · {imp.get('paginas_ignoradas')} página(s) de autenticação do SUAP ignorada(s)"
+                          if imp.get("paginas_ignoradas") else ""))
+            original = pdf_original(dfd)
+            if original:
+                c2.download_button("⬇️ Baixar o PDF original importado", data=original,
+                                   file_name=imp["arquivo_nome"], mime="application/pdf", key=k("dfd_original"))
+            if imp.get("nao_encontrados"):
+                st.warning("Não encontrados no PDF (preencha manualmente se constarem no DFD): "
+                           + ", ".join(imp["nao_encontrados"]) + ".")
+            else:
+                st.caption("Todos os campos principais foram encontrados no PDF. Confira mesmo assim.")
+        else:
+            c2.caption("Nenhum PDF importado ainda. Os campos abaixo podem ser preenchidos manualmente.")
+
+    st.markdown("#### Conferência dos dados do DFD")
+    nao = set(imp.get("nao_encontrados") or [])
+
+    def marca(rotulo_busca, rotulo):
+        return rotulo + (" ⚠️ não encontrado no PDF" if rotulo_busca in nao else "")
+
     st.markdown("**Identificação**")
     cols = st.columns(5)
     for col, (c, rotulo) in zip(cols, IDENTIFICACAO_DFD):
         with col:
-            campo(dfd, c, rotulo, nome="dfd_" + c)
+            busca = {"numero": "Número do DFD", "uasg": "UASG"}.get(c, "")
+            campo(dfd, c, marca(busca, rotulo), nome="dfd_" + c)
+    c1, c2 = st.columns(2)
+    with c1:
+        campo(dfd, "area_requisitante", marca("Área requisitante", "Área requisitante"), nome="dfd_area_req")
+        campo(dfd, "demandante", "Demandante (Despacho: Demandante do Serviço/Material)", nome="dfd_demandante")
+    with c2:
+        campo(dfd, "editado_por", "Editado por", nome="dfd_editado")
+        campo(dfd, "responsavel_lancamento", "Responsável pelo lançamento do DFD", nome="dfd_lanc")
     st.markdown("**Informações do DFD**")
+    buscas = {"justificativa": "Justificativa de necessidade", "descricao_objeto": "Descrição sucinta do objeto",
+              "data_conclusao": "Data da conclusão da contratação"}
     for c, inciso, rotulo, obrig in CAMPOS_DFD:
-        r = inciso + " — " + rotulo
+        r = marca(buscas.get(c, ""), inciso + " — " + rotulo)
         if c == "prioridade":
-            campo(dfd, c, r, opcoes=PRIORIDADES_DFD, obrigatorio=obrig, nome="dfd_" + c)
+            campo(dfd, c, r, opcoes=PRIORIDADES_DFD, obrigatorio=obrig and not imp.get("arquivo_nome"), nome="dfd_" + c,
+                  ajuda="O PDF exportado do Compras.gov.br pode não trazer o grau de prioridade; informe se souber.")
         elif c in ("justificativa",):
             campo(dfd, c, r, area=True, obrigatorio=obrig, nome="dfd_" + c)
         else:
             campo(dfd, c, r, obrigatorio=obrig, nome="dfd_" + c,
                   ajuda="Formato dd/mm/aaaa" if c == "data_conclusao" else
                   ("Até 200 caracteres no Compras.gov.br" if c == "descricao_objeto" else None))
-    st.markdown("**Materiais e serviços (CATMAT/CATSER)**")
+    campo(dfd, "justificativa_prioridade", "Justificativa da prioridade", area=True, nome="dfd_just_prio")
+    campo(dfd, "acompanhamento", "Acompanhamento", area=True, nome="dfd_acomp")
+    st.markdown("**Materiais e serviços (CATMAT/CATSER)**" + (" ⚠️ não encontrado no PDF" if "Materiais/Serviços (itens)" in nao else ""))
     tabela_generica(dfd, "itens", COLUNAS_ITENS_DFD, "dfd_itens", {"tipo": TIPOS_ITEM_DFD},
-                    "Opcional. Se houver itens, eles alimentam a tabela de quantitativos do DRC.")
-    st.markdown("**Responsáveis**")
+                    "Se houver itens, eles alimentam a tabela de quantitativos do DRC. Quando o PDF traz só o grupo, a descrição recebe o grupo.")
+    st.markdown("**Responsáveis**" + (" ⚠️ não encontrado no PDF" if "Responsáveis" in nao else ""))
     tabela_generica(dfd, "responsaveis", COLUNAS_RESPONSAVEIS_DFD, "dfd_resp")
-    st.markdown("**Equipe requisitante / assinaturas do DFD**")
-    tabela_generica(dfd, "participantes", COLUNAS_PARTICIPANTES, "dfd_part")
+    with st.expander("Equipe requisitante (participantes da ata e do processo)"):
+        tabela_generica(dfd, "participantes", COLUNAS_PARTICIPANTES, "dfd_part")
 
     st.divider()
     problemas = validar_dfd(dfd)
     crit = [x for x in problemas if x["gravidade"] == "critico"]
-    st.markdown("**Validação do DFD** — " + str(len(crit)) + " crítico(s), " + str(len(problemas) - len(crit)) + " aviso(s)")
+    st.markdown("**Conferência automática** — " + str(len(crit)) + " campo(s) obrigatório(s) faltando, "
+                + str(len(problemas) - len(crit)) + " aviso(s)")
     if problemas:
         with st.expander("O que falta e por quê", expanded=bool(crit)):
             lista_problemas(problemas)
     else:
-        st.success("DFD sem pendências de validação.")
-    botoes_pdf(gerar_pdf_dfd, p, "dfd", problemas, "DFD")
+        st.success("Dados do DFD completos.")
     navegacao_rodape("DFD")
 
 

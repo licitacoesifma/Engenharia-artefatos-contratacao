@@ -35,15 +35,15 @@ Decisões do piloto:
 
 ### Etapa 2: DFD, triagem, entrevista guiada, ata e DRC
 
-O app segue o fluxo **DFD → Triagem → Entrevista → Ata → DRC**, com as etapas na barra lateral e botões de avançar/voltar.
+O app segue o fluxo **Importar DFD (Compras.gov.br) → Triagem → Entrevista → Ata → DRC**, com as etapas na barra lateral e botões de avançar/voltar.
 
-- **DFD estruturado** — campos de identificação e os incisos I a VIII do art. 8º do Decreto nº 10.947/2022 (justificativa da necessidade, descrição sucinta do objeto, quantidade e expectativa de consumo anual, estimativa preliminar do valor, data pretendida para a conclusão, grau de prioridade, vinculação com outro DFD, área requisitante ou técnica e responsável), itens CATMAT/CATSER, responsáveis e membros da equipe requisitante. O DFD do app é o DFD do processo de contratação. Validação e PDF do DFD para assinatura, com quadro de assinaturas da equipe requisitante.
+- **Importar DFD (Compras.gov.br)** — o requisitante elabora o DFD no Compras.gov.br. O app **não gera DFD nem PDF de DFD para assinatura**: recebe o upload do PDF do DFD exportado do Compras.gov.br e extrai, pelos rótulos e pela posição das colunas, o número do DFD, a área requisitante, a data da conclusão da contratação, a UASG, quem editou, a descrição sucinta do objeto, a justificativa da prioridade, a justificativa de necessidade, os itens de materiais e serviços, os responsáveis (com o despacho: "Demandante do Serviço" identifica o demandante e "Responsável pelo lançamento da DFD" identifica quem lançou), o acompanhamento e os relacionamentos. A página de autenticação do SUAP, quando existe, é ignorada. A tela de conferência mostra os campos extraídos, que podem ser corrigidos, e indica o que não foi encontrado. A entrada manual continua disponível para quando a extração falhar. O nome, o hash e o próprio PDF original ficam registrados no JSON do processo, e o PDF original pode ser baixado de volta. O conteúdo corresponde ao art. 8º do Decreto nº 10.947/2022. O grau de prioridade (baixa, média ou alta) não aparece no PDF exportado; quando o DFD vem de importação, a falta dele é apenas um aviso.
 - **Triagem** — as 5 perguntas da seção 2 do [roteiro de elicitação](docs/roteiro-elicitacao-mvp.md), com o resultado sugerido (seguir, seguir com roteiro reduzido, ajustar a demanda ou outro encaminhamento) e a possibilidade de a equipe registrar outro encaminhamento. Os sinais de alerta da seção 4 ficam à vista.
 - **Entrevista guiada** — assistente passo a passo com os 11 blocos e as 48 perguntas do roteiro (mais as 4 perguntas adicionais do bloco D quando a triagem indica bem comum ou serviço comum), barra de progresso, visão geral, resposta "não sei / pendência" (que vira pendência), opção de pular com motivo, observações do entrevistador e registro de sinais de alerta. No fim, o bloco K (fechamento) mostra o playback, as pendências e os sinais, e gera a ata.
 - **Ata de elicitação** — montada com as respostas literais da entrevista, no modelo da seção 5.1 do roteiro; editável, com os membros da equipe requisitante, validação e PDF para assinatura com quadro de assinaturas.
 - **DRC pré-preenchido** — o botão **Gerar/atualizar DRC a partir da entrevista** aplica o mapeamento explícito de [`app/dados/mapeamento_drc.json`](app/dados/mapeamento_drc.json), que diz de quais campos do DFD, respostas da entrevista e seções da ata sai cada campo ou tabela do DRC. O que o usuário editou no DRC não é sobrescrito sem confirmação ("Manter minhas edições" ou "Substituir pelo conteúdo gerado"). As pendências da entrevista entram na seção 11 do DRC com o id `PEN-<pergunta>` e saem quando a pergunta é respondida.
 - **Um único JSON do processo** (esquema 2) com DFD, triagem, entrevista, ata e DRC. Rascunhos da Etapa 1 (esquema 1, só o DRC) são aceitos e migrados ao carregar.
-- Os PDFs do DFD e da ata seguem a mesma regra do DRC: versão para assinatura sempre disponível, com a seção "Pendências na data da emissão" quando houver problema crítico.
+- O PDF da ata segue a mesma regra do DRC: versão para assinatura sempre disponível, com a seção "Pendências na data da emissão" quando houver problema crítico.
 
 ### Etapa 1: DRC
 
@@ -88,6 +88,7 @@ app/
   rascunho.py             # salvar/carregar JSON do DRC (esquema 1)
   pdf_drc.py              # geração do PDF do DRC (fpdf2)
   processo.py             # processo (esquema 2): DFD, triagem, entrevista, ata, migração do esquema 1
+  importar_dfd.py         # leitura do PDF do DFD exportado do Compras.gov.br (pdfplumber)
   mapeamento.py           # pré-preenchimento do DRC e proteção das edições do usuário
   pdf_documentos.py       # PDFs do DFD e da ata de elicitação
   ui_etapa2.py            # telas do DFD, da triagem, da entrevista e da ata
@@ -97,6 +98,7 @@ app/
   fonts/                  # fontes DejaVu (licença em LICENSE-DejaVu.txt)
 docs/                     # documentos do método
 exemplos/                 # exemplos fictícios (DRC da Etapa 1 e processo completo da Etapa 2)
+tests/dados/              # PDF sintético de DFD do Compras.gov.br, com dados fictícios, usado nos testes
 tests/                    # testes pytest
 requirements.txt
 .streamlit/config.toml

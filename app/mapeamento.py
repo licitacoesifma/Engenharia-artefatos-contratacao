@@ -101,8 +101,9 @@ def gerar_conteudo_drc(proc: dict) -> dict:
         for spec in regra.get("linhas", []):
             if spec.get("de_dfd_itens"):
                 for it in dfd["itens"]:
-                    if not it.get("descricao"):
+                    if not (it.get("descricao") or it.get("classe_pdm")):
                         continue
+                    it = dict(it, descricao=it.get("descricao") or it.get("classe_pdm"))
                     qtd = " ".join(x for x in (it.get("quantidade", ""),) if x)
                     linhas.append(_linha_completa(destino, {
                         "item": it["descricao"] + (f" (CATMAT/CATSER {it['codigo']})" if it.get("codigo") else ""),

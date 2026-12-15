@@ -7,7 +7,7 @@ import pytest
 
 from app.mapeamento import MAPEAMENTO, aplicar_drc, gerar_conteudo_drc, planejar_drc
 from app.pdf_drc import MODO_ASSINATURA, MODO_RASCUNHO
-from app.pdf_documentos import gerar_pdf_ata, gerar_pdf_dfd
+from app.pdf_documentos import gerar_pdf_ata
 from app.processo import (
     ROTEIRO, gerar_ata, novo_processo, pendencias_entrevista, perguntas_entrevista,
     processo_de_json, processo_para_json, progresso_entrevista, resultado_triagem,
@@ -214,17 +214,6 @@ def test_pendencia_resolvida_sai_do_drc(proc):
 
 # ---------------- PDFs ----------------
 @pytest.mark.parametrize("modo", [MODO_RASCUNHO, MODO_ASSINATURA])
-def test_pdf_dfd(proc, modo):
-    dados = gerar_pdf_dfd(proc, modo)
-    assert dados[:4] == b"%PDF"
-    t = texto_pdf(dados)
-    assert "Documento de Formalização da Demanda" in t
-    assert "10.947/2022" in t
-    assert "Assinaturas" in t
-    assert "Servidora Exemplo A" in t
-
-
-@pytest.mark.parametrize("modo", [MODO_RASCUNHO, MODO_ASSINATURA])
 def test_pdf_ata(proc, modo):
     dados = gerar_pdf_ata(proc, modo)
     assert dados[:4] == b"%PDF"
@@ -234,15 +223,6 @@ def test_pdf_ata(proc, modo):
     assert "Servidor Exemplo B" in t
 
 
-def test_pdf_dfd_assinatura_incompleto_lista_pendencias():
-    p = novo_processo()
-    t = texto_pdf(gerar_pdf_dfd(p, MODO_ASSINATURA))
-    assert "Pendências na data da emissão" in t
-    t2 = texto_pdf(gerar_pdf_ata(p, MODO_ASSINATURA))
-    assert "Pendências na data da emissão" in t2
-
-
-# ---------------- app ----------------
 def _ir(at, etapa):
     [b for b in at.button if b.key == "nav_" + etapa][0].click().run()
 
@@ -299,36 +279,12 @@ def test_assinaturas_padrao_equipe_requisitante():
         assert partes and all(x["papel"] == "Equipe requisitante" and not x["nome"] for x in partes)
 
 
-def test_pdf_sem_membros_tem_linhas_em_branco_equipe_requisitante():
-    p = novo_processo()
-    for gerar in (gerar_pdf_dfd, gerar_pdf_ata):
-        t = texto_pdf(gerar(p, MODO_ASSINATURA))
-        assert t.count("Equipe requisitante") >= 2
-        assert "Nome: ______________________" in t
-
-
-def test_pdf_exemplo_assinado_pela_equipe_requisitante(proc):
-    for gerar in (gerar_pdf_dfd, gerar_pdf_ata):
-        t = texto_pdf(gerar(proc, MODO_ASSINATURA))
-        assert "Equipe requisitante" in t
-        assert "Servidora Exemplo A" in t
-    assert "Servidor Exemplo E" in texto_pdf(gerar_pdf_dfd(proc, MODO_ASSINATURA))
-    assert "Servidor Exemplo B" in texto_pdf(gerar_pdf_ata(proc, MODO_ASSINATURA))
-
-
 def test_gerar_ata_usa_equipe_do_dfd():
     p = novo_processo()
     p["dfd"]["participantes"] = [{"papel": "Equipe requisitante", "nome": "Pessoa A", "cargo": "Cargo A", "data": ""}]
     p["entrevista"]["demandante"] = "Outra pessoa"
     ata = gerar_ata(p)
     assert [x["nome"] for x in ata["participantes"]] == ["Pessoa A"]
-
-
-def test_pdf_dfd_nao_diz_documento_de_trabalho(proc):
-    t = texto_pdf(gerar_pdf_dfd(proc, MODO_ASSINATURA))
-    assert "Documento de trabalho" not in t
-    assert "PGC/Compras.gov.br" not in t
-    assert "10.947/2022" in t
 
 
 def test_hash_do_processo_estavel(proc):
@@ -347,3 +303,113 @@ def test_pendencias_da_entrevista_continuam_nao_criticas(proc):
         p["entrevista"]["respostas"][pid]["nao_sei"] = True
     pend = pendencias_entrevista(p)
     assert pend and all(x["critica"] == "não" for x in pend)
+
+
+# ---------------- importação do DFD do Compras.gov.br ----------------
+DFD_SINTETICO = RAIZ / "tests" / "dados" / "dfd-comprasgov-sintetico-ficticio.pdf"
+DFD_REAL = Path("/workspace/dfd-real/dfd-comprasgov.pdf")
+
+
+def test_importacao_pdf_sintetico():
+    from app.importar_dfd import extrair_dfd_comprasgov
+    r = extrair_dfd_comprasgov(DFD_SINTETICO.read_bytes())
+    c = r["campos"]
+    assert c["numero"] == "12/2026"
+    assert c["area_requisitante"] == "Departamento de Ensino do Campus Exemplo (fictício)"
+    assert c["data_conclusao"] == "15/02/2027"
+    assert c["uasg"] == "158000"
+    assert c["editado_por"] == "SERVIDORA EXEMPLO A"
+    assert c["descricao_objeto"].startswith("Aquisição de bebedouros")
+    assert "interditados" in c["justificativa_prioridade"]
+    assert "três turnos" in c["justificativa"]
+    assert [(i["tipo"], i["classe_pdm"], i["quantidade"], i["valor_unitario"], i["valor_total"]) for i in r["itens"]] == [
+        ("Material", "BEBEDOUROS", "12,00", "3.200,00", "38.400,00"),
+        ("Material", "PURIFICADORES DE ÁGUA", "3,00", "1.500,00", "4.500,00"),
+    ]
+    assert r["itens"][0]["descricao"] == "Coluna"
+    assert r["demandante"]["nome"] == "SERVIDOR EXEMPLO E"
+    assert r["responsavel_lancamento"]["nome"] == "SERVIDORA EXEMPLO A"
+    assert [x["cargo"] for x in r["responsaveis"]] == ["Chefe do Departamento de Ensino", "Diretor de Ensino"]
+    assert r["valor_total"] == 42900.0
+    assert r["nao_encontrados"] == []
+    assert r["paginas_ignoradas"] == 1  # página de autenticação do SUAP
+
+
+def test_importacao_registra_arquivo_e_preenche_dfd():
+    import base64
+    from app.importar_dfd import aplicar_importacao, extrair_dfd_comprasgov, pdf_original
+    from app.processo import normalizar_dfd
+    dados = DFD_SINTETICO.read_bytes()
+    dfd = aplicar_importacao(novo_processo()["dfd"], extrair_dfd_comprasgov(dados), dados, "dfd-sintetico.pdf")
+    dfd = normalizar_dfd(dfd)
+    assert dfd["numero"] == "12/2026"
+    assert dfd["demandante"] == "SERVIDOR EXEMPLO E"
+    assert dfd["area_responsavel"].endswith("SERVIDOR EXEMPLO E")
+    assert dfd["estimativa_valor"] == "R$ 42.900,00"
+    assert dfd["responsaveis"][1]["papel"] == "Demandante do Serviço"
+    assert dfd["importacao"]["arquivo_nome"] == "dfd-sintetico.pdf"
+    assert dfd["importacao"]["numero_dfd"] == "12/2026"
+    assert base64.b64decode(dfd["importacao"]["pdf_base64"]) == dados
+    assert pdf_original(dfd) == dados
+    # ida e volta pelo JSON do processo mantém o arquivo original
+    p = novo_processo()
+    p["dfd"] = dfd
+    p2, _ = processo_de_json(processo_para_json(p))
+    assert p2["dfd"] == dfd
+
+
+def test_arquivos_esquema_2_sem_importacao_continuam_valendo(proc):
+    assert proc["dfd"]["importacao"]["arquivo_nome"] == ""
+    assert proc["dfd"]["numero"] == "12/2026"
+
+
+def test_importacao_pdf_invalido():
+    from app.importar_dfd import DFDImportacaoErro, extrair_dfd_comprasgov
+    with pytest.raises(DFDImportacaoErro):
+        extrair_dfd_comprasgov(b"isto nao e um pdf")
+    outro = gerar_pdf_ata(novo_processo(), MODO_ASSINATURA)
+    with pytest.raises(DFDImportacaoErro):
+        extrair_dfd_comprasgov(outro)
+
+
+def test_prioridade_ausente_no_pdf_importado_e_aviso():
+    from app.importar_dfd import aplicar_importacao, extrair_dfd_comprasgov
+    dados = DFD_SINTETICO.read_bytes()
+    dfd = aplicar_importacao(novo_processo()["dfd"], extrair_dfd_comprasgov(dados), dados, "x.pdf")
+    probs = validar_dfd(dfd)
+    assert not dfd["prioridade"]
+    assert not [x for x in probs if x["gravidade"] == "critico"]
+    assert any(x["codigo"] == "dfd_prioridade_ausente_pdf" for x in probs)
+    # sem importação, prioridade vazia continua crítica
+    assert any(x["codigo"] == "dfd_campo_obrigatorio" and x["secao"] == "Art. 8º, VI"
+               for x in validar_dfd(novo_processo()["dfd"]))
+
+
+def test_app_nao_exporta_pdf_do_dfd():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(RAIZ / "streamlit_app.py"), default_timeout=60).run()
+    assert not at.exception
+    rotulos = [b.label for b in at.get("download_button")]
+    assert not any("assinatura" in r for r in rotulos)
+    assert any("Importar DFD (Compras.gov.br)" in b.label for b in at.button)
+
+
+def test_itens_importados_alimentam_drc():
+    from app.importar_dfd import aplicar_importacao, extrair_dfd_comprasgov
+    from app.mapeamento import gerar_conteudo_drc
+    dados = DFD_SINTETICO.read_bytes()
+    p = novo_processo()
+    p["dfd"] = aplicar_importacao(p["dfd"], extrair_dfd_comprasgov(dados), dados, "x.pdf")
+    g = gerar_conteudo_drc(p)
+    assert len(g["tabelas"]["itens"]) == 2
+
+
+@pytest.mark.skipif(not DFD_REAL.exists(), reason="PDF real do DFD não disponível (não versionado)")
+def test_importacao_pdf_real_local():
+    from app.importar_dfd import extrair_dfd_comprasgov
+    r = extrair_dfd_comprasgov(DFD_REAL.read_bytes())
+    assert r["campos"]["numero"]
+    assert r["campos"]["data_conclusao"]
+    assert r["itens"] and all(i["quantidade"] and i["valor_unitario"] for i in r["itens"])
+    assert r["demandante"] and r["responsavel_lancamento"]
+    assert r["paginas_ignoradas"] >= 1

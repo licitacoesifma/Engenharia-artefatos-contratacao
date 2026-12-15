@@ -274,6 +274,7 @@ def _botao_assinatura(at):
 def test_app_vazio_permite_pdf_assinatura_com_aviso():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(RAIZ / "streamlit_app.py"), default_timeout=30).run()
+    [b for b in at.button if b.key == "nav_DRC"][0].click().run()
     assert not at.exception, at.exception
     botoes = _botao_assinatura(at)
     assert botoes, "botão da versão para assinatura não encontrado"
@@ -287,6 +288,7 @@ def test_app_exemplo_sem_aviso_de_pendencias():
     at = AppTest.from_file(str(RAIZ / "streamlit_app.py"), default_timeout=30).run()
     at.button[[i for i, b in enumerate(at.button) if b.label == "Exemplo"][0]].click().run()
     assert not at.exception, at.exception
+    [b for b in at.button if b.key == "nav_DRC"][0].click().run()
     avisos_tela = " ".join(w.value for w in at.warning)
     assert "Pendências na data da emissão" not in avisos_tela
     botoes = _botao_assinatura(at)
