@@ -170,14 +170,50 @@ def test_pdf_assinatura_do_exemplo(exemplo):
         assert secao in t
 
 
-def test_pdf_assinatura_bloqueado_com_critico(exemplo):
+def _incompleto(exemplo):
     d = copy.deepcopy(exemplo)
     d["itens"][0]["memoria"] = ""
+    d["requisitos_funcionais"][0]["criterio_aceitacao"] = ""
+    return d
+
+
+def test_pdf_assinatura_sem_criticos_nao_tem_pendencias(exemplo):
+    t = texto_pdf(gerar_pdf(exemplo, MODO_ASSINATURA))
+    assert "Pendências na data da emissão" not in t
+
+
+def test_pdf_assinatura_com_criticos_nao_bloqueia_por_padrao(exemplo):
+    from app import pdf_drc
+    assert pdf_drc.BLOQUEAR_PDF_COM_CRITICOS is False
+    d = _incompleto(exemplo)
+    dados = gerar_pdf(d, MODO_ASSINATURA)
+    assert dados.startswith(b"%PDF")
+    t = texto_pdf(dados)
+    assert "Versão para assinatura" in t
+    assert "RASCUNHO" not in t
+    assert "Pendências na data da emissão" in t
+    assert "sem memória de cálculo" in t
+    assert "essencial sem critério de aceitação" in t
+    # a seção vem antes do quadro de assinaturas
+    assert t.index("Pendências na data da emissão") < t.rindex("Assinaturas")
+
+
+def test_pdf_assinatura_bloqueado_quando_constante_ligada(exemplo, monkeypatch):
+    from app import pdf_drc
+    monkeypatch.setattr(pdf_drc, "BLOQUEAR_PDF_COM_CRITICOS", True)
+    d = _incompleto(exemplo)
     with pytest.raises(AssinaturaBloqueada) as exc:
-        gerar_pdf(d, MODO_ASSINATURA)
+        pdf_drc.gerar_pdf(d, MODO_ASSINATURA)
     assert "item_sem_memoria" in codigos(exc.value.problemas)
+    # sem problemas críticos, continua liberado mesmo com o bloqueio ligado
+    assert pdf_drc.gerar_pdf(exemplo, MODO_ASSINATURA).startswith(b"%PDF")
     # o rascunho continua disponível
-    assert gerar_pdf(d, MODO_RASCUNHO).startswith(b"%PDF")
+    assert pdf_drc.gerar_pdf(d, MODO_RASCUNHO).startswith(b"%PDF")
+
+
+def test_regras_de_validacao_continuam_apontando_criticos(exemplo):
+    c = codigos(criticos(validar(_incompleto(exemplo))))
+    assert {"item_sem_memoria", "essencial_sem_criterio"} <= c
 
 
 # ---------------- regras do ETP (Etapa 3) ----------------
@@ -194,3 +230,31 @@ def test_app_abre_sem_erro():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(RAIZ / "streamlit_app.py"), default_timeout=30).run()
     assert not at.exception, at.exception
+
+
+def _botao_assinatura(at):
+    botoes = [b for b in at.get("download_button") if "assinatura" in b.label]
+    botoes += [b for b in at.button if "assinatura" in b.label]
+    return botoes
+
+
+def test_app_vazio_permite_pdf_assinatura_com_aviso():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(RAIZ / "streamlit_app.py"), default_timeout=30).run()
+    assert not at.exception, at.exception
+    botoes = _botao_assinatura(at)
+    assert botoes, "botão da versão para assinatura não encontrado"
+    assert all(not b.proto.disabled for b in botoes)
+    avisos_tela = " ".join(w.value for w in at.warning)
+    assert "Pendências na data da emissão" in avisos_tela
+
+
+def test_app_exemplo_sem_aviso_de_pendencias():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(RAIZ / "streamlit_app.py"), default_timeout=30).run()
+    at.button[[i for i, b in enumerate(at.button) if b.label == "Exemplo"][0]].click().run()
+    assert not at.exception, at.exception
+    avisos_tela = " ".join(w.value for w in at.warning)
+    assert "Pendências na data da emissão" not in avisos_tela
+    botoes = _botao_assinatura(at)
+    assert botoes and all(not b.proto.disabled for b in botoes)

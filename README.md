@@ -38,7 +38,7 @@ O que a Etapa 1 faz:
 - formulário guiado com as 12 seções do [template do DRC](docs/template-drc.md), com tabelas editáveis para resultados, requisitos, itens e quantitativos, alternativas, restrições, riscos, matriz de rastreabilidade, pendências, participantes e histórico;
 - validação com a lista do que falta e o motivo. São **críticos**: requisito essencial sem critério de aceitação, item sem memória de cálculo, pendência crítica aberta, marcador `[PREENCHER]` restante e campos obrigatórios vazios (além de ausência de resultados, de requisitos, de itens ou do demandante entre os participantes);
 - **PDF RASCUNHO** com marca d'água, sempre disponível;
-- **PDF versão para assinatura**, bloqueado enquanto houver problema crítico;
+- **PDF versão para assinatura**, sempre disponível. Se houver problemas críticos, o app avisa antes do download e o PDF sai com a seção "Pendências na data da emissão", sem a marca RASCUNHO. O bloqueio pode ser religado com a constante `BLOQUEAR_PDF_COM_CRITICOS` em `app/pdf_drc.py` (padrão: `False`);
 - os dois PDFs trazem cabeçalho do IFMA (texto), versão do DRC, data, hash curto do conteúdo e quadro de assinaturas.
 
 ### Como rodar localmente
@@ -87,3 +87,9 @@ requirements.txt
 MVP em construção, com escopo em contratações comuns: roteiro de elicitação + DRC + ETP + matriz de rastreabilidade + checklist de validação, a validar num caso real. Obras e engenharia, TIC, serviços contínuos com dedicação exclusiva, diálogo competitivo e contratação direta entram nos ciclos seguintes.
 
 Sistema (piloto): **Etapa 1 concluída** (DRC estruturado, validação, rascunho em JSON e PDF). Próximas etapas previstas: DFD e elicitação; ETP a partir do DRC, preparando o conteúdo para transcrição no ETP Digital.
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+
+As fontes DejaVu em `app/fonts/` seguem a licença própria, registrada em `app/fonts/LICENSE-DejaVu.txt`.

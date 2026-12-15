@@ -19,7 +19,9 @@ from app.modelo import (  # noqa: E402
     IMPACTOS, NIVEIS, PAPEIS_PARTICIPANTE, PRIORIDADES, SITUACOES_PENDENCIA, SIM_NAO,
     STATUS_REQUISITO, TABELAS, TIPOS_CONTRATACAO, VERSOES_DRC, hash_conteudo, nome_arquivo, novo_drc,
 )
-from app.pdf_drc import MODO_ASSINATURA, MODO_RASCUNHO, AssinaturaBloqueada, gerar_pdf  # noqa: E402
+from app.pdf_drc import (  # noqa: E402
+    BLOQUEAR_PDF_COM_CRITICOS, MODO_ASSINATURA, MODO_RASCUNHO, AssinaturaBloqueada, gerar_pdf,
+)
 from app.rascunho import RascunhoInvalido, de_json, para_json  # noqa: E402
 from app.validacao import avisos, criticos, validar  # noqa: E402
 
@@ -301,8 +303,12 @@ def aba_exportar(problemas):
     c2.metric("Avisos", len(avs))
     c3.metric("Hash do conteúdo", hash_conteudo(drc))
 
-    if crit:
+    if crit and BLOQUEAR_PDF_COM_CRITICOS:
         st.error("A **versão para assinatura** está bloqueada enquanto houver problema crítico. O PDF de rascunho continua disponível.")
+    elif crit:
+        st.warning("⚠️ **Atenção:** há " + str(len(crit)) + " problema(s) crítico(s) de validação. A versão para assinatura "
+                   "pode ser gerada mesmo assim, mas sairá com a seção **\"Pendências na data da emissão\"**, listando esses problemas.")
+    if crit:
         with st.expander("O que falta e por quê (" + str(len(crit)) + " crítico(s))", expanded=True):
             _lista_problemas(crit, "❌")
     else:
@@ -321,10 +327,12 @@ def aba_exportar(problemas):
     except Exception as exc:  # pragma: no cover
         col1.error("Erro ao gerar o PDF de rascunho: " + str(exc))
 
-    if crit:
+    if crit and BLOQUEAR_PDF_COM_CRITICOS:
         col2.button("✍️ PDF versão para assinatura", disabled=True, width="stretch",
                     help="Bloqueado: resolva os problemas críticos.")
     else:
+        if crit:
+            col2.warning("Será emitida com " + str(len(crit)) + " pendência(s) crítica(s) listada(s) no próprio PDF.")
         try:
             assinatura = gerar_pdf(drc, MODO_ASSINATURA)
             col2.download_button("✍️ PDF versão para assinatura", data=assinatura,

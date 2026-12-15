@@ -18,6 +18,12 @@ AZUL = (45, 45, 135)
 CINZA = (90, 90, 90)
 CINZA_CLARO = (235, 240, 235)
 
+# Bloqueio da versão para assinatura quando há problemas críticos de validação.
+# False (padrão do piloto): o PDF é gerado mesmo com problemas críticos e, nesse caso,
+# recebe a seção "Pendências na data da emissão". True: o gerador recusa a versão para
+# assinatura enquanto houver problema crítico.
+BLOQUEAR_PDF_COM_CRITICOS = False
+
 MODO_RASCUNHO = "rascunho"
 MODO_ASSINATURA = "assinatura"
 
@@ -159,14 +165,17 @@ def _data_br(ident: dict) -> str:
 def gerar_pdf(drc_bruto: dict, modo: str = MODO_RASCUNHO) -> bytes:
     """Gera o PDF do DRC. modo = 'rascunho' (com marca d'água) ou 'assinatura'.
 
-    Levanta AssinaturaBloqueada se modo == 'assinatura' e houver problema crítico.
+    Se BLOQUEAR_PDF_COM_CRITICOS for True, levanta AssinaturaBloqueada quando
+    modo == 'assinatura' e houver problema crítico. Se for False, gera o PDF mesmo
+    assim e acrescenta a seção "Pendências na data da emissão" (sem marca RASCUNHO).
     """
     if modo not in (MODO_RASCUNHO, MODO_ASSINATURA):
         raise ValueError(f"Modo desconhecido: {modo}")
     drc = normalizar(drc_bruto)
     problemas = validar(drc)
-    if modo == MODO_ASSINATURA and criticos(problemas):
-        raise AssinaturaBloqueada(criticos(problemas))
+    crit = criticos(problemas)
+    if modo == MODO_ASSINATURA and crit and BLOQUEAR_PDF_COM_CRITICOS:
+        raise AssinaturaBloqueada(crit)
 
     pdf = PDFDRC(drc, modo)
     pdf.set_title(f"DRC — {drc['identificacao'].get('nome') or 'sem nome'}")
@@ -295,8 +304,25 @@ def gerar_pdf(drc_bruto: dict, modo: str = MODO_RASCUNHO) -> bytes:
     pdf.subtitulo("Histórico de versões")
     pdf.tabela("historico", [0.8, 1.1, 3.0, 1.5, 1.6])
 
+    if modo == MODO_ASSINATURA and crit:
+        _secao_pendencias_emissao(pdf, crit)
+
     _quadro_assinaturas(pdf, drc, modo)
     return bytes(pdf.output())
+
+
+def _secao_pendencias_emissao(pdf: PDFDRC, crit: list):
+    pdf.titulo_secao("Pendências na data da emissão")
+    pdf.set_font("DejaVu", "", 8.5)
+    pdf.multi_cell(0, 4.5, "Na data da emissão deste documento, a validação do DRC apontava "
+                   + str(len(crit)) + " problema(s) crítico(s):",
+                   new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.ln(0.5)
+    pdf.set_font("DejaVu", "", 8.5)
+    for i, p in enumerate(crit, 1):
+        pdf.multi_cell(0, 4.5, str(i) + ". " + p["secao"] + " — " + p["mensagem"],
+                       new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.ln(1.5)
 
 
 def _quadro_assinaturas(pdf: PDFDRC, drc: dict, modo: str):
