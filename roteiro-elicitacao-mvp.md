@@ -1,6 +1,6 @@
 # Roteiro de Elicitação — MVP
 
-## Engenharia de Artefatos de Contratação · versão 0.1 · 13/12/2026
+## Engenharia de Artefatos de Contratação · versão 0.2 · 24/12/2026
 
 Roteiro de entrevista guiada com o demandante para contratações comuns (bens e serviços comuns). É a ferramenta das fases 1 (elicitação) e 2 (análise e especificação de requisitos) do documento-base do método.
 
@@ -32,130 +32,130 @@ Preencher com o DFD em mãos; se algo falhar, resolver antes de elicitar.
 
 ## 3. Blocos de perguntas
 
-Cada pergunta indica onde a resposta é registrada e o que ela alimenta. “ETP §n” refere-se às 16 seções do gerador de ETP (formato ETP Digital): 1 Informações Básicas; 2 Descrição da necessidade; 3 Área requisitante; 4 Descrição dos Requisitos da Contratação; 5 Levantamento de Mercado; 6 Descrição da solução como um todo; 7 Estimativa das Quantidades; 8 Estimativa do Valor; 9 Justificativa para o Parcelamento; 10 Contratações Correlatas/Interdependentes; 11 Alinhamento com o Planejamento; 12 Benefícios a serem alcançados; 13 Providências a serem Adotadas; 14 Possíveis Impactos Ambientais; 15 Declaração de Viabilidade; 16 Responsáveis. Seções obrigatórias: 2, 7, 8, 9 e 15.
+Cada pergunta indica onde a resposta é registrada, o que ela alimenta e a **origem da pergunta**: o dispositivo normativo ou a técnica de elicitação que a gerou. As perguntas não vieram de um questionário pronto — foram elaboradas por engenharia reversa dos artefatos de saída (elementos do ETP, do TR e do DFD), com ordem e técnica de entrevista adaptadas da engenharia de requisitos. Onde a origem diz “proposta do método”, não há correspondente normativo direto. “ETP §n” refere-se às 16 seções do gerador de ETP (formato ETP Digital): 1 Informações Básicas; 2 Descrição da necessidade; 3 Área requisitante; 4 Descrição dos Requisitos da Contratação; 5 Levantamento de Mercado; 6 Descrição da solução como um todo; 7 Estimativa das Quantidades; 8 Estimativa do Valor; 9 Justificativa para o Parcelamento; 10 Contratações Correlatas/Interdependentes; 11 Alinhamento com o Planejamento; 12 Benefícios a serem alcançados; 13 Providências a serem Adotadas; 14 Possíveis Impactos Ambientais; 15 Declaração de Viabilidade; 16 Responsáveis. Seções obrigatórias: 2, 7, 8, 9 e 15.
 
 ### Bloco A — Contexto e enquadramento
 
-| # | Pergunta | Registra em | Alimenta |
-|---|---|---|---|
-| A1 | Qual unidade demanda e quem é o responsável pela necessidade? | Ata | ETP §1, §3, §16 |
-| A2 | A demanda está no PCA? Qual item? | Ata | ETP §11 |
-| A3 | Existe data limite para a solução estar funcionando? O que acontece se atrasar? | Restrição no DRC | ETP §2; risco |
-| A4 | Já houve contratação para essa mesma necessidade? Como foi o desempenho? | Ata | ETP §2, §5; lições aprendidas |
+| # | Pergunta | Registra em | Alimenta | Origem da pergunta |
+|---|---|---|---|---|
+| A1 | Qual unidade demanda e quem é o responsável pela necessidade? | Ata | ETP §1, §3, §16 | Decreto nº 10.947/2022, art. 8º, VIII (área requisitante e responsável no DFD) |
+| A2 | A demanda está no PCA? Qual item? | Ata | ETP §11 | IN 58/2022, art. 7º e art. 9º, IX (alinhamento e previsão no PCA) |
+| A3 | Existe data limite para a solução estar funcionando? O que acontece se atrasar? | Restrição no DRC | ETP §2; risco | Decreto nº 10.947/2022, art. 8º, V (data pretendida); técnica de elicitação: restrição de prazo |
+| A4 | Já houve contratação para essa mesma necessidade? Como foi o desempenho? | Ata | ETP §2, §5; lições aprendidas | IN 58/2022, art. 10, III (contratações anteriores idênticas ou semelhantes) |
 
 ### Bloco B — Problema e necessidade
 
 Objetivo: descrever o problema sem mencionar a solução. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, I; IN 58/2022, art. 6º e art. 9º, I.
 
-| # | Pergunta | Aprofundar se… | Alimenta |
-|---|---|---|---|
-| B1 | Qual problema você precisa resolver? Descreva a situação atual. | A resposta citar um objeto → “e esse objeto resolveria o quê, exatamente?” | ETP §2 |
-| B2 | Quem é afetado pelo problema? Quantas pessoas/unidades? | Resposta vaga → pedir ordem de grandeza e fonte | ETP §2 |
-| B3 | Com que frequência o problema ocorre? É contínuo, sazonal, pontual? | — | ETP §2, §7 |
-| B4 | O que acontece se nada for contratado? Qual o impacto concreto? | “Vai ficar ruim” → impacto em prazo, custo, atendimento, obrigação legal | ETP §2, §12, §15 |
-| B5 | Como a necessidade é atendida hoje? O que falta nessa forma atual? | — | ETP §2, §5 |
-| B6 | A necessidade é permanente ou temporária? Por quanto tempo? | — | Prazo contratual; ETP §6 |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem da pergunta |
+|---|---|---|---|---|
+| B1 | Qual problema você precisa resolver? Descreva a situação atual. | A resposta citar um objeto → “e esse objeto resolveria o quê, exatamente?” | ETP §2 | Lei nº 14.133/2021, art. 18, § 1º, I; IN 58/2022, art. 6º e art. 9º, I (problema a ser resolvido) |
+| B2 | Quem é afetado pelo problema? Quantas pessoas/unidades? | Resposta vaga → pedir ordem de grandeza e fonte | ETP §2 | IN 58/2022, art. 9º, I (problema sob a perspectiva do interesse público); técnica: identificação dos afetados/stakeholders |
+| B3 | Com que frequência o problema ocorre? É contínuo, sazonal, pontual? | — | ETP §2, §7 | Técnica de elicitação: caracterização do contexto; subsidia quantitativo (IN 58/2022, art. 9º, V) |
+| B4 | O que acontece se nada for contratado? Qual o impacto concreto? | “Vai ficar ruim” → impacto em prazo, custo, atendimento, obrigação legal | ETP §2, §12, §15 | IN 58/2022, art. 9º, X e XIII (resultados pretendidos e posicionamento conclusivo); técnica: impacto de não fazer |
+| B5 | Como a necessidade é atendida hoje? O que falta nessa forma atual? | — | ETP §2, §5 | IN 58/2022, art. 9º, III (análise das alternativas, incluída a situação atual); técnica: estado atual (as-is) |
+| B6 | A necessidade é permanente ou temporária? Por quanto tempo? | — | Prazo contratual; ETP §6 | IN 81/2022, art. 9º, I, a (prazo do contrato); técnica: horizonte da necessidade |
 
 ### Bloco C — Resultado esperado e aceitação
 
 Objetivo: definir como se saberá que a contratação deu certo. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, IX (resultados pretendidos); critérios de medição e pagamento no TR (art. 6º, XXIII, g).
 
-| # | Pergunta | Aprofundar se… | Alimenta |
-|---|---|---|---|
-| C1 | Se a contratação funcionar perfeitamente, o que muda na prática? | — | ETP §12 |
-| C2 | Como você mediria esse resultado? Existe indicador ou meta? | Sem indicador → propor medição simples e validar | Critério de aceitação no DRC; ETP §12 |
-| C3 | Qual o nível mínimo aceitável de desempenho/qualidade? Abaixo disso, não serve? | — | Requisito essencial; ETP §4 |
-| C4 | Em quanto tempo o resultado precisa aparecer? | — | ETP §6; modelo de execução do TR |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem da pergunta |
+|---|---|---|---|---|
+| C1 | Se a contratação funcionar perfeitamente, o que muda na prática? | — | ETP §12 | Lei nº 14.133/2021, art. 18, § 1º, IX; IN 58/2022, art. 9º, X (resultados pretendidos) |
+| C2 | Como você mediria esse resultado? Existe indicador ou meta? | Sem indicador → propor medição simples e validar | Critério de aceitação no DRC; ETP §12 | Proposta do método: critério de aceitação verificável; alimenta IN 81/2022, art. 9º, VII (medição e pagamento) |
+| C3 | Qual o nível mínimo aceitável de desempenho/qualidade? Abaixo disso, não serve? | — | Requisito essencial; ETP §4 | IN 58/2022, art. 9º, II (padrões mínimos de qualidade e desempenho) |
+| C4 | Em quanto tempo o resultado precisa aparecer? | — | ETP §6; modelo de execução do TR | IN 81/2022, art. 9º, V (modelo de execução); técnica: prazo do resultado |
 
 ### Bloco D — Requisitos da solução
 
 Objetivo: requisitos necessários e suficientes, sem fechar a competição. Fundamento: IN 58/2022, art. 9º, II e § 2º.
 
-| # | Pergunta | Aprofundar se… | Alimenta |
-|---|---|---|---|
-| D1 | O que a solução precisa entregar/fazer, no mínimo? | Lista de características sem função → ligar cada uma ao problema | Requisitos funcionais; ETP §4 |
-| D2 | Existem padrões mínimos de qualidade ou desempenho exigidos por norma? Quais? | — | ETP §4 |
-| D3 | Precisa ser compatível com algo que já existe (equipamento, sistema, padrão do órgão)? | Compatibilidade alegada → é técnica ou preferência? | ETP §4; risco de restritividade |
-| D4 | Garantia, manutenção ou assistência técnica são necessárias? Por quanto tempo e com qual prazo de atendimento? | — | ETP §4, §6; TR |
-| D5 | Há critérios de sustentabilidade aplicáveis (consumo de energia, material reciclado, logística reversa)? | — | ETP §4, §14 |
-| D6 | Alguma característica é indispensável a ponto de eliminar fornecedores? Por quê? | Sempre aprofundar: é o teste de restritividade | ETP §4, §5 |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem da pergunta |
+|---|---|---|---|---|
+| D1 | O que a solução precisa entregar/fazer, no mínimo? | Lista de características sem função → ligar cada uma ao problema | Requisitos funcionais; ETP §4 | IN 58/2022, art. 9º, II (requisitos necessários e suficientes) |
+| D2 | Existem padrões mínimos de qualidade ou desempenho exigidos por norma? Quais? | — | ETP §4 | IN 58/2022, art. 9º, II (leis/regulamentações específicas e padrões mínimos) |
+| D3 | Precisa ser compatível com algo que já existe (equipamento, sistema, padrão do órgão)? | Compatibilidade alegada → é técnica ou preferência? | ETP §4; risco de restritividade | IN 81/2022, art. 9º, I, b (compatibilidade); teste de restritividade da IN 58/2022, art. 9º, § 2º |
+| D4 | Garantia, manutenção ou assistência técnica são necessárias? Por quanto tempo e com qual prazo de atendimento? | — | ETP §4, §6; TR | IN 58/2022, art. 9º, IV (manutenção e assistência técnica); IN 81/2022, art. 9º, I, d (garantia) |
+| D5 | Há critérios de sustentabilidade aplicáveis (consumo de energia, material reciclado, logística reversa)? | — | ETP §4, §14 | IN 58/2022, art. 9º, II (sustentabilidade) e XII (impactos e logística reversa) |
+| D6 | Alguma característica é indispensável a ponto de eliminar fornecedores? Por quê? | Sempre aprofundar: é o teste de restritividade | ETP §4, §5 | IN 58/2022, art. 9º, § 2º (requisitos que limitam a participação devem ser indispensáveis) |
 
-**Se for bem comum, acrescentar:** especificação segue catálogo eletrônico de padronização? Unidade de fornecimento e embalagem? Prazo de validade/vida útil mínima? Instalação ou montagem incluída?
+**Se for bem comum, acrescentar** (origem: IN 81/2022, art. 9º, I, b — catálogo de padronização, qualidade, durabilidade e segurança)**:** especificação segue catálogo eletrônico de padronização? Unidade de fornecimento e embalagem? Prazo de validade/vida útil mínima? Instalação ou montagem incluída?
 
-**Se for serviço comum, acrescentar:** natureza continuada ou por escopo? Frequência e horário de execução? Equipe, materiais e equipamentos são do contratado ou do órgão? Nível de serviço esperado (tempo de resposta, disponibilidade)?
+**Se for serviço comum, acrescentar** (origem: IN 81/2022, art. 9º, I, a, e V — natureza, prazo e modelo de execução)**:** natureza continuada ou por escopo? Frequência e horário de execução? Equipe, materiais e equipamentos são do contratado ou do órgão? Nível de serviço esperado (tempo de resposta, disponibilidade)?
 
 ### Bloco E — Quantitativos
 
 Objetivo: quantidade com memória de cálculo. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, IV; IN 58/2022, art. 9º, V. Seção obrigatória do ETP (§7).
 
-| # | Pergunta | Aprofundar se… | Alimenta |
-|---|---|---|---|
-| E1 | Qual a quantidade necessária e em qual unidade de medida? | — | ETP §7 |
-| E2 | Como você chegou a esse número? Mostre a conta ou a fonte. | Número redondo ou “estimativa” → reconstruir a partir de consumo, usuários, área, histórico | Memória de cálculo; ETP §7 |
-| E3 | Qual foi o consumo/uso nos últimos 12 meses? Houve falta ou sobra? | Sem histórico → registrar como pendência e buscar registros | ETP §7 |
-| E4 | A quantidade varia ao longo do ano ou entre unidades? | — | ETP §7, §9 |
-| E5 | A entrega/execução é de uma vez ou parcelada? Em quais locais e quantidades por local? | — | ETP §7, §9; TR |
-| E6 | Essa quantidade depende de outra contratação (correlata ou interdependente)? | — | ETP §10 |
+| # | Pergunta | Aprofundar se… | Alimenta | Origem da pergunta |
+|---|---|---|---|---|
+| E1 | Qual a quantidade necessária e em qual unidade de medida? | — | ETP §7 | Decreto nº 10.947/2022, art. 8º, III; IN 58/2022, art. 9º, V (estimativa das quantidades) |
+| E2 | Como você chegou a esse número? Mostre a conta ou a fonte. | Número redondo ou “estimativa” → reconstruir a partir de consumo, usuários, área, histórico | Memória de cálculo; ETP §7 | Lei nº 14.133/2021, art. 18, § 1º, IV; IN 58/2022, art. 9º, V (memórias de cálculo) |
+| E3 | Qual foi o consumo/uso nos últimos 12 meses? Houve falta ou sobra? | Sem histórico → registrar como pendência e buscar registros | ETP §7 | Decreto nº 10.947/2022, art. 8º, III (expectativa de consumo anual); técnica: evidência histórica |
+| E4 | A quantidade varia ao longo do ano ou entre unidades? | — | ETP §7, §9 | Técnica de elicitação: variação da demanda; subsidia parcelamento (IN 58/2022, art. 9º, VII) |
+| E5 | A entrega/execução é de uma vez ou parcelada? Em quais locais e quantidades por local? | — | ETP §7, §9; TR | IN 81/2022, art. 9º, I, c (locais de entrega); IN 58/2022, art. 9º, VII (parcelamento) |
+| E6 | Essa quantidade depende de outra contratação (correlata ou interdependente)? | — | ETP §10 | IN 58/2022, art. 9º, V e VIII (interdependência e contratações correlatas); Decreto nº 10.947/2022, art. 8º, VII |
 
 ### Bloco F — Condições de entrega e execução
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| F1 | Onde e em que prazo deve ser entregue/executado, após a contratação? | Modelo de execução do TR; ETP §6 |
-| F2 | Como será o recebimento: quem confere, com quais critérios, provisório e definitivo? | TR; critério de aceitação |
-| F3 | Precisa de instalação, configuração ou treinamento? Para quantas pessoas? | ETP §6, §13 |
-| F4 | Existem janelas de horário ou restrições do local (acesso, segurança, funcionamento)? | TR; risco |
+| # | Pergunta | Alimenta | Origem da pergunta |
+|---|---|---|---|
+| F1 | Onde e em que prazo deve ser entregue/executado, após a contratação? | Modelo de execução do TR; ETP §6 | IN 81/2022, art. 9º, I, c, e V (locais de entrega e modelo de execução) |
+| F2 | Como será o recebimento: quem confere, com quais critérios, provisório e definitivo? | TR; critério de aceitação | IN 81/2022, art. 9º, I, c (recebimentos provisório e definitivo) |
+| F3 | Precisa de instalação, configuração ou treinamento? Para quantas pessoas? | ETP §6, §13 | IN 58/2022, art. 9º, IV (solução como um todo) e XI (capacitação prévia) |
+| F4 | Existem janelas de horário ou restrições do local (acesso, segurança, funcionamento)? | TR; risco | Técnica de elicitação: restrições operacionais do ambiente; IN 81/2022, art. 9º, V |
 
 ### Bloco G — Mercado e alternativas (visão do demandante)
 
 Objetivo: colher o que o demandante sabe; o levantamento formal é da equipe de planejamento. Fundamento: Lei nº 14.133/2021, art. 18, § 1º, V; IN 58/2022, art. 9º, III.
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| G1 | Que soluções você conhece para esse problema? Já viu outro órgão resolver? Como? | ETP §5 |
-| G2 | Faz sentido comprar, locar, contratar serviço ou executar internamente? Por quê? | ETP §5, §15 |
-| G3 | Conhece fornecedores que atendem? Quantos, aproximadamente? | ETP §5; risco de mercado restrito |
-| G4 | Tem referência de preço (contratação anterior, cotação, tabela)? Qual a fonte e a data? | ETP §8; pesquisa de preços (IN 65/2021) |
-| G5 | O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala? | ETP §9 (obrigatória) |
+| # | Pergunta | Alimenta | Origem da pergunta |
+|---|---|---|---|
+| G1 | Que soluções você conhece para esse problema? Já viu outro órgão resolver? Como? | ETP §5 | IN 58/2022, art. 9º, III, a (contratações similares de outros órgãos) |
+| G2 | Faz sentido comprar, locar, contratar serviço ou executar internamente? Por quê? | ETP §5, §15 | IN 58/2022, art. 9º, III, c (compra, locação ou acesso a bens) e caput do inciso (alternativas) |
+| G3 | Conhece fornecedores que atendem? Quantos, aproximadamente? | ETP §5; risco de mercado restrito | IN 58/2022, art. 9º, III e § 2º (levantamento de mercado e fornecedores restritos) |
+| G4 | Tem referência de preço (contratação anterior, cotação, tabela)? Qual a fonte e a data? | ETP §8; pesquisa de preços (IN 65/2021) | IN 58/2022, art. 9º, VI (estimativa do valor); IN 65/2021 (pesquisa de preços) |
+| G5 | O objeto pode ser dividido em itens/lotes sem prejuízo? Ganharia ou perderia escala? | ETP §9 (obrigatória) | IN 58/2022, art. 9º, VII (justificativa para o parcelamento ou não) |
 
 ### Bloco H — Restrições
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| H1 | Existe teto orçamentário ou estimativa preliminar de valor? Qual a fonte? | ETP §8; restrição no DRC |
-| H2 | Há norma interna, padronização ou contrato vigente que limite as opções? | ETP §4, §11 |
-| H3 | Alguma informação precisa ser sigilosa até a licitação? | ETP §8; classificação do ETP/TR |
-| H4 | A contratação pode esperar o próximo ciclo do PCA ou é urgente? Por quê? | ETP §11; risco |
+| # | Pergunta | Alimenta | Origem da pergunta |
+|---|---|---|---|
+| H1 | Existe teto orçamentário ou estimativa preliminar de valor? Qual a fonte? | ETP §8; restrição no DRC | Decreto nº 10.947/2022, art. 8º, IV (estimativa preliminar); IN 81/2022, art. 9º, X (adequação orçamentária) |
+| H2 | Há norma interna, padronização ou contrato vigente que limite as opções? | ETP §4, §11 | Lei nº 14.133/2021, art. 19 (padronização); IN 81/2022, art. 9º, I, b (catálogo de padronização) |
+| H3 | Alguma informação precisa ser sigilosa até a licitação? | ETP §8; classificação do ETP/TR | IN 58/2022, art. 9º, VI (sigilo da estimativa) e art. 13; IN 81/2022, art. 10 (classificação) |
+| H4 | A contratação pode esperar o próximo ciclo do PCA ou é urgente? Por quê? | ETP §11; risco | Decreto nº 10.947/2022, art. 8º, V e VI (data pretendida e prioridade); IN 58/2022, art. 7º (PCA) |
 
 ### Bloco I — Riscos e providências
 
 Fundamento: Lei nº 14.133/2021, art. 18, X, e art. 169; mapa de riscos atualizado ao final do ETP e do TR (Instrumento AGU/MGI).
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| I1 | O que pode dar errado nessa contratação ou na execução? | Mapa de riscos |
-| I2 | O ambiente está pronto para receber a solução (espaço, rede, energia, pessoal)? O que falta providenciar? | ETP §13 |
-| I3 | Precisa de licença, autorização ou capacitação prévia de servidores? | ETP §13 |
-| I4 | Há impacto ambiental esperado? Como mitigar? | ETP §14 |
-| I5 | Se o fornecedor atrasar ou falhar, qual o plano B? | Mapa de riscos; modelo de gestão |
+| # | Pergunta | Alimenta | Origem da pergunta |
+|---|---|---|---|
+| I1 | O que pode dar errado nessa contratação ou na execução? | Mapa de riscos | Lei nº 14.133/2021, art. 18, X, e art. 169 (análise e gestão de riscos) |
+| I2 | O ambiente está pronto para receber a solução (espaço, rede, energia, pessoal)? O que falta providenciar? | ETP §13 | IN 58/2022, art. 9º, XI (providências e adaptações no ambiente) |
+| I3 | Precisa de licença, autorização ou capacitação prévia de servidores? | ETP §13 | IN 58/2022, art. 9º, XI (licenças, outorgas e capacitação de fiscais) |
+| I4 | Há impacto ambiental esperado? Como mitigar? | ETP §14 | IN 58/2022, art. 9º, XII (impactos ambientais e medidas mitigadoras) |
+| I5 | Se o fornecedor atrasar ou falhar, qual o plano B? | Mapa de riscos; modelo de gestão | Lei nº 14.133/2021, art. 169 (gestão de riscos); proposta do método: plano de contingência |
 
 ### Bloco J — Gestão e fiscalização
 
 Fundamento: modelo de gestão do contrato e critérios de medição e pagamento (Lei nº 14.133/2021, art. 6º, XXIII, f e g; IN 81/2022, art. 9º, VI e VII); fiscalização pelo art. 117 da Lei.
 
-| # | Pergunta | Alimenta |
-|---|---|---|
-| J1 | Quem vai fiscalizar/gestionar o contrato? Já está designado ou indicado? | ETP §13, §16; TR |
-| J2 | Como o fiscal vai verificar, na prática, se o requisito foi cumprido? Com que frequência? | Critério de aceitação; TR |
-| J3 | O pagamento depende de medição de resultado ou é fixo? O que reduz o pagamento? | Critérios de medição e pagamento do TR |
-| J4 | Que ocorrências devem gerar registro, glosa ou sanção? | Modelo de gestão do TR |
+| # | Pergunta | Alimenta | Origem da pergunta |
+|---|---|---|---|
+| J1 | Quem vai fiscalizar/gestionar o contrato? Já está designado ou indicado? | ETP §13, §16; TR | Lei nº 14.133/2021, art. 117 (fiscalização); IN 58/2022, art. 9º, XI (capacitação para fiscalização e gestão) |
+| J2 | Como o fiscal vai verificar, na prática, se o requisito foi cumprido? Com que frequência? | Critério de aceitação; TR | IN 81/2022, art. 9º, VI (modelo de gestão e fiscalização); proposta do método: requisito verificável na execução |
+| J3 | O pagamento depende de medição de resultado ou é fixo? O que reduz o pagamento? | Critérios de medição e pagamento do TR | IN 81/2022, art. 9º, VII (critérios de medição e de pagamento) |
+| J4 | Que ocorrências devem gerar registro, glosa ou sanção? | Modelo de gestão do TR | IN 81/2022, art. 9º, VI (modelo de gestão); proposta do método: ligar ocorrência a glosa/sanção prevista |
 
 ### Bloco K — Fechamento e validação
 
-1. **Playback:** o entrevistador lê problema (B), resultado esperado (C), requisitos essenciais (D), quantitativo e sua memória (E) e restrições (H). O demandante corrige o que estiver errado.
-2. **Priorização:** cada requisito é classificado como essencial, importante ou desejável, com o demandante.
-3. **Pendências:** listar o que ficou sem resposta, com responsável e prazo. Pendência crítica impede o gate da fase 2.
-4. **Validação:** demandante valida a ata (assinatura ou registro equivalente). Sem validação, a elicitação não está concluída.
+1. **Playback** (origem: técnica de elicitação — validação com o cliente)**:** o entrevistador lê problema (B), resultado esperado (C), requisitos essenciais (D), quantitativo e sua memória (E) e restrições (H). O demandante corrige o que estiver errado.
+2. **Priorização** (origem: técnica de elicitação — priorização de requisitos, adaptada)**:** cada requisito é classificado como essencial, importante ou desejável, com o demandante.
+3. **Pendências** (origem: proposta do método — gate de saída)**:** listar o que ficou sem resposta, com responsável e prazo. Pendência crítica impede o gate da fase 2.
+4. **Validação** (origem: proposta do método — homologação pelo demandante)**:** demandante valida a ata (assinatura ou registro equivalente). Sem validação, a elicitação não está concluída.
 
 ## 4. Sinais de alerta durante a entrevista
 
